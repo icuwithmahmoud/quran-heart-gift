@@ -60,10 +60,10 @@ h1 .gold{color:var(--gold)}
 .corner.bl{bottom:8px;right:8px;transform:scaleY(-1)}.corner.br{bottom:8px;left:8px;transform:scale(-1)}
 .heart-svg{width:100%;max-width:640px;height:auto;display:block;margin:2px auto 0;filter:drop-shadow(0 14px 24px rgba(122,92,38,.25))}
 .piece{cursor:pointer;outline:none}
-.piece .base{stroke:rgba(150,110,40,.62);stroke-width:1.3}
+.piece .base{stroke:rgba(146,108,38,.85);stroke-width:1.5}
 .piece-label{font-family:"Amiri",serif;font-weight:700;fill:#4a3421;pointer-events:none;paint-order:stroke;stroke:rgba(255,250,238,.8);stroke-width:1.1px;stroke-linejoin:round}
-.piece:hover .base,.piece:focus .base{stroke:#9c5a3c;stroke-width:2.2}
-.piece.selected .base{stroke:#7c3f2a;stroke-width:3}
+.piece:hover .base,.piece:focus .base{stroke:#8f6d1d;stroke-width:2.4}
+.piece.selected .base{stroke:#6f5514;stroke-width:3.2}
 .piece-info{display:flex;align-items:center;justify-content:center;min-height:44px;max-width:400px;margin:8px auto 2px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,246,.8);color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.7;text-align:center}
 .piece-info b{color:var(--gold3);font-family:"Amiri",serif;font-size:19px}
 .pct{font-family:"Amiri",serif;font-size:44px;font-weight:700;color:var(--gold2);line-height:1;margin-top:4px}
@@ -185,22 +185,22 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
                 <stop offset="0" stop-color="#b8860b"/><stop offset=".55" stop-color="#e7c65a"/><stop offset="1" stop-color="#fff0b3"/>
               </linearGradient>
               <linearGradient id="muscleGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ecc9b4"/><stop offset=".45" stop-color="#dfae94"/><stop offset="1" stop-color="#c98a6e"/>
+                <stop offset="0" stop-color="#f8ead0"/><stop offset=".45" stop-color="#f0d9ac"/><stop offset="1" stop-color="#e3bd85"/>
               </linearGradient>
               <linearGradient id="aortaGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#c98a72"/><stop offset=".38" stop-color="#e3b3a4"/><stop offset=".62" stop-color="#f2d3c2"/><stop offset="1" stop-color="#cd9378"/>
+                <stop offset="0" stop-color="#d9b878"/><stop offset=".38" stop-color="#f0dcb0"/><stop offset=".62" stop-color="#f8eed2"/><stop offset="1" stop-color="#dcbd82"/>
               </linearGradient>
               <linearGradient id="veinGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#a08ba0"/><stop offset=".4" stop-color="#c9b8c4"/><stop offset=".65" stop-color="#e2d4dc"/><stop offset="1" stop-color="#a891a6"/>
+                <stop offset="0" stop-color="#c9b48c"/><stop offset=".4" stop-color="#e6d7b8"/><stop offset=".65" stop-color="#f4ead2"/><stop offset="1" stop-color="#cdbb96"/>
               </linearGradient>
               <linearGradient id="shadeGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="rgba(122,74,44,.20)"/><stop offset=".22" stop-color="rgba(122,74,44,0)"/>
-                <stop offset=".78" stop-color="rgba(122,74,44,0)"/><stop offset="1" stop-color="rgba(122,74,44,.20)"/>
+                <stop offset="0" stop-color="rgba(146,108,38,.16)"/><stop offset=".22" stop-color="rgba(146,108,38,0)"/>
+                <stop offset=".78" stop-color="rgba(146,108,38,0)"/><stop offset="1" stop-color="rgba(146,108,38,.16)"/>
               </linearGradient>
               <g id="pieceClips"></g>
             </defs>
             <g id="vesselsBack" aria-hidden="true"></g>
-            <path id="heartBody" fill="url(#muscleGrad)" stroke="rgba(146,84,64,.65)" stroke-width="2.2"/>
+            <path id="heartBody" fill="url(#muscleGrad)" stroke="rgba(146,108,38,.8)" stroke-width="2.6"/>
             <g id="pieces"></g>
             <g id="heartSurface" aria-hidden="true" pointer-events="none"></g>
             <g id="pieceLabels" aria-hidden="true"></g>
@@ -535,23 +535,27 @@ function pushHistory(){ state.history.push(snapshot()); if(state.history.length>
    is covered with 114 round cream-and-gold cells, one per surah, in
    mushaf order from Al-Fatiha on the upper vessels down to An-Nas at
    the apex. The first three rows sit on the arteries and veins; the
-   remaining rows form the heart body. Every cell is a 46-unit touch
-   target (44px or more on phones 360px wide and up) carrying its
-   surah's name in Amiri with full tashkeel at 12.5 units (rendered
-   above 11px), readable without tapping. The column count adapts to
-   the available width so cells stay large instead of shrinking. */
+   body rows below are widest at the shoulders and taper steadily,
+   row by row, to a single cell at the apex, so the cells live only
+   inside the heart's outline with empty cream around it — never a
+   rectangular grid. Every cell is a 46-unit touch target (44px or
+   more on phones 360px wide and up) carrying its surah's name in
+   Amiri with full tashkeel at 12.5 units (rendered above 11px),
+   readable without tapping. The column count adapts to the available
+   width so cells stay large instead of shrinking; narrower screens
+   get a taller, still clearly tapered heart. */
 var CELL = 46, CELL_R = 21.5, NAME_FONT = 12.5, TOP = 26, VESSEL_ROWS = 3;
 var HEART_LAYOUTS = {
   7:  { vessel:[[1,3,4,5],[1,3,4,5,6],[1,2,3,5,6]],
-        body:[6,7,7,7,7,7,7,7,7,7,7,6,5,5,4,3,1] },
+        body:[7,7,7,6,6,6,5,5,5,5,5,4,4,4,4,4,3,3,3,2,2,2,1] },
   8:  { vessel:[[2,4,5,6],[2,4,5,6,7],[2,3,4,6,7]],
-        body:[7,8,8,8,8,8,8,8,8,8,7,6,4,3,1] },
+        body:[8,8,8,7,7,7,6,6,6,5,5,5,4,4,4,3,3,2,1,1] },
   9:  { vessel:[[2,5,6,7],[2,4,5,6,7,8],[2,3,5,7,8]],
-        body:[8,9,9,9,9,9,9,9,8,7,6,5,2] },
+        body:[9,9,8,8,7,7,6,6,6,5,5,5,4,4,4,3,2,1] },
   10: { vessel:[[3,5,6,7],[3,5,6,7,8,9],[3,4,5,8,9]],
-        body:[8,10,10,10,10,10,10,10,8,6,5,2] },
+        body:[10,9,9,8,8,7,7,6,6,5,5,5,4,4,3,2,1] },
   11: { vessel:[[3,6,7,8],[3,5,6,7,8,9],[3,4,6,9,10]],
-        body:[9,11,11,11,11,11,11,10,8,4,2] }
+        body:[11,10,10,9,8,8,7,7,6,5,5,4,4,3,1,1] }
 };
 var pieceEls = [], selectedPiece = -1, heartCols = 0;
 function svgEl(tag, attrs, parent){
@@ -575,27 +579,27 @@ function smoothPath(pts){
    The named cells sit on top of these tubes, so the vessel shows in
    the gaps between medallions. */
 function vessel(parent, d, width, fill){
-  svgEl("path",{d:d,fill:"none",stroke:"rgba(122,84,52,.45)","stroke-width":width+3,"stroke-linecap":"round"},parent);
+  svgEl("path",{d:d,fill:"none",stroke:"rgba(146,108,38,.55)","stroke-width":width+3,"stroke-linecap":"round"},parent);
   svgEl("path",{d:d,fill:"none",stroke:fill,"stroke-width":width,"stroke-linecap":"round"},parent);
   svgEl("path",{d:d,fill:"none",stroke:"rgba(255,255,255,.35)","stroke-width":Math.max(2,width*.28),
     "stroke-linecap":"round",transform:"translate("+(-width*.2).toFixed(1)+",0)"},parent);
 }
 function vesselMouth(parent, cx, cy, rx, fill){
   svgEl("ellipse",{cx:cx.toFixed(1),cy:cy,rx:rx.toFixed(1),ry:(rx*.42).toFixed(1),
-    fill:fill,stroke:"rgba(122,84,52,.55)","stroke-width":1.6},parent);
+    fill:fill,stroke:"rgba(146,108,38,.65)","stroke-width":1.6},parent);
   svgEl("ellipse",{cx:cx.toFixed(1),cy:cy,rx:(rx*.6).toFixed(1),ry:(rx*.25).toFixed(1),
-    fill:"rgba(120,70,58,.45)"},parent);
+    fill:"rgba(146,108,38,.4)"},parent);
 }
 function buildHeart(){
   var svg = $("heartSvg");
   var avail = (svg.parentElement && svg.parentElement.clientWidth) || 360;
-  var cols = Math.max(7, Math.min(11, Math.round((avail-12)/50)));
+  var cols = Math.max(7, Math.min(11, Math.floor((avail-12)/44)));
   if(cols === heartCols && pieceEls.length === 114) return;
   heartCols = cols;
   var layout = HEART_LAYOUTS[cols];
   var bodyRows = layout.body.length, rows = VESSEL_ROWS + bodyRows;
   var W = cols*CELL, bodyTop = TOP + VESSEL_ROWS*CELL, bottomY = TOP + rows*CELL;
-  svg.setAttribute("viewBox","-8 0 "+(W+16)+" "+(bottomY+34));
+  svg.setAttribute("viewBox","-6 -2 "+(W+12)+" "+(bottomY+38));
   var cx = function(col){ return col*CELL + CELL/2; };
   var cy = function(row){ return TOP + row*CELL + CELL/2; };
 
@@ -609,47 +613,48 @@ function buildHeart(){
   var archCol = layout.vessel[2][2];
   var descCol = layout.vessel[2][layout.vessel[2].length-1];
   var pulmCol = layout.vessel[2][1];
-  /* pulmonary arteries sweeping out to both sides, and pulmonary veins */
-  vessel(back,"M"+cx(pulmCol)+","+cy(1)+" C"+(W*.30).toFixed(1)+","+cy(1)+" "+(W*.14).toFixed(1)+","+(cy(2)+2)+" 8,"+(cy(2)+8),30,"url(#veinGrad)");
-  vessel(back,"M"+cx(pulmCol)+","+cy(1)+" C"+(W*.62).toFixed(1)+","+(cy(1)-4)+" "+(W*.84).toFixed(1)+","+cy(2)+" "+(W-8)+","+(cy(2)+10),30,"url(#veinGrad)");
-  vessel(back,"M6,"+(bodyTop+16)+" C"+(W*.14).toFixed(1)+","+(bodyTop+22)+" "+(W*.22).toFixed(1)+","+(bodyTop+28)+" "+(W*.30).toFixed(1)+","+(bodyTop+34),25,"url(#aortaGrad)");
-  vessel(back,"M"+(W-6)+","+(bodyTop+10)+" C"+(W*.88).toFixed(1)+","+(bodyTop+18)+" "+(W*.80).toFixed(1)+","+(bodyTop+26)+" "+(W*.72).toFixed(1)+","+(bodyTop+32),25,"url(#aortaGrad)");
   /* descending aorta behind the body's right edge */
-  vessel(back,"M"+cx(descCol)+","+cy(2)+" L"+cx(descCol)+","+(bodyTop+CELL*3.2),36,"url(#aortaGrad)");
+  vessel(back,"M"+cx(descCol)+","+cy(2)+" L"+cx(descCol)+","+(bodyTop+CELL*3.2),34,"url(#aortaGrad)");
   /* superior vena cava */
-  vessel(back,"M"+cx(svcCol)+",14 L"+cx(svcCol)+","+(bodyTop+42),40,"url(#veinGrad)");
+  vessel(back,"M"+cx(svcCol)+",14 L"+cx(svcCol)+","+(bodyTop+42),38,"url(#veinGrad)");
   /* aortic arch: up from the body, curving over to the descending side */
   vessel(back,"M"+cx(archCol)+","+(bodyTop+40)+
     " C"+cx(archCol)+","+cy(2)+" "+(cx(archCol)+CELL*.4).toFixed(1)+","+cy(1)+
     " "+((cx(archCol)+cx(descCol))/2).toFixed(1)+","+(cy(1)-6)+
     " C"+(cx(descCol)-CELL*.3).toFixed(1)+","+cy(1)+" "+cx(descCol)+","+cy(2)+
-    " "+cx(descCol)+","+(bodyTop+30),42,"url(#aortaGrad)");
+    " "+cx(descCol)+","+(bodyTop+30),40,"url(#aortaGrad)");
   /* the three arch branches rising to their named tip cells */
   branchCols.forEach(function(b){
     vessel(back,"M"+cx(b)+",14 C"+cx(b)+","+cy(0)+" "+(cx(b)-6)+","+cy(1)+
-      " "+(cx(b)-CELL*.45).toFixed(1)+","+(cy(1)+8),34,"url(#aortaGrad)");
+      " "+(cx(b)-CELL*.45).toFixed(1)+","+(cy(1)+8),33,"url(#aortaGrad)");
   });
   /* pulmonary trunk */
   vessel(back,"M"+(cx(pulmCol)+8)+","+(bodyTop+38)+" C"+cx(pulmCol)+","+(bodyTop+6)+" "+
-    cx(layout.vessel[1][1])+","+cy(2)+" "+cx(layout.vessel[1][1])+","+cy(1),38,"url(#veinGrad)");
+    cx(layout.vessel[1][1])+","+cy(2)+" "+cx(layout.vessel[1][1])+","+cy(1),36,"url(#veinGrad)");
   /* cut mouths at the vessel tips */
-  vesselMouth(back,cx(svcCol),13,16,"#c9b8c4");
-  branchCols.forEach(function(b){ vesselMouth(back,cx(b),13,14,"#e3b3a4"); });
+  vesselMouth(back,cx(svcCol),13,15,"#e6d7b8");
+  branchCols.forEach(function(b){ vesselMouth(back,cx(b),13,13,"#f0dcb0"); });
 
-  /* ---- Muscle body silhouette around the body rows ---- */
+  /* ---- Muscle body silhouette hugging the tapered body rows ----
+     Rows are centred with a gentle lean so the apex settles left of
+     centre, and alternate rows stagger slightly, like a mosaic set
+     into the organ rather than a table. */
   var starts = layout.body.map(function(count, r){
-    var bias = .45 + .4*Math.min(r/(bodyRows-1), .9);
-    return Math.round((cols-count)*bias);
+    var t = bodyRows>1 ? r/(bodyRows-1) : 0;
+    var lean = .35 - .9*t;
+    var stagger = (r%2 ? -.16 : .16);
+    var start = (cols-count)/2 + (count<cols ? lean+stagger : 0);
+    return Math.max(-.08, Math.min(cols-count+.08, start));
   });
   var apexX = (starts[bodyRows-1] + layout.body[bodyRows-1]/2)*CELL;
   var rightPts = [], leftPts = [];
   layout.body.forEach(function(count, r){
     var y = bodyTop + r*CELL + CELL/2;
-    rightPts.push({x:(starts[r]+count)*CELL+4.5, y:y});
-    leftPts.push({x:starts[r]*CELL-4.5, y:y});
+    rightPts.push({x:(starts[r]+count)*CELL+5.5, y:y});
+    leftPts.push({x:starts[r]*CELL-5.5, y:y});
   });
   var bodyD = "M"+leftPts[0].x.toFixed(1)+","+leftPts[0].y.toFixed(1)+
-    " C"+(W*.30).toFixed(1)+","+(bodyTop-30)+" "+(W*.70).toFixed(1)+","+(bodyTop-30)+" "+
+    " C"+(W*.28).toFixed(1)+","+(bodyTop-22)+" "+(W*.72).toFixed(1)+","+(bodyTop-22)+" "+
     rightPts[0].x.toFixed(1)+","+rightPts[0].y.toFixed(1)+" "+
     smoothPath(rightPts).replace(/^M[^C]+/,"")+
     " C"+(apexX+CELL*.55).toFixed(1)+","+(bottomY+2)+" "+(apexX+CELL*.18).toFixed(1)+","+(bottomY+15)+" "+
@@ -661,21 +666,15 @@ function buildHeart(){
 
   /* ---- Surface anatomy over the cells, under the names ---- */
   svgEl("path",{d:bodyD,fill:"url(#shadeGrad)"},surface);
-  svgEl("ellipse",{cx:(W*.16).toFixed(1),cy:bodyTop-14,rx:(W*.075).toFixed(1),ry:14,
-    fill:"url(#muscleGrad)",stroke:"rgba(146,84,64,.55)","stroke-width":1.8,
-    transform:"rotate(-18 "+(W*.16).toFixed(1)+" "+(bodyTop-14)+")"},surface);
-  svgEl("ellipse",{cx:(W*.87).toFixed(1),cy:bodyTop-14,rx:(W*.068).toFixed(1),ry:13,
-    fill:"url(#muscleGrad)",stroke:"rgba(146,84,64,.55)","stroke-width":1.8,
-    transform:"rotate(16 "+(W*.87).toFixed(1)+" "+(bodyTop-14)+")"},surface);
   var grooveY = bodyTop + CELL*2.25;
-  var grooveD = "M2,"+grooveY+" C"+(W*.3).toFixed(1)+","+(grooveY+26)+" "+(W*.7).toFixed(1)+","+(grooveY+26)+" "+(W-2)+","+(grooveY-8);
-  svgEl("path",{d:grooveD,fill:"none",stroke:"rgba(146,84,64,.14)","stroke-width":6,"stroke-linecap":"round"},surface);
-  svgEl("path",{d:grooveD,fill:"none",stroke:"rgba(166,96,74,.32)","stroke-width":2.2,"stroke-linecap":"round"},surface);
+  var grooveD = "M"+(W*.06).toFixed(1)+","+grooveY+" C"+(W*.3).toFixed(1)+","+(grooveY+26)+" "+(W*.7).toFixed(1)+","+(grooveY+26)+" "+(W*.94).toFixed(1)+","+(grooveY-8);
+  svgEl("path",{d:grooveD,fill:"none",stroke:"rgba(146,108,38,.12)","stroke-width":6,"stroke-linecap":"round"},surface);
+  svgEl("path",{d:grooveD,fill:"none",stroke:"rgba(146,108,38,.3)","stroke-width":2.2,"stroke-linecap":"round"},surface);
   var ladD = "M"+(W*.52).toFixed(1)+","+(grooveY+16)+
     " C"+(W*.56).toFixed(1)+","+(bodyTop+(bottomY-bodyTop)*.45).toFixed(1)+" "+
     (apexX-CELL*.35).toFixed(1)+","+(bottomY-CELL*1.5)+" "+apexX.toFixed(1)+","+(bottomY+8);
-  svgEl("path",{d:ladD,fill:"none",stroke:"rgba(146,84,64,.12)","stroke-width":5,"stroke-linecap":"round"},surface);
-  svgEl("path",{d:ladD,fill:"none",stroke:"rgba(166,96,74,.32)","stroke-width":2.2,"stroke-linecap":"round"},surface);
+  svgEl("path",{d:ladD,fill:"none",stroke:"rgba(146,108,38,.1)","stroke-width":5,"stroke-linecap":"round"},surface);
+  svgEl("path",{d:ladD,fill:"none",stroke:"rgba(146,108,38,.3)","stroke-width":2.2,"stroke-linecap":"round"},surface);
   svgEl("ellipse",{cx:(W*.24).toFixed(1),cy:(bodyTop+CELL*1.6).toFixed(1),rx:(W*.13).toFixed(1),
     ry:(CELL*1.5).toFixed(1),fill:"rgba(255,255,255,.12)",
     transform:"rotate(-14 "+(W*.24).toFixed(1)+" "+(bodyTop+CELL*1.6).toFixed(1)+")"},surface);
@@ -685,8 +684,10 @@ function buildHeart(){
   var idx = 0;
   function addCell(col, row){
     var i = idx++, x = cx(col), y = cy(row);
+    /* slight size variation so the mosaic feels hand-set, not stamped */
+    var r = CELL_R - .7 + ((i*37)%10)/10*1.5;
     var clip = svgEl("clipPath",{id:"pieceClip"+i},clips);
-    svgEl("circle",{cx:x,cy:y,r:CELL_R},clip);
+    svgEl("circle",{cx:x,cy:y,r:r.toFixed(1)},clip);
 
     var grp = svgEl("g",{class:"piece",tabindex:"0",role:"button",
       "aria-label":"خانة سورة "+SURAHS[i][0]},pieces);
@@ -694,12 +695,12 @@ function buildHeart(){
     title.textContent = "سورة "+SURAHS[i][0];
 
     var edge = Math.abs((col+.5)/cols - .5);
-    svgEl("circle",{class:"base",cx:x,cy:y,r:CELL_R,
-      fill:"hsl(43,64%,"+(94-edge*7-(i%2)*1.6).toFixed(1)+"%)"},grp);
-    var fillRect = svgEl("rect",{x:x-CELL_R,y:y+CELL_R,width:CELL_R*2,height:0,
+    svgEl("circle",{class:"base",cx:x,cy:y,r:r.toFixed(1),
+      fill:"hsl(44,62%,"+(95-edge*5-(i%3)*1.2).toFixed(1)+"%)"},grp);
+    var fillRect = svgEl("rect",{x:(x-r).toFixed(1),y:(y+r).toFixed(1),width:(r*2).toFixed(1),height:0,
       fill:"url(#goldGrad)","clip-path":"url(#pieceClip"+i+")","pointer-events":"none"},grp);
-    svgEl("circle",{cx:x,cy:y,r:CELL_R-3,fill:"none",
-      stroke:"rgba(176,138,46,.38)","stroke-width":1,"pointer-events":"none"},grp);
+    svgEl("circle",{cx:x,cy:y,r:(r-3).toFixed(1),fill:"none",
+      stroke:"rgba(176,138,46,.42)","stroke-width":1,"pointer-events":"none"},grp);
     svgEl("rect",{x:x-CELL/2,y:y-CELL/2,width:CELL,height:CELL,
       fill:"rgba(0,0,0,0)"},grp);
 
@@ -719,7 +720,7 @@ function buildHeart(){
       });
     })(i);
     if(i === selectedPiece) grp.classList.add("selected");
-    pieceEls[i] = {grp:grp, fillRect:fillRect, text:text, top:y-CELL_R, bottom:y+CELL_R};
+    pieceEls[i] = {grp:grp, fillRect:fillRect, text:text, top:y-r, bottom:y+r};
   }
   layout.vessel.forEach(function(rowCols, r){
     rowCols.slice().sort(function(a,b){ return b-a; }).forEach(function(col){ addCell(col, r); });
