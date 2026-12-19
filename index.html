@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="هدية إلكترونية لرحلة القرآن الكريم: قلب يمتلئ نورًا مع كل ورد، في القراءة والحفظ والتمكين.">
+<link rel="icon" href="data:,">
+<title>هدية القلب القرآني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06231c; --bg2:#0a352a; --panel:#0d4033; --panel2:#0a352a;
+  --ink:#f7efdb; --muted:#c9d8c8; --gold:#d4af37; --gold2:#f3d97b; --gold3:#9a7b24;
+  --emerald:#1d9e75; --rose:#e8b4b8; --line:rgba(212,175,55,.35);
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); font-family:"Cairo",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 500px at 85% -5%, rgba(212,175,55,.16), transparent 60%),
+    radial-gradient(800px 600px at 0% 30%, rgba(29,158,117,.18), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 40%,#04170f);
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:44px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 64px}
+header.hero{text-align:center;padding:26px 8px 8px}
+.basmala{font-family:"Amiri",serif;font-size:clamp(22px,4vw,32px);color:var(--gold2);margin:0 0 18px;line-height:1.6}
+h1{font-family:"Amiri",serif;font-size:clamp(38px,7vw,64px);line-height:1.35;margin:0;color:#fff8e6}
+h1 .gold{color:var(--gold2)}
+.lede{color:var(--muted);max-width:680px;margin:12px auto 0;font-size:clamp(15px,2.4vw,18px);line-height:1.9}
+.plan-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:7px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(212,175,55,.08);color:var(--gold2);font-weight:700;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;gap:22px;margin-top:26px;align-items:start}
+@media(max-width:880px){.layout{grid-template-columns:1fr}}
+/* ===== Frame & heart ===== */
+.frame-outer{
+  position:sticky;top:16px;border-radius:26px;padding:14px;
+  background:linear-gradient(145deg,#8a6d1f,#f3d97b 22%,#9a7b24 45%,#e9cf7a 68%,#7c611c);
+  box-shadow:var(--shadow);
+}
+@media(max-width:880px){.frame-outer{position:static}}
+.frame-inner{
+  border-radius:16px;padding:22px 18px 18px;text-align:center;position:relative;overflow:hidden;
+  background:
+    radial-gradient(420px 300px at 50% 0%, rgba(212,175,55,.14), transparent 65%),
+    linear-gradient(180deg,#0e4a3a,#07291f 75%);
+  border:1px solid rgba(0,0,0,.35);
+  box-shadow:inset 0 0 0 2px rgba(243,217,123,.25), inset 0 0 60px rgba(0,0,0,.45);
+}
+.corner{position:absolute;width:44px;height:44px;color:rgba(243,217,123,.55);pointer-events:none}
+.corner.tl{top:8px;right:8px}.corner.tr{top:8px;left:8px;transform:scaleX(-1)}
+.corner.bl{bottom:8px;right:8px;transform:scaleY(-1)}.corner.br{bottom:8px;left:8px;transform:scale(-1)}
+.heart-svg{width:min(340px,78vw);height:auto;display:block;margin:2px auto 0;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.pct{font-family:"Amiri",serif;font-size:44px;font-weight:700;color:var(--gold2);line-height:1;margin-top:4px}
+.pct small{font-size:20px}
+.pct-label{color:var(--muted);font-size:14px;margin-top:2px}
+.name-plate{
+  margin:16px auto 2px;max-width:340px;padding:10px 18px;border-radius:12px;
+  background:linear-gradient(180deg,#f6e3a1,#d9b84f 55%,#b8933a);color:#3d2c07;
+  box-shadow:inset 0 1px 0 #fff8dd, inset 0 -2px 4px rgba(90,66,10,.45), 0 6px 16px rgba(0,0,0,.35);
+}
+.name-plate .who{font-family:"Amiri",serif;font-size:26px;font-weight:700;line-height:1.3}
+.name-plate .what{font-size:13px;font-weight:700;opacity:.85}
+/* ===== Cards ===== */
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.card h2{margin:0 0 4px;font-size:21px;color:#fff8e6}
+.card .sub{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:rgba(0,0,0,.22);border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:12px 8px;text-align:center}
+.stat .n{font-size:24px;font-weight:900;color:var(--gold2);line-height:1.2}
+.stat .t{font-size:12.5px;color:var(--muted);font-weight:600}
+.progress-track{height:12px;border-radius:999px;background:rgba(0,0,0,.4);overflow:hidden;margin-top:14px;border:1px solid rgba(212,175,55,.25)}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--emerald),var(--gold2));transition:width .8s ease}
+.wird-range{background:rgba(212,175,55,.09);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;line-height:2;font-size:16px}
+.wird-range b{color:var(--gold2)}
+.btn{border:0;border-radius:14px;padding:12px 22px;font-weight:800;font-size:16px;transition:transform .15s ease,filter .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(180deg,#f3d97b,#cfa93e);color:#3d2c07;box-shadow:0 10px 22px rgba(212,175,55,.28)}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(212,175,55,.1)}
+.btn-danger{background:transparent;color:#f0a3a3;border:1px solid rgba(240,163,163,.4)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row .grow{flex:1}
+label.flabel{display:block;font-weight:700;font-size:14px;margin:14px 0 7px;color:#fff3d6}
+input[type=text],input[type=number],select{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(0,0,0,.28);color:var(--ink);min-height:48px;font-size:16px;
+}
+select option{color:#111}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:36px}
+.hint{font-size:13px;color:var(--muted);line-height:1.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px;min-height:44px}
+.chip[aria-pressed=true]{background:linear-gradient(180deg,#f3d97b,#cfa93e);color:#3d2c07;border-color:transparent}
+.plan-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:620px){.plan-cards{grid-template-columns:1fr}}
+.plan-card{text-align:right;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--ink);border-radius:16px;padding:16px;min-height:44px}
+.plan-card .pt{font-family:"Amiri",serif;font-size:24px;font-weight:700;color:var(--gold2)}
+.plan-card .pd{font-size:13.5px;color:var(--muted);line-height:1.85;margin-top:4px}
+.plan-card[aria-pressed=true]{border-color:var(--gold);background:rgba(212,175,55,.13);box-shadow:0 0 0 2px rgba(212,175,55,.35)}
+/* surah grid */
+.surah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.surah{position:relative;border:1px solid rgba(212,175,55,.2);background:rgba(0,0,0,.2);color:var(--muted);border-radius:12px;padding:9px 6px 7px;text-align:center;overflow:hidden;min-height:58px}
+.surah .fillbar{position:absolute;inset-inline-start:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--emerald),var(--gold2));width:0}
+.surah .sn{font-size:11px;opacity:.75;font-weight:700}
+.surah .sname{font-family:"Amiri",serif;font-size:17px;font-weight:700;line-height:1.35;color:var(--ink)}
+.surah .sa{font-size:11px;opacity:.8}
+.surah.done{background:rgba(212,175,55,.16);border-color:var(--gold);color:var(--gold2)}
+.surah.done .sname{color:var(--gold2)}
+.surah.partial{border-color:rgba(29,158,117,.7)}
+.surah.current{box-shadow:0 0 0 2px rgba(243,217,123,.65)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;line-height:2;padding:8px 16px 0}
+footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
+/* ===== Overlays ===== */
+.overlay{position:fixed;inset:0;background:rgba(2,18,13,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;overflow-y:auto}
+.overlay.open{display:flex}
+.sheet{background:linear-gradient(180deg,#0e4a3a,#07291f);border:1px solid var(--gold);border-radius:24px;max-width:620px;width:100%;padding:26px 22px;box-shadow:var(--shadow);margin:auto}
+.sheet h2{font-family:"Amiri",serif;font-size:32px;margin:0 0 6px;color:#fff8e6;text-align:center}
+.sheet .sub{text-align:center;color:var(--muted);line-height:1.9;margin:0 0 8px}
+.sheet .cta{width:100%;margin-top:20px;font-size:18px;padding:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+/* celebration */
+.celebrate{text-align:center;position:relative;overflow:hidden}
+.celebrate.khatm{background:radial-gradient(600px 400px at 50% -10%,rgba(243,217,123,.35),transparent 60%),linear-gradient(180deg,#11614a,#07291f)}
+.medal{font-size:74px;line-height:1.15;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.celebrate h2{font-size:38px}
+.celebrate .dua{font-family:"Amiri",serif;font-size:21px;line-height:2;color:var(--gold2);margin:10px 4px}
+.celebrate .meta{color:var(--muted);line-height:1.9}
+.confetti{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;opacity:0;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(560px) rotate(680deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}.progress-fill{transition:none}html{scroll-behavior:auto}}
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:16px;max-width:560px;margin:0 auto;background:#0e4a3a;border:1px solid var(--gold);color:var(--ink);border-radius:16px;padding:14px 18px;text-align:center;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s;z-index:60;line-height:1.8}
+.toast.show{opacity:1;transform:none}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <p class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h1>هدية <span class="gold">القلب القرآني</span></h1>
+    <p class="lede">قلبٌ يمتلئ نورًا آيةً بعد آية. حدّد وردك اليومي، وكلما أتممتَه ازداد القلب إشراقًا حتى تكتمل الختمة بإذن الله.</p>
+    <div class="plan-badge" id="planBadge">خطة الحفظ</div>
+  </header>
+
+  <div class="layout">
+    <!-- Frame -->
+    <section aria-label="برواز القلب">
+      <div class="frame-outer">
+        <div class="frame-inner">
+          <svg class="corner tl" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="corner tr" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="corner bl" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="corner br" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <svg class="heart-svg" viewBox="0 0 100 96" role="img" aria-label="قلب يمتلئ بالذهب كلما تقدمت في القرآن">
+            <defs>
+              <clipPath id="heartClip"><path d="M50 90C24 68 6 50 6 30.5 6 16 16.5 6 29 6c9.5 0 17.5 5.4 21 13.6C53.5 11.4 61.5 6 71 6c12.5 0 23 10 23 24.5C94 50 76 68 50 90Z"/></clipPath>
+              <linearGradient id="goldGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#b8860b"/><stop offset=".55" stop-color="#e7c65a"/><stop offset="1" stop-color="#fff0b3"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 90C24 68 6 50 6 30.5 6 16 16.5 6 29 6c9.5 0 17.5 5.4 21 13.6C53.5 11.4 61.5 6 71 6c12.5 0 23 10 23 24.5C94 50 76 68 50 90Z" fill="rgba(255,255,255,.05)"/>
+            <g id="tiles" clip-path="url(#heartClip)"></g>
+            <path d="M50 90C24 68 6 50 6 30.5 6 16 16.5 6 29 6c9.5 0 17.5 5.4 21 13.6C53.5 11.4 61.5 6 71 6c12.5 0 23 10 23 24.5C94 50 76 68 50 90Z" fill="none" stroke="url(#goldGrad)" stroke-width="2.2"/>
+          </svg>
+          <div class="pct"><span id="pctNum">٠</span><small>٪</small></div>
+          <div class="pct-label" id="pctLabel">من نور القرآن في القلب</div>
+          <div class="name-plate">
+            <div class="who" id="plateName">صاحب الهدية</div>
+            <div class="what" id="plateWhat">في رحلة حفظ كتاب الله</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panels -->
+    <main>
+      <section class="card" aria-label="إحصائيات التقدم">
+        <div class="stats">
+          <div class="stat"><div class="n" id="stSurahs">٠</div><div class="t">سورة مكتملة من ١١٤</div></div>
+          <div class="stat"><div class="n" id="stAyahs">٠</div><div class="t">آية من ٦٢٣٦</div></div>
+          <div class="stat"><div class="n" id="stStreak">٠</div><div class="t">يوم متتالٍ من الورد</div></div>
+          <div class="stat"><div class="n" id="stDays">—</div><div class="t">يوم متبقٍّ للختمة</div></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </section>
+
+      <section class="card" id="wirdCard" aria-label="ورد اليوم">
+        <h2 id="wirdTitle">ورد اليوم</h2>
+        <p class="sub" id="wirdSub">وردك اليومي كما حددتَه في خطتك.</p>
+        <div class="wird-range" id="wirdRange"></div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn btn-gold grow" id="doneWirdBtn">أتممتُ ورد اليوم ✓</button>
+          <button class="btn btn-ghost" id="undoBtn">تراجع</button>
+        </div>
+        <label class="flabel" for="partialRange">أنجزتَ جزءًا فقط؟ علّم ما أتممتَه فعلًا</label>
+        <div class="row">
+          <div class="grow"><input type="range" id="partialRange" min="0" max="26" value="0" step="1"></div>
+          <b id="partialVal" style="color:var(--gold2);min-width:74px;text-align:center">٠ آية</b>
+          <button class="btn btn-ghost" id="partialBtn">تسجيل الجزء</button>
+        </div>
+        <p class="hint" id="streakHint"></p>
+      </section>
+
+      <section class="card" aria-label="تسجيل يدوي">
+        <h2>تسجيل يدوي</h2>
+        <p class="sub">أتممتَ أكثر من الورد، أو تريد تعليم سورة بعينها؟ اختر السورة وحرّك المؤشر إلى آخر آية أتممتَها منها.</p>
+        <div class="two">
+          <div>
+            <label class="flabel" for="manualSurah">السورة</label>
+            <select id="manualSurah"></select>
+          </div>
+          <div>
+            <label class="flabel" for="manualAyahNum">الآيات المُتمّة منها</label>
+            <input type="number" id="manualAyahNum" min="0" value="0">
+          </div>
+        </div>
+        <input type="range" id="manualRange" min="0" max="7" value="0" step="1" aria-label="عدد الآيات المتمة من السورة المختارة">
+        <div class="row">
+          <span class="hint grow" id="manualHint"></span>
+          <button class="btn btn-ghost" id="manualFullBtn">إتمام السورة كلها</button>
+          <button class="btn btn-gold" id="manualSaveBtn">حفظ التسجيل</button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="سور القرآن">
+        <h2>سور القرآن الكريم</h2>
+        <p class="sub">اضغط أي سورة لتسجيل تقدمك فيها يدويًا.</p>
+        <div class="legend">
+          <span><i style="background:#d4af37"></i>مكتملة</span>
+          <span><i style="background:#1d9e75"></i>جارية</span>
+          <span><i style="background:rgba(255,255,255,.18)"></i>لم تبدأ</span>
+        </div>
+        <div class="surah-grid" id="surahGrid"></div>
+      </section>
+
+      <section class="card" aria-label="إعدادات الخطة">
+        <h2>إعدادات الخطة</h2>
+        <p class="sub">عدّل اسمك أو نوع خطتك أو مقدار وردك اليومي في أي وقت، ولن يضيع تقدمك.</p>
+        <div class="row">
+          <button class="btn btn-ghost" id="editPlanBtn">تعديل الخطة</button>
+          <button class="btn btn-danger" id="resetBtn">بدء خطة جديدة من الصفر</button>
+        </div>
+        <p class="hint" style="margin-top:12px">يُحفظ تقدمك تلقائيًا في متصفح هذا الجهاز، فيبقى كما هو عند إغلاق الصفحة وفتحها من جديد.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="ayah">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div>
+    <div>هدية إلكترونية لصاحب القلب القرآني — بارك الله فيك، وجزاك خيرًا، وأنبتك نباتًا حسنًا، وأصلح شأنك.</div>
+  </footer>
+</div>
+
+<!-- ===== Setup overlay ===== -->
+<div class="overlay" id="setupOverlay" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+  <div class="sheet">
+    <h2 id="setupTitle">أهلًا بك في هديتك</h2>
+    <p class="sub">أجب عن أسئلة سريعة، وسيُبنى تحديك اليومي على إجاباتك: قلبٌ يمتلئ نورًا مع كل ورد تُتمّه.</p>
+
+    <label class="flabel" for="inName">ما اسم صاحب الهدية؟</label>
+    <input type="text" id="inName" placeholder="مثال: فاطمة الزهراء" autocomplete="name">
+
+    <label class="flabel">ما نوع خطتك؟</label>
+    <div class="plan-cards" id="planCards">
+      <button type="button" class="plan-card" data-plan="reading" aria-pressed="false">
+        <div class="pt">قراءة</div>
+        <div class="pd">ختمة تلاوة وقراءة بورد يومي ثابت، من الفاتحة إلى الناس أو بالعكس.</div>
+      </button>
+      <button type="button" class="plan-card" data-plan="memorize" aria-pressed="true">
+        <div class="pt">حفظ</div>
+        <div class="pd">حفظ جديد للقرآن الكريم، آيةً آية أو ربعًا ربعًا، حتى الختمة.</div>
+      </button>
+      <button type="button" class="plan-card" data-plan="tamkeen" aria-pressed="false">
+        <div class="pt">تمكين (مراجعة)</div>
+        <div class="pd">لمن ختم القرآن حفظًا من قبل ويريد المراجعة والتثبيت والإتقان.</div>
+      </button>
+    </div>
+
+    <div class="two">
+      <div>
+        <label class="flabel" for="inDirection">من أين تبدأ؟</label>
+        <select id="inDirection">
+          <option value="forward">من الفاتحة إلى الناس</option>
+          <option value="backward">من الناس إلى الفاتحة</option>
+        </select>
+      </div>
+      <div>
+        <label class="flabel" for="inStartSurah">أين وصلتَ حتى الآن؟ (آخر سورة أتممتَ منها شيئًا)</label>
+        <select id="inStartSurah"></select>
+      </div>
+    </div>
+    <label class="flabel" for="inStartAyah">آخر آية أتممتَها من هذه السورة (٠ إن لم تبدأها)</label>
+    <input type="number" id="inStartAyah" min="0" value="0">
+    <p class="hint" id="startHint"></p>
+
+    <label class="flabel">ما مقدار وردك اليومي؟</label>
+    <div class="chips" id="amountChips">
+      <button type="button" class="chip" data-amount="ayah" aria-pressed="false">بالآيات</button>
+      <button type="button" class="chip" data-amount="page" aria-pressed="false">صفحة</button>
+      <button type="button" class="chip" data-amount="rub" aria-pressed="true">ربع حزب</button>
+      <button type="button" class="chip" data-amount="half" aria-pressed="false">نصف حزب</button>
+      <button type="button" class="chip" data-amount="hizb" aria-pressed="false">حزب</button>
+      <button type="button" class="chip" data-amount="juz" aria-pressed="false">جزء</button>
+    </div>
+    <div class="two" style="margin-top:6px">
+      <div>
+        <label class="flabel" for="inAmountCount">العدد كل يوم</label>
+        <input type="number" id="inAmountCount" min="1" max="500" value="1">
+      </div>
+      <div>
+        <label class="flabel">يعادل تقريبًا</label>
+        <div class="wird-range" id="amountPreview" style="padding:11px 14px"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-gold cta" id="startBtn">ابدأ التحدي 🌿</button>
+  </div>
+</div>
+
+<!-- ===== Edit plan overlay ===== -->
+<div class="overlay" id="editOverlay" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="sheet">
+    <h2 id="editTitle">تعديل الخطة</h2>
+    <p class="sub">لن يتأثر ما أتممتَه حتى الآن.</p>
+    <label class="flabel" for="edName">اسم صاحب الهدية</label>
+    <input type="text" id="edName">
+    <label class="flabel">نوع الخطة</label>
+    <div class="plan-cards" id="edPlanCards">
+      <button type="button" class="plan-card" data-plan="reading" aria-pressed="false"><div class="pt">قراءة</div><div class="pd">ختمة تلاوة بورد يومي.</div></button>
+      <button type="button" class="plan-card" data-plan="memorize" aria-pressed="false"><div class="pt">حفظ</div><div class="pd">حفظ جديد حتى الختمة.</div></button>
+      <button type="button" class="plan-card" data-plan="tamkeen" aria-pressed="false"><div class="pt">تمكين (مراجعة)</div><div class="pd">للخاتمين: مراجعة وتثبيت وإتقان.</div></button>
+    </div>
+    <label class="flabel">مقدار الورد اليومي</label>
+    <div class="chips" id="edAmountChips">
+      <button type="button" class="chip" data-amount="ayah" aria-pressed="false">بالآيات</button>
+      <button type="button" class="chip" data-amount="page" aria-pressed="false">صفحة</button>
+      <button type="button" class="chip" data-amount="rub" aria-pressed="false">ربع حزب</button>
+      <button type="button" class="chip" data-amount="half" aria-pressed="false">نصف حزب</button>
+      <button type="button" class="chip" data-amount="hizb" aria-pressed="false">حزب</button>
+      <button type="button" class="chip" data-amount="juz" aria-pressed="false">جزء</button>
+    </div>
+    <label class="flabel" for="edAmountCount">العدد كل يوم</label>
+    <input type="number" id="edAmountCount" min="1" max="500" value="1">
+    <p class="hint" id="edAmountPreview"></p>
+    <div class="row" style="margin-top:16px">
+      <button class="btn btn-gold grow" id="edSaveBtn">حفظ التعديلات</button>
+      <button class="btn btn-ghost" id="edCancelBtn">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Celebration overlay ===== -->
+<div class="overlay" id="celebrateOverlay" role="dialog" aria-modal="true" aria-labelledby="celTitle">
+  <div class="sheet celebrate" id="celebrateSheet">
+    <div class="medal" id="celMedal">🏆</div>
+    <h2 id="celTitle">أتممتَ سورة!</h2>
+    <div class="dua" id="celDua"></div>
+    <p class="meta" id="celMeta"></p>
+    <button class="btn btn-gold cta" id="celCloseBtn">الحمد لله، أكمل الرحلة</button>
+  </div>
+</div>
+
+<!-- ===== Dua overlay ===== -->
+<div class="overlay" id="duaOverlay" role="dialog" aria-modal="true" aria-labelledby="duaTitle">
+  <div class="sheet celebrate">
+    <div class="medal">🌿</div>
+    <h2 id="duaTitle">بارك الله فيك</h2>
+    <div class="dua" id="duaText"></div>
+    <p class="meta" id="duaMeta"></p>
+    <button class="btn btn-gold cta" id="duaCloseBtn">آمين، ولك بالمثل</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ Quran data: 114 surahs, ayah counts (total 6236) ============ */
+var SURAHS = [
+["الفاتحة",7],["البقرة",286],["آل عمران",200],["النساء",176],["المائدة",120],["الأنعام",165],
+["الأعراف",206],["الأنفال",75],["التوبة",129],["يونس",109],["هود",123],["يوسف",111],
+["الرعد",43],["إبراهيم",52],["الحجر",99],["النحل",128],["الإسراء",111],["الكهف",110],
+["مريم",98],["طه",135],["الأنبياء",112],["الحج",78],["المؤمنون",118],["النور",64],
+["الفرقان",77],["الشعراء",227],["النمل",93],["القصص",88],["العنكبوت",69],["الروم",60],
+["لقمان",34],["السجدة",30],["الأحزاب",73],["سبأ",54],["فاطر",45],["يس",83],
+["الصافات",182],["ص",88],["الزمر",75],["غافر",85],["فصلت",54],["الشورى",53],
+["الزخرف",89],["الدخان",59],["الجاثية",37],["الأحقاف",35],["محمد",38],["الفتح",29],
+["الحجرات",18],["ق",45],["الذاريات",60],["الطور",49],["النجم",62],["القمر",55],
+["الرحمن",78],["الواقعة",96],["الحديد",29],["المجادلة",22],["الحشر",24],["الممتحنة",13],
+["الصف",14],["الجمعة",11],["المنافقون",11],["التغابن",18],["الطلاق",12],["التحريم",12],
+["الملك",30],["القلم",52],["الحاقة",52],["المعارج",44],["نوح",28],["الجن",28],
+["المزمل",20],["المدثر",56],["القيامة",40],["الإنسان",31],["المرسلات",50],["النبأ",40],
+["النازعات",46],["عبس",42],["التكوير",29],["الانفطار",19],["المطففين",36],["الانشقاق",25],
+["البروج",22],["الطارق",17],["الأعلى",19],["الغاشية",26],["الفجر",30],["البلد",20],
+["الشمس",15],["الليل",21],["الضحى",11],["الشرح",8],["التين",8],["العلق",19],
+["القدر",5],["البينة",8],["الزلزلة",8],["العاديات",11],["القارعة",11],["التكاثر",8],
+["العصر",3],["الهمزة",9],["الفيل",5],["قريش",4],["الماعون",7],["الكوثر",3],
+["الكافرون",6],["النصر",3],["المسد",5],["الإخلاص",4],["الفلق",5],["الناس",6]
+];
+var TOTAL_AYAHS = 6236;
+var AMOUNTS = { ayah:{label:"آية",ayahs:1}, page:{label:"صفحة",ayahs:10}, rub:{label:"ربع حزب",ayahs:26},
+  half:{label:"نصف حزب",ayahs:52}, hizb:{label:"حزب",ayahs:104}, juz:{label:"جزء",ayahs:208} };
+var PLANS = {
+  reading:{ name:"خطة القراءة", plate:"في ختمة تلاوة كتاب الله", verb:"اقرأ", done:"أتممتُ ورد القراءة ✓",
+    wirdTitle:"ورد القراءة اليوم", unit:"قراءة",
+    duas:["بارك الله فيك، وجزاك الله خيرًا، وجعل القرآن ربيع قلبك ونور صدرك، وأنبتك نباتًا حسنًا، وأصلح شأنك كله.",
+          "تقبل الله تلاوتك، وجعل كل حرفٍ قرأتَه نورًا في قلبك ورفعةً في درجتك، وبارك لك في وقتك وعمرك.",
+          "جزاك الله خيرًا على وردك، وجعل القرآن حجةً لك لا عليك، وثبّت قلبك على طاعته."],
+    surahDua:"بارك الله فيك، أتممتَ تلاوة سورة {s}. جعلها الله نورًا يمشي بين يديك، وتقبل منك ورفع درجتك.",
+    khatmDua:"بارك الله فيك، ختمتَ كتاب الله تلاوةً. تقبل الله منك، وجعل القرآن ربيع قلبك ونور صدرك وجلاء حزنك وذهاب همك." },
+  memorize:{ name:"خطة الحفظ", plate:"في رحلة حفظ كتاب الله", verb:"احفظ", done:"أتممتُ ورد الحفظ ✓",
+    wirdTitle:"ورد الحفظ اليوم", unit:"حفظ",
+    duas:["بارك الله فيك، وجزاك الله خيرًا، وأنبتك نباتًا حسنًا، وأصلح شأنك، وثبّت ما حفظتَ في قلبك ثبات الجبال.",
+          "تقبل الله حفظك، وجعل آياته نورًا في صدرك، ويسّر لك إتمام الختمة على خير وجه.",
+          "جزاك الله خيرًا، وجعلك من أهل القرآن الذين هم أهل الله وخاصته، وبارك لك في ذاكرتك ووقتك."],
+    surahDua:"بارك الله فيك، أتممتَ حفظ سورة {s}. ثبّتها الله في قلبك، وجعلها شفيعةً لك يوم القيامة، ويسّر لك ما بعدها.",
+    khatmDua:"بارك الله فيك، ختمتَ حفظ كتاب الله كاملًا. جعلك الله من أهل القرآن وخاصته، وثبّته في صدرك، ونفعك به في الدنيا والآخرة." },
+  tamkeen:{ name:"خطة التمكين (المراجعة)", plate:"في تمكين ومراجعة كتاب الله", verb:"راجِع وثبّت", done:"أتممتُ ورد التمكين ✓",
+    wirdTitle:"ورد التمكين والمراجعة اليوم", unit:"تمكين",
+    duas:["بارك الله فيك، وجزاك الله خيرًا، وثبّت القرآن في قلبك حتى لا يفلت منه حرف، وأنبتك نباتًا حسنًا، وأصلح شأنك.",
+          "تقبل الله مراجعتك، وجعل إتقانك نورًا لك في الدنيا وشفاعةً لك في الآخرة.",
+          "جزاك الله خيرًا على تعاهدك كتابه، وجعلك من المهرة بالقرآن مع السفرة الكرام البررة."],
+    surahDua:"بارك الله فيك، أتممتَ تمكين سورة {s} ومراجعتها. ثبّتها الله في قلبك إتقانًا لا يزول، ورفع درجتك بها.",
+    khatmDua:"بارك الله فيك، أتممتَ مراجعة القرآن الكريم كاملًا وتمكينه. جعلك الله من المهرة بالقرآن، وثبّته في صدرك إلى أن تلقاه." }
+};
+var STORE_KEY = "quran-heart-gift-v1";
+
+/* ============ State ============ */
+var state = null;
+function freshState(){ return { setupDone:false, name:"", plan:"memorize", direction:"forward",
+  amountType:"rub", amountCount:1, progress:{}, streak:0, lastWirdDate:"", duaIdx:0, history:[] }; }
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){
+  try{ var raw = localStorage.getItem(STORE_KEY); if(raw){ var s = JSON.parse(raw); if(s && s.progress) return s; } }catch(e){}
+  return freshState();
+}
+state = load();
+
+/* ============ Helpers ============ */
+function $(id){ return document.getElementById(id); }
+var AR = "٠١٢٣٤٥٦٧٨٩";
+function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; }); }
+function order(){ var a=[]; for(var i=0;i<114;i++) a.push(state.direction==="backward" ? 113-i : i); return a; }
+function doneOf(i){ return Math.min(state.progress[i]||0, SURAHS[i][1]); }
+function totalDone(){ var t=0; for(var i=0;i<114;i++) t+=doneOf(i); return t; }
+function surahsDone(){ var t=0; for(var i=0;i<114;i++) if(doneOf(i)>=SURAHS[i][1]) t++; return t; }
+function dailyAyahs(){ return Math.max(1,(AMOUNTS[state.amountType].ayahs)*(state.amountCount||1)); }
+function amountText(){ var a=AMOUNTS[state.amountType]; return (state.amountCount>1? ar(state.amountCount)+" × ":"") + a.label; }
+function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function yesterdayStr(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+
+/* Simulate advancing n ayahs along the plan order from current progress.
+   Returns {endSurah, endAyah, applied} without mutating. */
+function simulate(n){
+  var ord = order(), left = n, endSurah = -1, endAyah = 0, applied = 0;
+  for(var k=0;k<ord.length && left>0;k++){
+    var i = ord[k], room = SURAHS[i][1] - doneOf(i);
+    if(room<=0) continue;
+    var take = Math.min(room, left);
+    left -= take; applied += take; endSurah = i; endAyah = doneOf(i)+take;
+  }
+  return { endSurah:endSurah, endAyah:endAyah, applied:applied };
+}
+function currentPos(){
+  var ord = order();
+  for(var k=0;k<ord.length;k++){ var i=ord[k]; if(doneOf(i)<SURAHS[i][1]) return { surah:i, ayah:doneOf(i)+1 }; }
+  return null;
+}
+/* Apply n ayahs; returns list of newly completed surah indexes. */
+function advance(n){
+  var before = {}; for(var i=0;i<114;i++) before[i] = doneOf(i)>=SURAHS[i][1];
+  var ord = order(), left = n;
+  for(var k=0;k<ord.length && left>0;k++){
+    var idx = ord[k], room = SURAHS[idx][1] - doneOf(idx);
+    if(room<=0) continue;
+    var take = Math.min(room, left);
+    state.progress[idx] = doneOf(idx)+take; left -= take;
+  }
+  var newly = [];
+  for(var j=0;j<114;j++) if(!before[j] && doneOf(j)>=SURAHS[j][1]) newly.push(j);
+  return newly;
+}
+function snapshot(){ return JSON.stringify({progress:state.progress, streak:state.streak, lastWirdDate:state.lastWirdDate}); }
+function pushHistory(){ state.history.push(snapshot()); if(state.history.length>30) state.history.shift(); }
+
+/* ============ Heart mosaic ============ */
+var tileEls = [];
+function buildHeart(){
+  var g = $("tiles"), ns = "http://www.w3.org/2000/svg", cells = [];
+  var step = 4.6;
+  for(var y=4; y<94; y+=step){
+    for(var x=3; x<98; x+=step){
+      cells.push({x:x, y:y});
+    }
+  }
+  /* fill from the tip upward, like a heart growing */
+  cells.sort(function(a,b){ return b.y-a.y || Math.abs(a.x-50)-Math.abs(b.x-50); });
+  cells.forEach(function(c, idx){
+    var r = document.createElementNS(ns,"rect");
+    r.setAttribute("x", c.x); r.setAttribute("y", c.y);
+    r.setAttribute("width", step-0.9); r.setAttribute("height", step-0.9);
+    r.setAttribute("rx", 1.1);
+    r.setAttribute("fill", "rgba(255,255,255,0.055)");
+    r.setAttribute("stroke", "rgba(243,217,123,0.10)");
+    r.setAttribute("stroke-width", "0.35");
+    g.appendChild(r); tileEls.push(r);
+  });
+}
+function paintHeart(frac){
+  var lit = Math.round(frac * tileEls.length);
+  for(var i=0;i<tileEls.length;i++){
+    if(i<lit){
+      var t = tileEls.length>1 ? i/(tileEls.length-1) : 0;
+      tileEls[i].setAttribute("fill", t>0.82 ? "#ffe9a3" : (t>0.45 ? "#e7c65a" : "#c99b2e"));
+      tileEls[i].setAttribute("stroke", "rgba(90,66,10,0.35)");
+    } else {
+      tileEls[i].setAttribute("fill", "rgba(255,255,255,0.055)");
+      tileEls[i].setAttribute("stroke", "rgba(243,217,123,0.10)");
+    }
+  }
+}
+
+/* ============ Rendering ============ */
+function render(){
+  var plan = PLANS[state.plan];
+  var done = totalDone(), frac = done/TOTAL_AYAHS;
+  var pct = Math.floor(frac*1000)/10;
+  $("pctNum").textContent = ar(pct % 1 === 0 ? pct : pct.toFixed(1));
+  $("pctLabel").textContent = "من نور القرآن في القلب — " + plan.unit;
+  paintHeart(frac);
+  $("progressFill").style.width = (frac*100)+"%";
+  $("plateName").textContent = state.name || "صاحب الهدية";
+  $("plateWhat").textContent = plan.plate;
+  $("planBadge").textContent = plan.name + " · الورد اليومي: " + amountText();
+  $("stSurahs").textContent = ar(surahsDone());
+  $("stAyahs").textContent = ar(done);
+  $("stStreak").textContent = ar(state.streak||0);
+  var remaining = TOTAL_AYAHS - done;
+  $("stDays").textContent = remaining===0 ? "٠" : ar(Math.ceil(remaining/dailyAyahs()));
+
+  /* Wird card */
+  $("wirdTitle").textContent = plan.wirdTitle;
+  $("doneWirdBtn").textContent = plan.done;
+  var pos = currentPos();
+  if(!pos){
+    $("wirdRange").innerHTML = "🎉 <b>اكتملت الختمة!</b> بارك الله فيك. يمكنك بدء خطة جديدة من إعدادات الخطة بالأسفل متى شئت.";
+    $("doneWirdBtn").disabled = true;
+    $("partialRange").max = 0; $("partialRange").value = 0;
+  } else {
+    $("doneWirdBtn").disabled = false;
+    var sim = simulate(dailyAyahs());
+    var fromTxt = "سورة <b>"+SURAHS[pos.surah][0]+"</b> من الآية <b>"+ar(pos.ayah)+"</b>";
+    var toTxt = "إلى سورة <b>"+SURAHS[sim.endSurah][0]+"</b> الآية <b>"+ar(sim.endAyah)+"</b>";
+    $("wirdRange").innerHTML = plan.verb + " اليوم ("+amountText()+" ≈ "+ar(sim.applied)+" آية):<br>"+fromTxt+"<br>"+toTxt;
+    $("partialRange").max = sim.applied;
+    if(+$("partialRange").value > sim.applied) $("partialRange").value = sim.applied;
+  }
+  $("partialVal").textContent = ar($("partialRange").value)+" آية";
+  var doneToday = state.lastWirdDate === todayStr();
+  $("streakHint").textContent = doneToday
+    ? "أتممتَ ورد اليوم، تقبل الله منك. إن زدتَ فوقه فهو خيرٌ إلى خير، وسلسلتك اليوم " + ar(state.streak) + " يوم."
+    : (state.streak>0 ? "سلسلتك الحالية " + ar(state.streak) + " يوم متتالٍ — أتمم ورد اليوم لتحافظ عليها." : "ابدأ اليوم أول أيام سلسلتك، ولو بآية واحدة.");
+  $("undoBtn").disabled = !state.history.length;
+  renderSurahs(pos ? pos.surah : -1);
+  syncManual(false);
+}
+function renderSurahs(currentIdx){
+  var grid = $("surahGrid"); grid.innerHTML = "";
+  for(var i=0;i<114;i++){
+    (function(i){
+      var d = doneOf(i), total = SURAHS[i][1];
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "surah" + (d>=total ? " done" : (d>0 ? " partial" : "")) + (i===currentIdx ? " current" : "");
+      b.setAttribute("aria-label", "سورة "+SURAHS[i][0]+"، أتممت "+d+" من "+total+" آية");
+      b.innerHTML = '<div class="sn">'+ar(i+1)+'</div><div class="sname">'+SURAHS[i][0]+'</div>'+
+        '<div class="sa">'+(d>=total ? "✓ مكتملة" : ar(d)+" / "+ar(total)+" آية")+'</div>'+
+        '<div class="fillbar" style="width:'+(d/total*100)+'%"></div>';
+      b.addEventListener("click", function(){
+        $("manualSurah").value = i; syncManual(true);
+        $("manualSurah").scrollIntoView({behavior:"smooth", block:"center"});
+      });
+      grid.appendChild(b);
+    })(i);
+  }
+}
+
+/* ============ Manual marking ============ */
+function syncManual(fromSurah){
+  var i = +$("manualSurah").value || 0;
+  var total = SURAHS[i][1];
+  $("manualRange").max = total;
+  $("manualAyahNum").max = total;
+  if(fromSurah){
+    $("manualRange").value = doneOf(i);
+    $("manualAyahNum").value = doneOf(i);
+  }
+  var v = Math.max(0, Math.min(total, +$("manualRange").value || 0));
+  $("manualHint").textContent = "سورة "+SURAHS[i][0]+": "+ar(v)+" من "+ar(total)+" آية" + (v>=total ? " — مكتملة ✓" : "");
+}
+
+/* ============ Celebrations & dua ============ */
+function confetti(sheet, count){
+  var colors = ["#f3d97b","#d4af37","#1d9e75","#e8b4b8","#fff3d6"];
+  for(var i=0;i<count;i++){
+    var c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = (Math.random()*100)+"%";
+    c.style.background = colors[i%colors.length];
+    c.style.animationDuration = (2.2+Math.random()*2.2)+"s";
+    c.style.animationDelay = (Math.random()*0.7)+"s";
+    sheet.appendChild(c);
+    (function(el){ setTimeout(function(){ el.remove(); }, 5600); })(c);
+  }
+}
+function nextDua(){
+  var duas = PLANS[state.plan].duas;
+  var d = duas[(state.duaIdx||0) % duas.length];
+  state.duaIdx = (state.duaIdx||0)+1;
+  return d;
+}
+function celebrate(newly){
+  var plan = PLANS[state.plan];
+  var sheet = $("celebrateSheet");
+  if(totalDone() >= TOTAL_AYAHS){
+    sheet.classList.add("khatm");
+    $("celMedal").textContent = "👑";
+    $("celTitle").textContent = "ختمتَ القرآن الكريم!";
+    $("celDua").textContent = plan.khatmDua;
+    $("celMeta").innerHTML = (state.name ? "يا <b>"+escapeHtml(state.name)+"</b>، " : "") +
+      "أتممتَ ١١٤ سورة و٦٢٣٦ آية في " + plan.name + ".<br>سلسلة الورد: " + ar(state.streak) + " يوم متتالٍ. جعلها الله ختمةً مباركة متقبلة.";
+    confetti(sheet, 130);
+  } else {
+    sheet.classList.remove("khatm");
+    $("celMedal").textContent = "🏆";
+    var names = newly.map(function(i){ return "سورة "+SURAHS[i][0]; }).join(" و");
+    $("celTitle").textContent = newly.length>1 ? "أتممتَ "+ar(newly.length)+" سور!" : "أتممتَ "+names+"!";
+    $("celDua").textContent = plan.surahDua.replace("{s}", newly.map(function(i){return SURAHS[i][0];}).join(" و")) +
+      " " + nextDua();
+    $("celMeta").innerHTML = "أكملتَ حتى الآن <b>"+ar(surahsDone())+"</b> من ١١٤ سورة، وبقي على الختمة <b>"+ar(114-surahsDone())+"</b> سورة.";
+    confetti(sheet, 70);
+  }
+  $("celebrateOverlay").classList.add("open");
+}
+function showDua(extraMeta){
+  $("duaText").textContent = nextDua();
+  $("duaMeta").innerHTML = extraMeta || ("سلسلة الورد: <b>"+ar(state.streak)+"</b> يوم متتالٍ · أكملتَ <b>"+ar(surahsDone())+"</b> من ١١٤ سورة.");
+  $("duaOverlay").classList.add("open");
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3400);
+}
+
+/* ============ Wird completion ============ */
+function completeWird(n, isFullWird){
+  if(n<=0){ toast("حرّك المؤشر أولًا إلى ما أتممتَه فعلًا، ولو آية واحدة."); return; }
+  pushHistory();
+  var newly = advance(n);
+  if(isFullWird && state.lastWirdDate !== todayStr()){
+    state.streak = (state.lastWirdDate === yesterdayStr()) ? (state.streak||0)+1 : 1;
+    state.lastWirdDate = todayStr();
+  }
+  save(); render();
+  if(newly.length) celebrate(newly);
+  else if(isFullWird) showDua();
+  else toast("سُجّل ما أتممتَه، بارك الله فيك. القلب ازداد نورًا.");
+}
+
+/* ============ Setup ============ */
+var setupPlan = "memorize", setupAmount = "rub";
+function fillSurahSelect(sel, withNone){
+  sel.innerHTML = "";
+  if(withNone){
+    var o = document.createElement("option"); o.value = -1; o.textContent = "لم أبدأ بعد — من أول الخطة";
+    sel.appendChild(o);
+  }
+  for(var i=0;i<114;i++){
+    var op = document.createElement("option");
+    op.value = i; op.textContent = ar(i+1)+" — سورة "+SURAHS[i][0]+" ("+ar(SURAHS[i][1])+" آية)";
+    sel.appendChild(op);
+  }
+}
+function amountPreviewText(type, count){
+  var a = AMOUNTS[type];
+  var ayahs = a.ayahs * Math.max(1,count||1);
+  var days = Math.ceil(TOTAL_AYAHS/ayahs);
+  return ar(ayahs)+" آية يوميًا · الختمة في نحو "+ar(days)+" يوم";
+}
+function wirePickers(cardsId, chipsId, onPlan, onAmount){
+  $(cardsId).querySelectorAll(".plan-card").forEach(function(c){
+    c.addEventListener("click", function(){
+      $(cardsId).querySelectorAll(".plan-card").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      c.setAttribute("aria-pressed","true"); onPlan(c.getAttribute("data-plan"));
+    });
+  });
+  $(chipsId).querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click", function(){
+      $(chipsId).querySelectorAll(".chip").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      c.setAttribute("aria-pressed","true"); onAmount(c.getAttribute("data-amount"));
+    });
+  });
+}
+function setPressed(containerId, attr, value){
+  $(containerId).querySelectorAll("["+attr+"]").forEach(function(x){
+    x.setAttribute("aria-pressed", x.getAttribute(attr)===value ? "true" : "false");
+  });
+}
+function refreshSetupPreview(){
+  $("amountPreview").textContent = amountPreviewText(setupAmount, +$("inAmountCount").value);
+  var s = +$("inStartSurah").value;
+  if(s<0){ $("startHint").textContent = "ستبدأ من أول سورة في اتجاه خطتك، والقلب فارغ ينتظر أول ورد."; }
+  else{
+    $("inStartAyah").max = SURAHS[s][1];
+    $("startHint").textContent = "سورة "+SURAHS[s][0]+" فيها "+ar(SURAHS[s][1])+" آية. ما قبلها في اتجاه خطتك سيُحسب مكتملًا، ويبدأ وردك من حيث وقفتَ.";
+  }
+}
+function startChallenge(){
+  var name = $("inName").value.trim();
+  state = freshState();
+  state.setupDone = true;
+  state.name = name;
+  state.plan = setupPlan;
+  state.direction = $("inDirection").value;
+  state.amountType = setupAmount;
+  state.amountCount = Math.max(1, Math.min(500, +$("inAmountCount").value || 1));
+  var s = +$("inStartSurah").value;
+  if(s>=0){
+    var ord = order();
+    var posInOrder = ord.indexOf(s);
+    for(var k=0;k<posInOrder;k++) state.progress[ord[k]] = SURAHS[ord[k]][1];
+    var a = Math.max(0, Math.min(SURAHS[s][1], +$("inStartAyah").value || 0));
+    if(a>0) state.progress[s] = a;
+  }
+  save();
+  $("setupOverlay").classList.remove("open");
+  render();
+  toast(name ? "أهلًا بك يا "+name+"، بدأ التحدي. بارك الله فيك." : "بدأ التحدي، بارك الله فيك.");
+}
+
+/* ============ Edit plan ============ */
+var edPlan = "memorize", edAmount = "rub";
+function openEdit(){
+  $("edName").value = state.name || "";
+  edPlan = state.plan; edAmount = state.amountType;
+  setPressed("edPlanCards","data-plan",edPlan);
+  setPressed("edAmountChips","data-amount",edAmount);
+  $("edAmountCount").value = state.amountCount || 1;
+  $("edAmountPreview").textContent = amountPreviewText(edAmount, +$("edAmountCount").value);
+  $("editOverlay").classList.add("open");
+}
+
+/* ============ Wire up ============ */
+function init(){
+  buildHeart();
+  fillSurahSelect($("manualSurah"), false);
+  fillSurahSelect($("inStartSurah"), true);
+  $("inStartSurah").value = -1;
+
+  wirePickers("planCards","amountChips",
+    function(p){ setupPlan = p; },
+    function(a){ setupAmount = a; refreshSetupPreview(); });
+  $("inAmountCount").addEventListener("input", refreshSetupPreview);
+  $("inStartSurah").addEventListener("change", refreshSetupPreview);
+  $("inDirection").addEventListener("change", refreshSetupPreview);
+  $("startBtn").addEventListener("click", startChallenge);
+  refreshSetupPreview();
+
+  wirePickers("edPlanCards","edAmountChips",
+    function(p){ edPlan = p; },
+    function(a){ edAmount = a; $("edAmountPreview").textContent = amountPreviewText(edAmount, +$("edAmountCount").value); });
+  $("edAmountCount").addEventListener("input", function(){
+    $("edAmountPreview").textContent = amountPreviewText(edAmount, +$("edAmountCount").value);
+  });
+  $("editPlanBtn").addEventListener("click", openEdit);
+  $("edCancelBtn").addEventListener("click", function(){ $("editOverlay").classList.remove("open"); });
+  $("edSaveBtn").addEventListener("click", function(){
+    state.name = $("edName").value.trim();
+    state.plan = edPlan; state.amountType = edAmount;
+    state.amountCount = Math.max(1, Math.min(500, +$("edAmountCount").value || 1));
+    save(); render();
+    $("editOverlay").classList.remove("open");
+    toast("حُفظت تعديلات خطتك، بارك الله فيك.");
+  });
+
+  var resetArmed = false, resetTimer = null;
+  $("resetBtn").addEventListener("click", function(){
+    if(!resetArmed){
+      resetArmed = true;
+      this.textContent = "متأكد؟ سيُمسح التقدم كله — اضغط مرة أخرى";
+      var btn = this;
+      resetTimer = setTimeout(function(){ resetArmed=false; btn.textContent="بدء خطة جديدة من الصفر"; }, 5000);
+      return;
+    }
+    clearTimeout(resetTimer); resetArmed = false;
+    this.textContent = "بدء خطة جديدة من الصفر";
+    state = freshState(); save(); render();
+    setupPlan = "memorize"; setupAmount = "rub";
+    setPressed("planCards","data-plan",setupPlan);
+    setPressed("amountChips","data-amount",setupAmount);
+    $("inName").value = ""; $("inStartSurah").value = -1; $("inStartAyah").value = 0;
+    $("inAmountCount").value = 1; refreshSetupPreview();
+    $("setupOverlay").classList.add("open");
+  });
+
+  $("doneWirdBtn").addEventListener("click", function(){ completeWird(dailyAyahs(), true); });
+  $("partialRange").addEventListener("input", function(){ $("partialVal").textContent = ar(this.value)+" آية"; });
+  $("partialBtn").addEventListener("click", function(){ completeWird(+$("partialRange").value, false); });
+  $("undoBtn").addEventListener("click", function(){
+    var prev = state.history.pop();
+    if(!prev) return;
+    var s = JSON.parse(prev);
+    state.progress = s.progress; state.streak = s.streak; state.lastWirdDate = s.lastWirdDate;
+    save(); render(); toast("تم التراجع عن آخر تسجيل.");
+  });
+
+  $("manualSurah").addEventListener("change", function(){ syncManual(true); });
+  $("manualRange").addEventListener("input", function(){ $("manualAyahNum").value = this.value; syncManual(false); });
+  $("manualAyahNum").addEventListener("input", function(){
+    var i = +$("manualSurah").value || 0;
+    var v = Math.max(0, Math.min(SURAHS[i][1], +this.value || 0));
+    $("manualRange").value = v; syncManual(false);
+  });
+  $("manualFullBtn").addEventListener("click", function(){
+    var i = +$("manualSurah").value || 0;
+    $("manualRange").value = SURAHS[i][1]; $("manualAyahNum").value = SURAHS[i][1]; syncManual(false);
+  });
+  $("manualSaveBtn").addEventListener("click", function(){
+    var i = +$("manualSurah").value || 0;
+    var v = Math.max(0, Math.min(SURAHS[i][1], +$("manualRange").value || 0));
+    var wasDone = doneOf(i) >= SURAHS[i][1];
+    pushHistory();
+    if(v===0) delete state.progress[i]; else state.progress[i] = v;
+    save(); render();
+    if(v>=SURAHS[i][1] && !wasDone) celebrate([i]);
+    else toast("حُفظ تسجيل سورة "+SURAHS[i][0]+"، بارك الله فيك.");
+  });
+
+  $("celCloseBtn").addEventListener("click", function(){ $("celebrateOverlay").classList.remove("open"); });
+  $("duaCloseBtn").addEventListener("click", function(){ $("duaOverlay").classList.remove("open"); });
+
+  render();
+  if(!state.setupDone) $("setupOverlay").classList.add("open");
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
