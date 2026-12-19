@@ -30,10 +30,10 @@ body{
 }
 button,input,select{font:inherit}
 button{cursor:pointer;min-height:44px}
-.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 64px}
-header.hero{text-align:center;padding:26px 8px 8px}
-.basmala{font-family:"Amiri",serif;font-size:clamp(22px,4vw,32px);color:var(--gold2);margin:0 0 18px;line-height:1.6}
-h1{font-family:"Amiri",serif;font-size:clamp(38px,7vw,64px);line-height:1.35;margin:0;color:#fff8e6}
+.wrap{max-width:1180px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top,0px)) 16px 64px}
+header.hero{text-align:center;padding:22px 8px 8px}
+.basmala{font-family:"Amiri",serif;font-size:clamp(22px,4vw,32px);color:var(--gold2);margin:0 0 18px;line-height:1.7;padding-top:4px}
+h1{font-family:"Amiri",serif;font-size:clamp(38px,7vw,64px);line-height:1.55;margin:0;padding-top:8px;color:#fff8e6}
 h1 .gold{color:var(--gold2)}
 .lede{color:var(--muted);max-width:680px;margin:12px auto 0;font-size:clamp(15px,2.4vw,18px);line-height:1.9}
 .plan-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:7px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(212,175,55,.08);color:var(--gold2);font-weight:700;font-size:14px}
@@ -47,7 +47,7 @@ h1 .gold{color:var(--gold2)}
 }
 @media(max-width:880px){.frame-outer{position:static}}
 .frame-inner{
-  border-radius:16px;padding:22px 18px 18px;text-align:center;position:relative;overflow:hidden;
+  border-radius:16px;padding:18px 10px 18px;text-align:center;position:relative;overflow:hidden;
   background:
     radial-gradient(420px 300px at 50% 0%, rgba(212,175,55,.14), transparent 65%),
     linear-gradient(180deg,#0e4a3a,#07291f 75%);
@@ -57,7 +57,14 @@ h1 .gold{color:var(--gold2)}
 .corner{position:absolute;width:44px;height:44px;color:rgba(243,217,123,.55);pointer-events:none}
 .corner.tl{top:8px;right:8px}.corner.tr{top:8px;left:8px;transform:scaleX(-1)}
 .corner.bl{bottom:8px;right:8px;transform:scaleY(-1)}.corner.br{bottom:8px;left:8px;transform:scale(-1)}
-.heart-svg{width:min(340px,78vw);height:auto;display:block;margin:2px auto 0;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.heart-svg{width:100%;max-width:430px;height:auto;display:block;margin:2px auto 0;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.piece{cursor:pointer;outline:none}
+.piece .base{stroke:rgba(212,175,55,.75);stroke-width:.8}
+.piece text{font-family:"Amiri",serif;font-weight:700;fill:#f3d97b;pointer-events:none;paint-order:stroke;stroke:rgba(4,23,15,.6);stroke-width:1.6px;stroke-linejoin:round}
+.piece:hover .base,.piece:focus .base{stroke:#fff3d6;stroke-width:1.7}
+.piece.selected .base{stroke:#ffffff;stroke-width:2.4}
+.piece-info{display:flex;align-items:center;justify-content:center;min-height:44px;max-width:400px;margin:8px auto 2px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(212,175,55,.09);color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.7;text-align:center}
+.piece-info b{color:var(--gold2);font-family:"Amiri",serif;font-size:19px}
 .pct{font-family:"Amiri",serif;font-size:44px;font-weight:700;color:var(--gold2);line-height:1;margin-top:4px}
 .pct small{font-size:20px}
 .pct-label{color:var(--muted);font-size:14px;margin-top:2px}
@@ -166,17 +173,76 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
           <svg class="corner tr" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <svg class="corner bl" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <svg class="corner br" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <svg class="heart-svg" viewBox="0 0 100 96" role="img" aria-label="قلب يمتلئ بالذهب كلما تقدمت في القرآن">
+          <svg class="heart-svg" viewBox="0 0 440 470" role="img" aria-label="قلب طبيعي من مئة وأربع عشرة قطعة، كل قطعة تحمل اسم سورة وتمتلئ بالذهب كلما تقدمت فيها">
             <defs>
-              <clipPath id="heartClip"><path d="M50 90C24 68 6 50 6 30.5 6 16 16.5 6 29 6c9.5 0 17.5 5.4 21 13.6C53.5 11.4 61.5 6 71 6c12.5 0 23 10 23 24.5C94 50 76 68 50 90Z"/></clipPath>
+              <clipPath id="heartClip"><path d="M196,124 C184,121.3 165.3,114.7 150,116 C134.7,117.3 116.3,122.7 104,132 C91.7,141.3 82.3,155.3 76,172 C69.7,188.7 64.7,210 66,232 C67.3,254 74,280.3 84,304 C94,327.7 112,354.3 126,374 C140,393.7 156.3,412.7 168,422 C179.7,431.3 181,434.3 196,430 C211,425.7 237.3,411.7 258,396 C278.7,380.3 304.3,358.3 320,336 C335.7,313.7 345.3,285 352,262 C358.7,239 362.3,217 360,198 C357.7,179 348.7,160.7 338,148 C327.3,135.3 311.3,127.3 296,122 C280.7,116.7 258.3,114.3 246,116 C233.7,117.7 230.3,130.7 222,132 C213.7,133.3 208,126.7 196,124Z"/></clipPath>
               <linearGradient id="goldGrad" x1="0" y1="1" x2="0" y2="0">
                 <stop offset="0" stop-color="#b8860b"/><stop offset=".55" stop-color="#e7c65a"/><stop offset="1" stop-color="#fff0b3"/>
               </linearGradient>
+              <linearGradient id="aortaGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d07a6e"/><stop offset=".55" stop-color="#b5524c"/><stop offset="1" stop-color="#93403e"/>
+              </linearGradient>
+              <linearGradient id="pulmGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#93a9c4"/><stop offset=".55" stop-color="#7086a3"/><stop offset="1" stop-color="#576e8a"/>
+              </linearGradient>
+              <g id="rose">
+                <ellipse cx="-25" cy="15" rx="17" ry="7" fill="#2e7d5b" opacity=".85" transform="rotate(-32 -25 15)"/>
+                <ellipse cx="25" cy="15" rx="17" ry="7" fill="#2e7d5b" opacity=".85" transform="rotate(32 25 15)"/>
+                <g fill="#f6d7da" stroke="#d99aa2" stroke-width="1.2">
+                  <ellipse cx="0" cy="-15" rx="13" ry="17"/>
+                  <ellipse cx="0" cy="-15" rx="13" ry="17" transform="rotate(72)"/>
+                  <ellipse cx="0" cy="-15" rx="13" ry="17" transform="rotate(144)"/>
+                  <ellipse cx="0" cy="-15" rx="13" ry="17" transform="rotate(216)"/>
+                  <ellipse cx="0" cy="-15" rx="13" ry="17" transform="rotate(288)"/>
+                </g>
+                <g fill="#eeb9bf" stroke="#cf828c" stroke-width="1.1">
+                  <ellipse cx="0" cy="-8" rx="8" ry="11" transform="rotate(36)"/>
+                  <ellipse cx="0" cy="-8" rx="8" ry="11" transform="rotate(108)"/>
+                  <ellipse cx="0" cy="-8" rx="8" ry="11" transform="rotate(180)"/>
+                  <ellipse cx="0" cy="-8" rx="8" ry="11" transform="rotate(252)"/>
+                  <ellipse cx="0" cy="-8" rx="8" ry="11" transform="rotate(324)"/>
+                </g>
+                <circle r="7.5" fill="#e39aa3"/>
+                <path d="M0,-4.5 a4.5,4.5 0 1,1 -4.5,4.5 a3,3 0 1,0 3,-3" fill="none" stroke="#b45f6b" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
             </defs>
-            <path d="M50 90C24 68 6 50 6 30.5 6 16 16.5 6 29 6c9.5 0 17.5 5.4 21 13.6C53.5 11.4 61.5 6 71 6c12.5 0 23 10 23 24.5C94 50 76 68 50 90Z" fill="rgba(255,255,255,.05)"/>
-            <g id="tiles" clip-path="url(#heartClip)"></g>
-            <path d="M50 90C24 68 6 50 6 30.5 6 16 16.5 6 29 6c9.5 0 17.5 5.4 21 13.6C53.5 11.4 61.5 6 71 6c12.5 0 23 10 23 24.5C94 50 76 68 50 90Z" fill="none" stroke="url(#goldGrad)" stroke-width="2.2"/>
+            <!-- ورود فاتحة خلف القلب -->
+            <g aria-hidden="true">
+              <use href="#rose" transform="translate(52,98) scale(1.05)" opacity=".9"/>
+              <use href="#rose" transform="translate(392,90) scale(.92)" opacity=".9"/>
+              <use href="#rose" transform="translate(44,332) scale(1.15)" opacity=".85"/>
+              <use href="#rose" transform="translate(396,324) scale(1)" opacity=".85"/>
+              <use href="#rose" transform="translate(76,430) scale(.78)" opacity=".8"/>
+              <use href="#rose" transform="translate(368,432) scale(.82)" opacity=".8"/>
+            </g>
+            <!-- الأوعية الدموية أعلى القلب -->
+            <g fill="none" stroke-linecap="round" aria-hidden="true">
+              <path d="M354,58 L354,164" stroke="#c9a227" stroke-width="31"/>
+              <path d="M354,58 L354,164" stroke="url(#pulmGrad)" stroke-width="26"/>
+              <path d="M118,148 C92,140 74,128 62,108" stroke="#c9a227" stroke-width="20"/>
+              <path d="M118,148 C92,140 74,128 62,108" stroke="#c98a8a" stroke-width="15"/>
+              <path d="M330,150 C354,142 370,130 380,112" stroke="#c9a227" stroke-width="20"/>
+              <path d="M330,150 C354,142 370,130 380,112" stroke="#c98a8a" stroke-width="15"/>
+              <path d="M150,90 C182,78 214,76 244,88" stroke="#c9a227" stroke-width="24"/>
+              <path d="M150,90 C182,78 214,76 244,88" stroke="url(#pulmGrad)" stroke-width="19"/>
+              <path d="M214,158 C202,118 182,98 150,90 C128,85 110,74 102,58" stroke="#c9a227" stroke-width="33"/>
+              <path d="M214,158 C202,118 182,98 150,90 C128,85 110,74 102,58" stroke="url(#pulmGrad)" stroke-width="28"/>
+              <path d="M262,74 C260,56 258,42 254,30" stroke="#c9a227" stroke-width="17"/>
+              <path d="M262,74 C260,56 258,42 254,30" stroke="url(#aortaGrad)" stroke-width="12"/>
+              <path d="M290,66 C290,48 292,34 296,24" stroke="#c9a227" stroke-width="17"/>
+              <path d="M290,66 C290,48 292,34 296,24" stroke="url(#aortaGrad)" stroke-width="12"/>
+              <path d="M316,76 C320,58 326,44 334,34" stroke="#c9a227" stroke-width="16"/>
+              <path d="M316,76 C320,58 326,44 334,34" stroke="url(#aortaGrad)" stroke-width="11"/>
+              <path d="M238,162 C236,104 252,66 288,62 C322,58 340,92 338,154" stroke="#c9a227" stroke-width="40"/>
+              <path d="M238,162 C236,104 252,66 288,62 C322,58 340,92 338,154" stroke="url(#aortaGrad)" stroke-width="35"/>
+            </g>
+            <!-- جسم القلب وقطع السور -->
+            <path d="M196,124 C184,121.3 165.3,114.7 150,116 C134.7,117.3 116.3,122.7 104,132 C91.7,141.3 82.3,155.3 76,172 C69.7,188.7 64.7,210 66,232 C67.3,254 74,280.3 84,304 C94,327.7 112,354.3 126,374 C140,393.7 156.3,412.7 168,422 C179.7,431.3 181,434.3 196,430 C211,425.7 237.3,411.7 258,396 C278.7,380.3 304.3,358.3 320,336 C335.7,313.7 345.3,285 352,262 C358.7,239 362.3,217 360,198 C357.7,179 348.7,160.7 338,148 C327.3,135.3 311.3,127.3 296,122 C280.7,116.7 258.3,114.3 246,116 C233.7,117.7 230.3,130.7 222,132 C213.7,133.3 208,126.7 196,124Z" fill="#0a352a"/>
+            <g id="pieces" clip-path="url(#heartClip)"></g>
+            <path d="M84,192 C78,248 88,302 114,354" fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-width="13" stroke-linecap="round" pointer-events="none"/>
+            <path d="M196,124 C184,121.3 165.3,114.7 150,116 C134.7,117.3 116.3,122.7 104,132 C91.7,141.3 82.3,155.3 76,172 C69.7,188.7 64.7,210 66,232 C67.3,254 74,280.3 84,304 C94,327.7 112,354.3 126,374 C140,393.7 156.3,412.7 168,422 C179.7,431.3 181,434.3 196,430 C211,425.7 237.3,411.7 258,396 C278.7,380.3 304.3,358.3 320,336 C335.7,313.7 345.3,285 352,262 C358.7,239 362.3,217 360,198 C357.7,179 348.7,160.7 338,148 C327.3,135.3 311.3,127.3 296,122 C280.7,116.7 258.3,114.3 246,116 C233.7,117.7 230.3,130.7 222,132 C213.7,133.3 208,126.7 196,124Z" fill="none" stroke="url(#goldGrad)" stroke-width="3.2"/>
           </svg>
+          <div class="piece-info" id="pieceInfo" aria-live="polite">المس أي قطعة في القلب لترى اسم سورتها</div>
           <div class="pct"><span id="pctNum">٠</span><small>٪</small></div>
           <div class="pct-label" id="pctLabel">من نور القرآن في القلب</div>
           <div class="name-plate">
@@ -498,41 +564,132 @@ function advance(n){
 function snapshot(){ return JSON.stringify({progress:state.progress, streak:state.streak, lastWirdDate:state.lastWirdDate}); }
 function pushHistory(){ state.history.push(snapshot()); if(state.history.length>30) state.history.shift(); }
 
-/* ============ Heart mosaic ============ */
-var tileEls = [];
-function buildHeart(){
-  var g = $("tiles"), ns = "http://www.w3.org/2000/svg", cells = [];
-  var step = 4.6;
-  for(var y=4; y<94; y+=step){
-    for(var x=3; x<98; x+=step){
-      cells.push({x:x, y:y});
+/* ============ Anatomical heart: 114 named surah pieces ============
+   Piece centers inside the heart body, in mushaf order: Al-Fatiha at the
+   apex, rising row by row (right-to-left, snaking) to An-Nas at the top.
+   Each piece is the Voronoi cell of its center (y stretched so pieces are
+   wider than tall, fitting the surah name), clipped to the heart outline. */
+var PIECE_CENTERS = ("217,408;187,408;172,390;202,390;232,390;247,372;217,372;187,372;157,372;" +
+"142,354;172,354;202,354;232,354;262,354;292,354;307,336;277,336;247,336;217,336;187,336;157,336;127,336;" +
+"112,318;142,318;172,318;202,318;232,318;262,318;292,318;307,300;277,300;247,300;217,300;187,300;157,300;127,300;97,300;" +
+"112,282;142,282;172,282;202,282;232,282;262,282;292,282;322,282;337,264;307,264;277,264;247,264;217,264;187,264;157,264;127,264;97,264;" +
+"82,246;112,246;142,246;172,246;202,246;232,246;262,246;292,246;322,246;337,228;307,228;277,228;247,228;217,228;187,228;157,228;127,228;97,228;" +
+"82,210;112,210;142,210;172,210;202,210;232,210;262,210;292,210;322,210;352,210;337,192;307,192;277,192;247,192;217,192;187,192;157,192;127,192;97,192;" +
+"112,174;142,174;172,174;202,174;232,174;262,174;292,174;322,174;307,156;277,156;247,156;217,156;187,156;157,156;127,156;97,156;" +
+"112,138;142,138;172,138;202,138;232,138;262,138;292,138").split(";").map(function(s){
+  var p = s.split(","); return { x:+p[0], y:+p[1] };
+});
+var pieceEls = [], selectedPiece = -1;
+function clipHalfPlane(poly, a, b){
+  var mx=(a.x+b.x)/2, my=(a.y+b.y)/2, dx=b.x-a.x, dy=b.y-a.y, out=[];
+  for(var i=0;i<poly.length;i++){
+    var p=poly[i], q=poly[(i+1)%poly.length];
+    var dp=(p.x-mx)*dx+(p.y-my)*dy, dq=(q.x-mx)*dx+(q.y-my)*dy;
+    if(dp<=0) out.push(p);
+    if((dp<0)!==(dq<0)){
+      var t=dp/(dp-dq);
+      out.push({x:p.x+(q.x-p.x)*t, y:p.y+(q.y-p.y)*t});
     }
   }
-  /* fill from the tip upward, like a heart growing */
-  cells.sort(function(a,b){ return b.y-a.y || Math.abs(a.x-50)-Math.abs(b.x-50); });
-  cells.forEach(function(c, idx){
-    var r = document.createElementNS(ns,"rect");
-    r.setAttribute("x", c.x); r.setAttribute("y", c.y);
-    r.setAttribute("width", step-0.9); r.setAttribute("height", step-0.9);
-    r.setAttribute("rx", 1.1);
-    r.setAttribute("fill", "rgba(255,255,255,0.055)");
-    r.setAttribute("stroke", "rgba(243,217,123,0.10)");
-    r.setAttribute("stroke-width", "0.35");
-    g.appendChild(r); tileEls.push(r);
+  return out;
+}
+function buildHeart(){
+  var g = $("pieces"), ns = "http://www.w3.org/2000/svg", K = 1.65;
+  var defs = g.ownerSVGElement.querySelector("defs");
+  var stretched = PIECE_CENTERS.map(function(c){ return {x:c.x, y:c.y*K}; });
+  PIECE_CENTERS.forEach(function(c, i){
+    var poly = [{x:56,y:106*K},{x:370,y:106*K},{x:370,y:440*K},{x:56,y:440*K}];
+    for(var j=0;j<stretched.length && poly.length;j++){
+      if(j!==i) poly = clipHalfPlane(poly, stretched[i], stretched[j]);
+    }
+    var pts = poly.map(function(p){ return {x:p.x, y:p.y/K}; });
+    var pointsAttr = pts.map(function(p){ return p.x.toFixed(1)+","+p.y.toFixed(1); }).join(" ");
+    var top = Math.min.apply(null, pts.map(function(p){ return p.y; }));
+    var bottom = Math.max.apply(null, pts.map(function(p){ return p.y; }));
+    var left = Math.min.apply(null, pts.map(function(p){ return p.x; }));
+    var right = Math.max.apply(null, pts.map(function(p){ return p.x; }));
+
+    /* gold fill rises inside the piece by the surah's completion fraction */
+    var clip = document.createElementNS(ns,"clipPath");
+    clip.setAttribute("id","pieceClip"+i);
+    var fillRect = document.createElementNS(ns,"rect");
+    fillRect.setAttribute("x",0); fillRect.setAttribute("width",440);
+    fillRect.setAttribute("y",bottom); fillRect.setAttribute("height",0);
+    clip.appendChild(fillRect); defs.appendChild(clip);
+
+    var grp = document.createElementNS(ns,"g");
+    grp.setAttribute("class","piece");
+    grp.setAttribute("tabindex","0");
+    grp.setAttribute("role","button");
+    grp.setAttribute("aria-label","قطعة سورة "+SURAHS[i][0]);
+    var title = document.createElementNS(ns,"title");
+    title.textContent = "سورة "+SURAHS[i][0];
+    grp.appendChild(title);
+
+    var base = document.createElementNS(ns,"polygon");
+    base.setAttribute("class","base");
+    base.setAttribute("points",pointsAttr);
+    base.setAttribute("fill","hsl(163,52%,"+(13+(i*7)%7)+"%)");
+    grp.appendChild(base);
+
+    var gold = document.createElementNS(ns,"polygon");
+    gold.setAttribute("points",pointsAttr);
+    gold.setAttribute("fill","url(#goldGrad)");
+    gold.setAttribute("clip-path","url(#pieceClip"+i+")");
+    gold.setAttribute("pointer-events","none");
+    grp.appendChild(gold);
+
+    var name = SURAHS[i][0];
+    var fontSize = name.length<=3 ? 12.5 : (name.length<=5 ? 11 : (name.length<=7 ? 9.8 : 8.8));
+    var text = document.createElementNS(ns,"text");
+    text.setAttribute("x",c.x); text.setAttribute("y",c.y+0.5);
+    text.setAttribute("text-anchor","middle");
+    text.setAttribute("dominant-baseline","central");
+    text.setAttribute("font-size",fontSize);
+    var estWidth = name.length*fontSize*0.58;
+    var maxWidth = Math.max(20,(right-left)-5);
+    if(estWidth>maxWidth){
+      text.setAttribute("textLength",maxWidth.toFixed(1));
+      text.setAttribute("lengthAdjust","spacingAndGlyphs");
+    }
+    text.textContent = name;
+    grp.appendChild(text);
+
+    (function(idx){
+      grp.addEventListener("click", function(){ selectPiece(idx); });
+      grp.addEventListener("keydown", function(e){
+        if(e.key==="Enter" || e.key===" "){ e.preventDefault(); selectPiece(idx); }
+      });
+    })(i);
+
+    g.appendChild(grp);
+    pieceEls.push({grp:grp, fillRect:fillRect, text:text, top:top, bottom:bottom});
   });
 }
-function paintHeart(frac){
-  var lit = Math.round(frac * tileEls.length);
-  for(var i=0;i<tileEls.length;i++){
-    if(i<lit){
-      var t = tileEls.length>1 ? i/(tileEls.length-1) : 0;
-      tileEls[i].setAttribute("fill", t>0.82 ? "#ffe9a3" : (t>0.45 ? "#e7c65a" : "#c99b2e"));
-      tileEls[i].setAttribute("stroke", "rgba(90,66,10,0.35)");
-    } else {
-      tileEls[i].setAttribute("fill", "rgba(255,255,255,0.055)");
-      tileEls[i].setAttribute("stroke", "rgba(243,217,123,0.10)");
-    }
+function selectPiece(i){
+  selectedPiece = i;
+  pieceEls.forEach(function(p, j){ p.grp.classList.toggle("selected", j===i); });
+  updatePieceInfo();
+  /* keep the manual-recording card in sync with the touched piece */
+  $("manualSurah").value = i; syncManual(true);
+}
+function updatePieceInfo(){
+  var info = $("pieceInfo");
+  if(selectedPiece<0){ info.textContent = "المس أي قطعة في القلب لترى اسم سورتها"; return; }
+  var i = selectedPiece, d = doneOf(i), total = SURAHS[i][1];
+  info.innerHTML = "<b>سورة "+SURAHS[i][0]+"</b>&nbsp;· "+ar(i+1)+" من ١١٤ · "+
+    (d>=total ? "مكتملة ✓" : "أتممتَ "+ar(d)+" من "+ar(total)+" آية");
+}
+function paintHeart(){
+  for(var i=0;i<pieceEls.length;i++){
+    var frac = doneOf(i)/SURAHS[i][1];
+    var p = pieceEls[i], h = (p.bottom-p.top)*frac;
+    p.fillRect.setAttribute("y",(p.bottom-h).toFixed(1));
+    p.fillRect.setAttribute("height",h.toFixed(1));
+    p.text.setAttribute("fill", frac>=0.55 ? "#3d2c07" : "#f3d97b");
+    p.text.setAttribute("stroke", frac>=0.55 ? "rgba(255,243,214,.65)" : "rgba(4,23,15,.6)");
   }
+  updatePieceInfo();
 }
 
 /* ============ Rendering ============ */
@@ -542,7 +699,7 @@ function render(){
   var pct = Math.floor(frac*1000)/10;
   $("pctNum").textContent = ar(pct % 1 === 0 ? pct : pct.toFixed(1));
   $("pctLabel").textContent = "من نور القرآن في القلب — " + plan.unit;
-  paintHeart(frac);
+  paintHeart();
   $("progressFill").style.width = (frac*100)+"%";
   $("plateName").textContent = state.name || "صاحب الهدية";
   $("plateWhat").textContent = plan.plate;
