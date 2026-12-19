@@ -41,28 +41,29 @@ h1 .gold{color:var(--gold)}
 @media(max-width:880px){.layout{grid-template-columns:1fr}.wrap{padding-left:6px;padding-right:6px}}
 /* ===== Frame & heart ===== */
 .frame-outer{
-  border-radius:28px;padding:10px;margin-bottom:26px;
+  border-radius:28px;padding:14px;margin-bottom:26px;
   background:linear-gradient(145deg,#8a6d1f,#f3d97b 22%,#b08a2e 45%,#e9cf7a 68%,#8a6d1f);
-  box-shadow:var(--shadow);
+  box-shadow:var(--shadow), inset 0 0 0 2px rgba(255,248,221,.75), inset 0 0 0 5px rgba(122,92,20,.55), inset 0 0 26px rgba(122,92,20,.45);
 }
 @media(max-width:880px){.frame-outer{padding:6px;border-radius:22px;margin-inline:-4px}}
 .frame-inner{
   border-radius:18px;padding:10px 0 46px;text-align:center;position:relative;overflow:hidden;
   background:
     radial-gradient(420px 300px at 50% 0%, rgba(212,175,55,.16), transparent 65%),
+    radial-gradient(rgba(176,138,46,.07) 1.2px, transparent 1.3px) 0 0/22px 22px,
     linear-gradient(180deg,#fffaf0,#f8eed6 80%);
   border:1px solid rgba(138,109,31,.45);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.65), inset 0 0 55px rgba(212,175,55,.16);
 }
-.corner{position:absolute;width:44px;height:44px;color:rgba(176,138,46,.45);pointer-events:none}
+.corner{position:absolute;width:66px;height:66px;color:rgba(176,138,46,.6);pointer-events:none}
 .corner.tl{top:8px;right:8px}.corner.tr{top:8px;left:8px;transform:scaleX(-1)}
 .corner.bl{bottom:8px;right:8px;transform:scaleY(-1)}.corner.br{bottom:8px;left:8px;transform:scale(-1)}
 .heart-svg{width:100%;max-width:640px;height:auto;display:block;margin:2px auto 0;filter:drop-shadow(0 14px 24px rgba(122,92,38,.25))}
 .piece{cursor:pointer;outline:none}
-.piece .base{stroke:rgba(122,74,52,.5);stroke-width:.9}
+.piece .base{stroke:rgba(150,110,40,.62);stroke-width:1.3}
 .piece-label{font-family:"Amiri",serif;font-weight:700;fill:#4a3421;pointer-events:none;paint-order:stroke;stroke:rgba(255,250,238,.8);stroke-width:1.1px;stroke-linejoin:round}
-.piece:hover .base,.piece:focus .base{stroke:#7c2d2d;stroke-width:2}
-.piece.selected .base{stroke:#5e1f1f;stroke-width:2.8}
+.piece:hover .base,.piece:focus .base{stroke:#9c5a3c;stroke-width:2.2}
+.piece.selected .base{stroke:#7c3f2a;stroke-width:3}
 .piece-info{display:flex;align-items:center;justify-content:center;min-height:44px;max-width:400px;margin:8px auto 2px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,246,.8);color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.7;text-align:center}
 .piece-info b{color:var(--gold3);font-family:"Amiri",serif;font-size:19px}
 .pct{font-family:"Amiri",serif;font-size:44px;font-weight:700;color:var(--gold2);line-height:1;margin-top:4px}
@@ -73,6 +74,10 @@ h1 .gold{color:var(--gold)}
   background:linear-gradient(180deg,#f6e3a1,#d9b84f 55%,#b8933a);color:#3d2c07;
   box-shadow:inset 0 1px 0 #fff8dd, inset 0 -2px 4px rgba(90,66,10,.45), 0 8px 18px rgba(122,92,38,.35);
 }
+.name-plate{border:1px solid rgba(122,92,20,.6)}
+.name-plate::before,.name-plate::after{content:"";position:absolute;top:50%;width:13px;height:13px;background:linear-gradient(135deg,#f6e3a1,#b8933a);border:1px solid rgba(122,92,20,.7);transform:translateY(-50%) rotate(45deg)}
+.name-plate::before{inset-inline-start:-8px}
+.name-plate::after{inset-inline-end:-8px}
 .name-plate .who{font-family:"Amiri",serif;font-size:26px;font-weight:700;line-height:1.3}
 .name-plate .what{font-size:13px;font-weight:700;opacity:.85}
 /* ===== Cards ===== */
@@ -174,34 +179,34 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
           <svg class="corner tr" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <svg class="corner bl" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <svg class="corner br" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <svg class="heart-svg" id="heartSvg" viewBox="0 0 338 1040" role="img" aria-label="قلب تشريحي بأوعيته، مكوّن من مئة وأربع عشرة خانة كبيرة، كل خانة تحمل اسم سورة بالتشكيل وتمتلئ بالذهب كلما تقدمت فيها">
+          <svg class="heart-svg" id="heartSvg" viewBox="0 0 338 1040" role="img" aria-label="قلب تشريحي تغطي أسماء السور جسمه وشرايينه وأوعيته العلوية، مكوّن من مئة وأربع عشرة خانة كبيرة، كل خانة تحمل اسم سورة بالتشكيل وتمتلئ بالذهب كلما تقدمت فيها">
             <defs>
               <linearGradient id="goldGrad" x1="0" y1="1" x2="0" y2="0">
                 <stop offset="0" stop-color="#b8860b"/><stop offset=".55" stop-color="#e7c65a"/><stop offset="1" stop-color="#fff0b3"/>
               </linearGradient>
               <linearGradient id="muscleGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#c06a5a"/><stop offset=".45" stop-color="#a34a42"/><stop offset="1" stop-color="#7c2d2d"/>
+                <stop offset="0" stop-color="#ecc9b4"/><stop offset=".45" stop-color="#dfae94"/><stop offset="1" stop-color="#c98a6e"/>
               </linearGradient>
               <linearGradient id="aortaGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#8e3436"/><stop offset=".38" stop-color="#c65b54"/><stop offset=".62" stop-color="#d98a7d"/><stop offset="1" stop-color="#93393b"/>
+                <stop offset="0" stop-color="#c98a72"/><stop offset=".38" stop-color="#e3b3a4"/><stop offset=".62" stop-color="#f2d3c2"/><stop offset="1" stop-color="#cd9378"/>
               </linearGradient>
               <linearGradient id="veinGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#46586e"/><stop offset=".4" stop-color="#7186a0"/><stop offset=".65" stop-color="#93a7bc"/><stop offset="1" stop-color="#4c6076"/>
+                <stop offset="0" stop-color="#a08ba0"/><stop offset=".4" stop-color="#c9b8c4"/><stop offset=".65" stop-color="#e2d4dc"/><stop offset="1" stop-color="#a891a6"/>
               </linearGradient>
               <linearGradient id="shadeGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="rgba(62,14,14,.34)"/><stop offset=".22" stop-color="rgba(62,14,14,0)"/>
-                <stop offset=".78" stop-color="rgba(62,14,14,0)"/><stop offset="1" stop-color="rgba(62,14,14,.34)"/>
+                <stop offset="0" stop-color="rgba(122,74,44,.20)"/><stop offset=".22" stop-color="rgba(122,74,44,0)"/>
+                <stop offset=".78" stop-color="rgba(122,74,44,0)"/><stop offset="1" stop-color="rgba(122,74,44,.20)"/>
               </linearGradient>
               <g id="pieceClips"></g>
             </defs>
             <g id="vesselsBack" aria-hidden="true"></g>
-            <path id="heartBody" fill="url(#muscleGrad)" stroke="#5e1f1f" stroke-width="2.4"/>
+            <path id="heartBody" fill="url(#muscleGrad)" stroke="rgba(146,84,64,.65)" stroke-width="2.2"/>
             <g id="pieces"></g>
             <g id="heartSurface" aria-hidden="true" pointer-events="none"></g>
             <g id="pieceLabels" aria-hidden="true"></g>
             <g id="vesselsFront" aria-hidden="true"></g>
           </svg>
-          <div class="piece-info" id="pieceInfo" aria-live="polite">أسماء السور مكتوبة على الخانات — المس أي خانة لترى تقدمك فيها</div>
+          <div class="piece-info" id="pieceInfo" aria-live="polite">أسماء السور تغطي القلب وشرايينه — المس أي خانة لترى تقدمك فيها</div>
           <div class="pct"><span id="pctNum">٠</span><small>٪</small></div>
           <div class="pct-label" id="pctLabel">من نور القرآن في القلب</div>
         </div>
@@ -524,24 +529,29 @@ function advance(n){
 function snapshot(){ return JSON.stringify({progress:state.progress, streak:state.streak, lastWirdDate:state.lastWirdDate}); }
 function pushHistory(){ state.history.push(snapshot()); if(state.history.length>30) state.history.shift(); }
 
-/* ============ Anatomical heart: 114 large named surah cells ============
-   The heart is drawn as an anatomical organ (aortic arch with its three
-   branches, pulmonary trunk and arteries, superior vena cava, pulmonary
-   veins, atrial appendages, coronary grooves) with the muscle body made
-   of 114 square cells — one per surah, in mushaf order from Al-Fatiha at
-   the top, reading right-to-left down to An-Nas at the apex. Every cell
-   is a 44.5-unit square (rendered at 44px or more on phones 360px wide
-   and up, larger on wider screens) and carries its surah's name in Amiri
-   with full tashkeel at 12.5 units (rendered above 11px), readable
-   without tapping. The column count adapts to the available width so
-   cells stay large instead of shrinking into thin strips. */
-var CELL = 46, CELL_RECT = 44.5, NAME_FONT = 12.5, BODY_TOP = 132;
-var HEART_PROFILES = {
-  7:  [5,7,7,7,7,7,7,7,7,7,7,7,7,7,6,5,4,2,1],
-  8:  [6,8,8,8,8,8,8,8,8,8,8,7,6,6,5,3,1],
-  9:  [6,9,9,9,9,9,9,9,9,9,8,7,6,4,2],
-  10: [8,10,10,10,10,10,10,10,9,9,7,5,4,2],
-  11: [9,11,11,11,11,11,11,10,9,8,6,4,2]
+/* ============ Anatomical heart: 114 named surah medallions ============
+   The whole organ — muscle body AND the great vessels above it (aortic
+   arch with its three branches, superior vena cava, pulmonary trunk) —
+   is covered with 114 round cream-and-gold cells, one per surah, in
+   mushaf order from Al-Fatiha on the upper vessels down to An-Nas at
+   the apex. The first three rows sit on the arteries and veins; the
+   remaining rows form the heart body. Every cell is a 46-unit touch
+   target (44px or more on phones 360px wide and up) carrying its
+   surah's name in Amiri with full tashkeel at 12.5 units (rendered
+   above 11px), readable without tapping. The column count adapts to
+   the available width so cells stay large instead of shrinking. */
+var CELL = 46, CELL_R = 21.5, NAME_FONT = 12.5, TOP = 26, VESSEL_ROWS = 3;
+var HEART_LAYOUTS = {
+  7:  { vessel:[[1,3,4,5],[1,3,4,5,6],[1,2,3,5,6]],
+        body:[6,7,7,7,7,7,7,7,7,7,7,6,5,5,4,3,1] },
+  8:  { vessel:[[2,4,5,6],[2,4,5,6,7],[2,3,4,6,7]],
+        body:[7,8,8,8,8,8,8,8,8,8,7,6,4,3,1] },
+  9:  { vessel:[[2,5,6,7],[2,4,5,6,7,8],[2,3,5,7,8]],
+        body:[8,9,9,9,9,9,9,9,8,7,6,5,2] },
+  10: { vessel:[[3,5,6,7],[3,5,6,7,8,9],[3,4,5,8,9]],
+        body:[8,10,10,10,10,10,10,10,8,6,5,2] },
+  11: { vessel:[[3,6,7,8],[3,5,6,7,8,9],[3,4,6,9,10]],
+        body:[9,11,11,11,11,11,11,10,8,4,2] }
 };
 var pieceEls = [], selectedPiece = -1, heartCols = 0;
 function svgEl(tag, attrs, parent){
@@ -561,39 +571,20 @@ function smoothPath(pts){
   }
   return d;
 }
-/* One blood vessel: dark outline, shaded body, soft highlight. */
-function vessel(parent, d, width, fill, u){
-  svgEl("path",{d:d,fill:"none",stroke:"rgba(70,26,26,.55)","stroke-width":width+3.2*u,"stroke-linecap":"round"},parent);
+/* One blood vessel: soft outline, shaded blush body, gentle highlight.
+   The named cells sit on top of these tubes, so the vessel shows in
+   the gaps between medallions. */
+function vessel(parent, d, width, fill){
+  svgEl("path",{d:d,fill:"none",stroke:"rgba(122,84,52,.45)","stroke-width":width+3,"stroke-linecap":"round"},parent);
   svgEl("path",{d:d,fill:"none",stroke:fill,"stroke-width":width,"stroke-linecap":"round"},parent);
-  svgEl("path",{d:d,fill:"none",stroke:"rgba(255,255,255,.30)","stroke-width":Math.max(2,width*.3),
+  svgEl("path",{d:d,fill:"none",stroke:"rgba(255,255,255,.35)","stroke-width":Math.max(2,width*.28),
     "stroke-linecap":"round",transform:"translate("+(-width*.2).toFixed(1)+",0)"},parent);
 }
 function vesselMouth(parent, cx, cy, rx, fill){
   svgEl("ellipse",{cx:cx.toFixed(1),cy:cy,rx:rx.toFixed(1),ry:(rx*.42).toFixed(1),
-    fill:fill,stroke:"rgba(70,26,26,.6)","stroke-width":1.6},parent);
-  svgEl("ellipse",{cx:cx.toFixed(1),cy:cy,rx:(rx*.62).toFixed(1),ry:(rx*.26).toFixed(1),
-    fill:"rgba(46,16,18,.55)"},parent);
-}
-function drawVessels(W, back, front){
-  var u = W/460, x = function(f){ return (f*W).toFixed(1); };
-  /* Behind the body: pulmonary arteries, descending aorta, SVC, veins */
-  vessel(back,"M"+x(.47)+",94 C"+x(.34)+",82 "+x(.20)+",78 "+x(.07)+",82",27*u,"url(#veinGrad)",u);
-  vessel(back,"M"+x(.47)+",94 C"+x(.60)+",80 "+x(.74)+",74 "+x(.90)+",78",27*u,"url(#veinGrad)",u);
-  vessel(back,"M"+x(.815)+",92 L"+x(.80)+",150",31*u,"url(#aortaGrad)",u);
-  vessel(back,"M"+x(.295)+",16 L"+x(.295)+",148",33*u,"url(#veinGrad)",u);
-  vesselMouth(back,.295*W,15,16.5*u,"#7186a0");
-  vessel(back,"M"+x(.06)+",122 C"+x(.14)+",128 "+x(.20)+",134 "+x(.26)+",142",17*u,"url(#aortaGrad)",u);
-  vessel(back,"M"+x(.95)+",116 C"+x(.88)+",124 "+x(.82)+",132 "+x(.76)+",140",17*u,"url(#aortaGrad)",u);
-  /* In front: the three arch branches, aortic arch, pulmonary trunk */
-  vessel(front,"M"+x(.545)+",52 C"+x(.535)+",38 "+x(.53)+",26 "+x(.525)+",14",15*u,"url(#aortaGrad)",u);
-  vessel(front,"M"+x(.645)+",44 C"+x(.645)+",32 "+x(.648)+",22 "+x(.65)+",11",15*u,"url(#aortaGrad)",u);
-  vessel(front,"M"+x(.74)+",48 C"+x(.755)+",36 "+x(.765)+",25 "+x(.775)+",14",14*u,"url(#aortaGrad)",u);
-  vesselMouth(front,.525*W,13,7.5*u,"#c65b54");
-  vesselMouth(front,.65*W,10,7.5*u,"#c65b54");
-  vesselMouth(front,.775*W,13,7*u,"#c65b54");
-  vessel(front,"M"+x(.50)+",118 C"+x(.475)+",86 "+x(.525)+",52 "+x(.63)+",44 C"+x(.74)+",36 "+x(.83)+",58 "+x(.815)+",100",
-    37*u,"url(#aortaGrad)",u);
-  vessel(front,"M"+x(.385)+",118 C"+x(.37)+",112 "+x(.40)+",98 "+x(.465)+",90",33*u,"url(#veinGrad)",u);
+    fill:fill,stroke:"rgba(122,84,52,.55)","stroke-width":1.6},parent);
+  svgEl("ellipse",{cx:cx.toFixed(1),cy:cy,rx:(rx*.6).toFixed(1),ry:(rx*.25).toFixed(1),
+    fill:"rgba(120,70,58,.45)"},parent);
 }
 function buildHeart(){
   var svg = $("heartSvg");
@@ -601,100 +592,140 @@ function buildHeart(){
   var cols = Math.max(7, Math.min(11, Math.round((avail-12)/50)));
   if(cols === heartCols && pieceEls.length === 114) return;
   heartCols = cols;
-  var profile = HEART_PROFILES[cols], rows = profile.length;
-  var W = cols*CELL, bottomY = BODY_TOP + rows*CELL;
-  svg.setAttribute("viewBox","-6 0 "+(W+12)+" "+(bottomY+26));
+  var layout = HEART_LAYOUTS[cols];
+  var bodyRows = layout.body.length, rows = VESSEL_ROWS + bodyRows;
+  var W = cols*CELL, bodyTop = TOP + VESSEL_ROWS*CELL, bottomY = TOP + rows*CELL;
+  svg.setAttribute("viewBox","-8 0 "+(W+16)+" "+(bottomY+34));
+  var cx = function(col){ return col*CELL + CELL/2; };
+  var cy = function(row){ return TOP + row*CELL + CELL/2; };
 
   var clips = $("pieceClips"), back = $("vesselsBack"), front = $("vesselsFront"),
       pieces = $("pieces"), surface = $("heartSurface"), labels = $("pieceLabels");
   [clips,back,front,pieces,surface,labels].forEach(function(g){ g.innerHTML = ""; });
 
-  /* Row offsets: centred at the top, receding to the apex (lower right) */
-  var starts = profile.map(function(count, r){
-    var bias = .45 + .4*Math.min(r/(rows-1), .9);
+  /* ---- Great vessels under the named cells ---- */
+  var svcCol = layout.vessel[0][0];
+  var branchCols = layout.vessel[0].slice(1);
+  var archCol = layout.vessel[2][2];
+  var descCol = layout.vessel[2][layout.vessel[2].length-1];
+  var pulmCol = layout.vessel[2][1];
+  /* pulmonary arteries sweeping out to both sides, and pulmonary veins */
+  vessel(back,"M"+cx(pulmCol)+","+cy(1)+" C"+(W*.30).toFixed(1)+","+cy(1)+" "+(W*.14).toFixed(1)+","+(cy(2)+2)+" 8,"+(cy(2)+8),30,"url(#veinGrad)");
+  vessel(back,"M"+cx(pulmCol)+","+cy(1)+" C"+(W*.62).toFixed(1)+","+(cy(1)-4)+" "+(W*.84).toFixed(1)+","+cy(2)+" "+(W-8)+","+(cy(2)+10),30,"url(#veinGrad)");
+  vessel(back,"M6,"+(bodyTop+16)+" C"+(W*.14).toFixed(1)+","+(bodyTop+22)+" "+(W*.22).toFixed(1)+","+(bodyTop+28)+" "+(W*.30).toFixed(1)+","+(bodyTop+34),25,"url(#aortaGrad)");
+  vessel(back,"M"+(W-6)+","+(bodyTop+10)+" C"+(W*.88).toFixed(1)+","+(bodyTop+18)+" "+(W*.80).toFixed(1)+","+(bodyTop+26)+" "+(W*.72).toFixed(1)+","+(bodyTop+32),25,"url(#aortaGrad)");
+  /* descending aorta behind the body's right edge */
+  vessel(back,"M"+cx(descCol)+","+cy(2)+" L"+cx(descCol)+","+(bodyTop+CELL*3.2),36,"url(#aortaGrad)");
+  /* superior vena cava */
+  vessel(back,"M"+cx(svcCol)+",14 L"+cx(svcCol)+","+(bodyTop+42),40,"url(#veinGrad)");
+  /* aortic arch: up from the body, curving over to the descending side */
+  vessel(back,"M"+cx(archCol)+","+(bodyTop+40)+
+    " C"+cx(archCol)+","+cy(2)+" "+(cx(archCol)+CELL*.4).toFixed(1)+","+cy(1)+
+    " "+((cx(archCol)+cx(descCol))/2).toFixed(1)+","+(cy(1)-6)+
+    " C"+(cx(descCol)-CELL*.3).toFixed(1)+","+cy(1)+" "+cx(descCol)+","+cy(2)+
+    " "+cx(descCol)+","+(bodyTop+30),42,"url(#aortaGrad)");
+  /* the three arch branches rising to their named tip cells */
+  branchCols.forEach(function(b){
+    vessel(back,"M"+cx(b)+",14 C"+cx(b)+","+cy(0)+" "+(cx(b)-6)+","+cy(1)+
+      " "+(cx(b)-CELL*.45).toFixed(1)+","+(cy(1)+8),34,"url(#aortaGrad)");
+  });
+  /* pulmonary trunk */
+  vessel(back,"M"+(cx(pulmCol)+8)+","+(bodyTop+38)+" C"+cx(pulmCol)+","+(bodyTop+6)+" "+
+    cx(layout.vessel[1][1])+","+cy(2)+" "+cx(layout.vessel[1][1])+","+cy(1),38,"url(#veinGrad)");
+  /* cut mouths at the vessel tips */
+  vesselMouth(back,cx(svcCol),13,16,"#c9b8c4");
+  branchCols.forEach(function(b){ vesselMouth(back,cx(b),13,14,"#e3b3a4"); });
+
+  /* ---- Muscle body silhouette around the body rows ---- */
+  var starts = layout.body.map(function(count, r){
+    var bias = .45 + .4*Math.min(r/(bodyRows-1), .9);
     return Math.round((cols-count)*bias);
   });
-  var apexX = (starts[rows-1] + profile[rows-1]/2)*CELL;
-
-  /* Muscle body silhouette smoothed around the cell mosaic */
+  var apexX = (starts[bodyRows-1] + layout.body[bodyRows-1]/2)*CELL;
   var rightPts = [], leftPts = [];
-  profile.forEach(function(count, r){
-    var y = BODY_TOP + r*CELL + CELL/2;
+  layout.body.forEach(function(count, r){
+    var y = bodyTop + r*CELL + CELL/2;
     rightPts.push({x:(starts[r]+count)*CELL+4.5, y:y});
     leftPts.push({x:starts[r]*CELL-4.5, y:y});
   });
   var bodyD = "M"+leftPts[0].x.toFixed(1)+","+leftPts[0].y.toFixed(1)+
-    " C"+(W*.30).toFixed(1)+","+(BODY_TOP-30)+" "+(W*.70).toFixed(1)+","+(BODY_TOP-30)+" "+
+    " C"+(W*.30).toFixed(1)+","+(bodyTop-30)+" "+(W*.70).toFixed(1)+","+(bodyTop-30)+" "+
     rightPts[0].x.toFixed(1)+","+rightPts[0].y.toFixed(1)+" "+
     smoothPath(rightPts).replace(/^M[^C]+/,"")+
     " C"+(apexX+CELL*.55).toFixed(1)+","+(bottomY+2)+" "+(apexX+CELL*.18).toFixed(1)+","+(bottomY+15)+" "+
     apexX.toFixed(1)+","+(bottomY+17)+
-    " C"+(apexX-CELL*.30).toFixed(1)+","+(bottomY+12)+" "+(leftPts[rows-1].x-CELL*.25).toFixed(1)+","+(bottomY-4)+" "+
-    leftPts[rows-1].x.toFixed(1)+","+leftPts[rows-1].y.toFixed(1)+" "+
+    " C"+(apexX-CELL*.30).toFixed(1)+","+(bottomY+12)+" "+(leftPts[bodyRows-1].x-CELL*.25).toFixed(1)+","+(bottomY-4)+" "+
+    leftPts[bodyRows-1].x.toFixed(1)+","+leftPts[bodyRows-1].y.toFixed(1)+" "+
     smoothPath(leftPts.slice().reverse()).replace(/^M[^C]+/,"")+" Z";
   $("heartBody").setAttribute("d", bodyD);
 
-  drawVessels(W, back, front);
-
-  /* Surface anatomy over the cells, under the names: side shading,
-     atrial appendages, atrioventricular + interventricular grooves
-     with their coronary arteries, and a soft sheen. */
+  /* ---- Surface anatomy over the cells, under the names ---- */
   svgEl("path",{d:bodyD,fill:"url(#shadeGrad)"},surface);
-  svgEl("ellipse",{cx:(W*.16).toFixed(1),cy:BODY_TOP-15,rx:(W*.075).toFixed(1),ry:14,
-    fill:"url(#muscleGrad)",stroke:"rgba(94,31,31,.65)","stroke-width":1.8,
-    transform:"rotate(-18 "+(W*.16).toFixed(1)+" "+(BODY_TOP-15)+")"},surface);
-  svgEl("ellipse",{cx:(W*.87).toFixed(1),cy:BODY_TOP-15,rx:(W*.068).toFixed(1),ry:13,
-    fill:"url(#muscleGrad)",stroke:"rgba(94,31,31,.65)","stroke-width":1.8,
-    transform:"rotate(16 "+(W*.87).toFixed(1)+" "+(BODY_TOP-15)+")"},surface);
-  var grooveY = BODY_TOP + CELL*2.25;
-  svgEl("path",{d:"M2,"+grooveY+" C"+(W*.3).toFixed(1)+","+(grooveY+26)+" "+(W*.7).toFixed(1)+","+(grooveY+26)+" "+(W-2)+","+(grooveY-8),
-    fill:"none",stroke:"rgba(70,20,20,.12)","stroke-width":6,"stroke-linecap":"round"},surface);
-  svgEl("path",{d:"M2,"+grooveY+" C"+(W*.3).toFixed(1)+","+(grooveY+26)+" "+(W*.7).toFixed(1)+","+(grooveY+26)+" "+(W-2)+","+(grooveY-8),
-    fill:"none",stroke:"rgba(142,42,44,.30)","stroke-width":2.2,"stroke-linecap":"round"},surface);
+  svgEl("ellipse",{cx:(W*.16).toFixed(1),cy:bodyTop-14,rx:(W*.075).toFixed(1),ry:14,
+    fill:"url(#muscleGrad)",stroke:"rgba(146,84,64,.55)","stroke-width":1.8,
+    transform:"rotate(-18 "+(W*.16).toFixed(1)+" "+(bodyTop-14)+")"},surface);
+  svgEl("ellipse",{cx:(W*.87).toFixed(1),cy:bodyTop-14,rx:(W*.068).toFixed(1),ry:13,
+    fill:"url(#muscleGrad)",stroke:"rgba(146,84,64,.55)","stroke-width":1.8,
+    transform:"rotate(16 "+(W*.87).toFixed(1)+" "+(bodyTop-14)+")"},surface);
+  var grooveY = bodyTop + CELL*2.25;
+  var grooveD = "M2,"+grooveY+" C"+(W*.3).toFixed(1)+","+(grooveY+26)+" "+(W*.7).toFixed(1)+","+(grooveY+26)+" "+(W-2)+","+(grooveY-8);
+  svgEl("path",{d:grooveD,fill:"none",stroke:"rgba(146,84,64,.14)","stroke-width":6,"stroke-linecap":"round"},surface);
+  svgEl("path",{d:grooveD,fill:"none",stroke:"rgba(166,96,74,.32)","stroke-width":2.2,"stroke-linecap":"round"},surface);
   var ladD = "M"+(W*.52).toFixed(1)+","+(grooveY+16)+
-    " C"+(W*.56).toFixed(1)+","+(BODY_TOP+(bottomY-BODY_TOP)*.45).toFixed(1)+" "+
+    " C"+(W*.56).toFixed(1)+","+(bodyTop+(bottomY-bodyTop)*.45).toFixed(1)+" "+
     (apexX-CELL*.35).toFixed(1)+","+(bottomY-CELL*1.5)+" "+apexX.toFixed(1)+","+(bottomY+8);
-  svgEl("path",{d:ladD,fill:"none",stroke:"rgba(70,20,20,.10)","stroke-width":5,"stroke-linecap":"round"},surface);
-  svgEl("path",{d:ladD,fill:"none",stroke:"rgba(142,42,44,.30)","stroke-width":2.2,"stroke-linecap":"round"},surface);
-  svgEl("ellipse",{cx:(W*.24).toFixed(1),cy:(BODY_TOP+CELL*1.6).toFixed(1),rx:(W*.13).toFixed(1),
-    ry:(CELL*1.5).toFixed(1),fill:"rgba(255,255,255,.10)",
-    transform:"rotate(-14 "+(W*.24).toFixed(1)+" "+(BODY_TOP+CELL*1.6).toFixed(1)+")"},surface);
+  svgEl("path",{d:ladD,fill:"none",stroke:"rgba(146,84,64,.12)","stroke-width":5,"stroke-linecap":"round"},surface);
+  svgEl("path",{d:ladD,fill:"none",stroke:"rgba(166,96,74,.32)","stroke-width":2.2,"stroke-linecap":"round"},surface);
+  svgEl("ellipse",{cx:(W*.24).toFixed(1),cy:(bodyTop+CELL*1.6).toFixed(1),rx:(W*.13).toFixed(1),
+    ry:(CELL*1.5).toFixed(1),fill:"rgba(255,255,255,.12)",
+    transform:"rotate(-14 "+(W*.24).toFixed(1)+" "+(bodyTop+CELL*1.6).toFixed(1)+")"},surface);
 
-  /* The 114 cells, mushaf order, right-to-left within each row */
+  /* ---- The 114 medallions, mushaf order, right-to-left per row ---- */
   pieceEls = new Array(114);
   var idx = 0;
-  profile.forEach(function(count, r){
-    for(var k=0;k<count;k++){
-      var i = idx++, col = starts[r] + count - 1 - k;
-      var cx = col*CELL + (CELL-CELL_RECT)/2, cy = BODY_TOP + r*CELL + (CELL-CELL_RECT)/2;
+  function addCell(col, row){
+    var i = idx++, x = cx(col), y = cy(row);
+    var clip = svgEl("clipPath",{id:"pieceClip"+i},clips);
+    svgEl("circle",{cx:x,cy:y,r:CELL_R},clip);
 
-      var clip = svgEl("clipPath",{id:"pieceClip"+i},clips);
-      svgEl("rect",{x:cx,y:cy,width:CELL_RECT,height:CELL_RECT,rx:9},clip);
+    var grp = svgEl("g",{class:"piece",tabindex:"0",role:"button",
+      "aria-label":"خانة سورة "+SURAHS[i][0]},pieces);
+    var title = svgEl("title",{},grp);
+    title.textContent = "سورة "+SURAHS[i][0];
 
-      var grp = svgEl("g",{class:"piece",tabindex:"0",role:"button",
-        "aria-label":"خانة سورة "+SURAHS[i][0]},pieces);
-      var title = svgEl("title",{},grp);
-      title.textContent = "سورة "+SURAHS[i][0];
+    var edge = Math.abs((col+.5)/cols - .5);
+    svgEl("circle",{class:"base",cx:x,cy:y,r:CELL_R,
+      fill:"hsl(43,64%,"+(94-edge*7-(i%2)*1.6).toFixed(1)+"%)"},grp);
+    var fillRect = svgEl("rect",{x:x-CELL_R,y:y+CELL_R,width:CELL_R*2,height:0,
+      fill:"url(#goldGrad)","clip-path":"url(#pieceClip"+i+")","pointer-events":"none"},grp);
+    svgEl("circle",{cx:x,cy:y,r:CELL_R-3,fill:"none",
+      stroke:"rgba(176,138,46,.38)","stroke-width":1,"pointer-events":"none"},grp);
+    svgEl("rect",{x:x-CELL/2,y:y-CELL/2,width:CELL,height:CELL,
+      fill:"rgba(0,0,0,0)"},grp);
 
-      var edge = Math.abs((col+.5)/cols - .5);
-      svgEl("rect",{class:"base",x:cx,y:cy,width:CELL_RECT,height:CELL_RECT,rx:9,
-        fill:"hsl(42,56%,"+(93-edge*9-(i%2)*1.6).toFixed(1)+"%)"},grp);
-      var fillRect = svgEl("rect",{x:cx,y:cy+CELL_RECT,width:CELL_RECT,height:0,
-        fill:"url(#goldGrad)","clip-path":"url(#pieceClip"+i+")","pointer-events":"none"},grp);
-
-      var text = svgEl("text",{class:"piece-label",x:cx+CELL_RECT/2,y:cy+CELL_RECT/2+1,
-        "text-anchor":"middle","dominant-baseline":"central","font-size":NAME_FONT},labels);
-      text.textContent = SURAHS[i][0];
-
-      (function(n){
-        grp.addEventListener("click", function(){ selectPiece(n); });
-        grp.addEventListener("keydown", function(e){
-          if(e.key==="Enter" || e.key===" "){ e.preventDefault(); selectPiece(n); }
-        });
-      })(i);
-      if(i === selectedPiece) grp.classList.add("selected");
-      pieceEls[i] = {grp:grp, fillRect:fillRect, text:text, top:cy, bottom:cy+CELL_RECT};
+    var text = svgEl("text",{class:"piece-label",x:x,y:y+1,
+      "text-anchor":"middle","dominant-baseline":"central","font-size":NAME_FONT},labels);
+    text.textContent = SURAHS[i][0];
+    var letters = SURAHS[i][0].replace(/[\u064B-\u065F\u0670]/g,"").length;
+    if(letters >= 9){
+      text.setAttribute("textLength","45");
+      text.setAttribute("lengthAdjust","spacingAndGlyphs");
     }
+
+    (function(n){
+      grp.addEventListener("click", function(){ selectPiece(n); });
+      grp.addEventListener("keydown", function(e){
+        if(e.key==="Enter" || e.key===" "){ e.preventDefault(); selectPiece(n); }
+      });
+    })(i);
+    if(i === selectedPiece) grp.classList.add("selected");
+    pieceEls[i] = {grp:grp, fillRect:fillRect, text:text, top:y-CELL_R, bottom:y+CELL_R};
+  }
+  layout.vessel.forEach(function(rowCols, r){
+    rowCols.slice().sort(function(a,b){ return b-a; }).forEach(function(col){ addCell(col, r); });
+  });
+  layout.body.forEach(function(count, r){
+    for(var k=0;k<count;k++) addCell(starts[r] + count - 1 - k, VESSEL_ROWS + r);
   });
 }
 var heartResizeTimer = null;
@@ -711,7 +742,7 @@ function selectPiece(i){
 }
 function updatePieceInfo(){
   var info = $("pieceInfo");
-  if(selectedPiece<0){ info.textContent = "أسماء السور مكتوبة على الخانات — المس أي خانة لترى تقدمك فيها"; return; }
+  if(selectedPiece<0){ info.textContent = "أسماء السور تغطي القلب وشرايينه — المس أي خانة لترى تقدمك فيها"; return; }
   var i = selectedPiece, d = doneOf(i), total = SURAHS[i][1];
   info.innerHTML = "<b>سورة "+SURAHS[i][0]+"</b>&nbsp;· "+ar(i+1)+" من ١١٤ · "+
     (d>=total ? "مكتملة ✓" : "أتممتَ "+ar(d)+" من "+ar(total)+" آية");
