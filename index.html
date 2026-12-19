@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="هدية إلكترونية لرحلة القرآن الكريم: قلب يمتلئ نورًا مع كل ورد، في القراءة والحفظ والتمكين.">
 <link rel="icon" href="data:,">
 <title>هدية القلب القرآني</title>
@@ -12,19 +12,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#06231c; --bg2:#0a352a; --panel:#0d4033; --panel2:#0a352a;
-  --ink:#f7efdb; --muted:#c9d8c8; --gold:#d4af37; --gold2:#f3d97b; --gold3:#9a7b24;
-  --emerald:#1d9e75; --rose:#e8b4b8; --line:rgba(212,175,55,.35);
-  --shadow:0 24px 60px rgba(0,0,0,.45);
+  --bg:#efe3c8; --bg2:#f7efdb; --panel:#fffdf6; --panel2:#fbf3df;
+  --ink:#43331d; --muted:#77664c; --gold:#b08a2e; --gold2:#8f6d1d; --gold3:#6f5514;
+  --emerald:#5e8a5a; --rose:#e8b4b8; --line:#ddc794;
+  --shadow:0 24px 55px rgba(122,92,38,.28);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0; color:var(--ink); font-family:"Cairo",system-ui,sans-serif;
   background:
-    radial-gradient(900px 500px at 85% -5%, rgba(212,175,55,.16), transparent 60%),
-    radial-gradient(800px 600px at 0% 30%, rgba(29,158,117,.18), transparent 60%),
-    linear-gradient(180deg,var(--bg2),var(--bg) 40%,#04170f);
+    radial-gradient(900px 500px at 85% -5%, rgba(212,175,55,.22), transparent 60%),
+    radial-gradient(800px 600px at 0% 30%, rgba(232,180,184,.20), transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 45%,#e7d7b4);
   min-height:100vh;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
@@ -33,124 +33,125 @@ button{cursor:pointer;min-height:44px}
 .wrap{max-width:1180px;margin:0 auto;padding:calc(34px + env(safe-area-inset-top,0px)) 16px 64px}
 header.hero{text-align:center;padding:22px 8px 8px}
 .basmala{font-family:"Amiri",serif;font-size:clamp(22px,4vw,32px);color:var(--gold2);margin:0 0 18px;line-height:1.7;padding-top:4px}
-h1{font-family:"Amiri",serif;font-size:clamp(38px,7vw,64px);line-height:1.55;margin:0;padding-top:8px;color:#fff8e6}
-h1 .gold{color:var(--gold2)}
+h1{font-family:"Amiri",serif;font-size:clamp(38px,7vw,64px);line-height:1.55;margin:0;padding-top:8px;color:var(--ink)}
+h1 .gold{color:var(--gold)}
 .lede{color:var(--muted);max-width:680px;margin:12px auto 0;font-size:clamp(15px,2.4vw,18px);line-height:1.9}
-.plan-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:7px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(212,175,55,.08);color:var(--gold2);font-weight:700;font-size:14px}
+.plan-badge{display:inline-flex;gap:8px;align-items:center;margin-top:16px;padding:7px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,246,.75);color:var(--gold3);font-weight:700;font-size:14px}
 .layout{display:grid;grid-template-columns:minmax(320px,5fr) 7fr;gap:22px;margin-top:26px;align-items:start}
 @media(max-width:880px){.layout{grid-template-columns:1fr}}
 /* ===== Frame & heart ===== */
 .frame-outer{
-  position:sticky;top:16px;border-radius:26px;padding:14px;
-  background:linear-gradient(145deg,#8a6d1f,#f3d97b 22%,#9a7b24 45%,#e9cf7a 68%,#7c611c);
+  position:sticky;top:16px;border-radius:28px;padding:17px;margin-bottom:26px;
+  background:linear-gradient(145deg,#8a6d1f,#f3d97b 22%,#b08a2e 45%,#e9cf7a 68%,#8a6d1f);
   box-shadow:var(--shadow);
 }
 @media(max-width:880px){.frame-outer{position:static}}
 .frame-inner{
-  border-radius:16px;padding:18px 10px 18px;text-align:center;position:relative;overflow:hidden;
+  border-radius:18px;padding:20px 10px 46px;text-align:center;position:relative;overflow:hidden;
   background:
-    radial-gradient(420px 300px at 50% 0%, rgba(212,175,55,.14), transparent 65%),
-    linear-gradient(180deg,#0e4a3a,#07291f 75%);
-  border:1px solid rgba(0,0,0,.35);
-  box-shadow:inset 0 0 0 2px rgba(243,217,123,.25), inset 0 0 60px rgba(0,0,0,.45);
+    radial-gradient(420px 300px at 50% 0%, rgba(212,175,55,.16), transparent 65%),
+    linear-gradient(180deg,#fffaf0,#f8eed6 80%);
+  border:1px solid rgba(138,109,31,.45);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.65), inset 0 0 55px rgba(212,175,55,.16);
 }
-.corner{position:absolute;width:44px;height:44px;color:rgba(243,217,123,.55);pointer-events:none}
+.corner{position:absolute;width:44px;height:44px;color:rgba(176,138,46,.45);pointer-events:none}
 .corner.tl{top:8px;right:8px}.corner.tr{top:8px;left:8px;transform:scaleX(-1)}
 .corner.bl{bottom:8px;right:8px;transform:scaleY(-1)}.corner.br{bottom:8px;left:8px;transform:scale(-1)}
-.heart-svg{width:100%;max-width:430px;height:auto;display:block;margin:2px auto 0;filter:drop-shadow(0 14px 26px rgba(0,0,0,.5))}
+.heart-svg{width:100%;max-width:430px;height:auto;display:block;margin:2px auto 0;filter:drop-shadow(0 14px 24px rgba(122,92,38,.25))}
 .piece{cursor:pointer;outline:none}
-.piece .base{stroke:rgba(212,175,55,.75);stroke-width:.8}
-.piece text{font-family:"Amiri",serif;font-weight:700;fill:#f3d97b;pointer-events:none;paint-order:stroke;stroke:rgba(4,23,15,.6);stroke-width:1.6px;stroke-linejoin:round}
-.piece:hover .base,.piece:focus .base{stroke:#fff3d6;stroke-width:1.7}
-.piece.selected .base{stroke:#ffffff;stroke-width:2.4}
-.piece-info{display:flex;align-items:center;justify-content:center;min-height:44px;max-width:400px;margin:8px auto 2px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(212,175,55,.09);color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.7;text-align:center}
-.piece-info b{color:var(--gold2);font-family:"Amiri",serif;font-size:19px}
+.piece .base{stroke:rgba(160,125,70,.55);stroke-width:.8}
+.piece text{font-family:"Amiri",serif;font-weight:700;fill:#5a4632;pointer-events:none;paint-order:stroke;stroke:rgba(255,250,238,.75);stroke-width:1.6px;stroke-linejoin:round}
+.piece:hover .base,.piece:focus .base{stroke:#8f6d1d;stroke-width:1.7}
+.piece.selected .base{stroke:#6f5514;stroke-width:2.4}
+.piece-info{display:flex;align-items:center;justify-content:center;min-height:44px;max-width:400px;margin:8px auto 2px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,246,.8);color:var(--muted);font-size:14.5px;font-weight:700;line-height:1.7;text-align:center}
+.piece-info b{color:var(--gold3);font-family:"Amiri",serif;font-size:19px}
 .pct{font-family:"Amiri",serif;font-size:44px;font-weight:700;color:var(--gold2);line-height:1;margin-top:4px}
 .pct small{font-size:20px}
 .pct-label{color:var(--muted);font-size:14px;margin-top:2px}
 .name-plate{
-  margin:16px auto 2px;max-width:340px;padding:10px 18px;border-radius:12px;
+  position:relative;z-index:2;margin:-30px auto -36px;max-width:340px;padding:10px 18px;border-radius:12px;text-align:center;
   background:linear-gradient(180deg,#f6e3a1,#d9b84f 55%,#b8933a);color:#3d2c07;
-  box-shadow:inset 0 1px 0 #fff8dd, inset 0 -2px 4px rgba(90,66,10,.45), 0 6px 16px rgba(0,0,0,.35);
+  box-shadow:inset 0 1px 0 #fff8dd, inset 0 -2px 4px rgba(90,66,10,.45), 0 8px 18px rgba(122,92,38,.35);
 }
 .name-plate .who{font-family:"Amiri",serif;font-size:26px;font-weight:700;line-height:1.3}
 .name-plate .what{font-size:13px;font-weight:700;opacity:.85}
 /* ===== Cards ===== */
-.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
-.card h2{margin:0 0 4px;font-size:21px;color:#fff8e6}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 14px 32px rgba(122,92,38,.16)}
+.card h2{margin:0 0 4px;font-size:21px;color:var(--ink)}
 .card .sub{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 14px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{background:rgba(0,0,0,.22);border:1px solid rgba(212,175,55,.22);border-radius:14px;padding:12px 8px;text-align:center}
+.stat{background:#fffaf0;border:1px solid #e6d6ae;border-radius:14px;padding:12px 8px;text-align:center}
 .stat .n{font-size:24px;font-weight:900;color:var(--gold2);line-height:1.2}
 .stat .t{font-size:12.5px;color:var(--muted);font-weight:600}
-.progress-track{height:12px;border-radius:999px;background:rgba(0,0,0,.4);overflow:hidden;margin-top:14px;border:1px solid rgba(212,175,55,.25)}
-.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--emerald),var(--gold2));transition:width .8s ease}
-.wird-range{background:rgba(212,175,55,.09);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;line-height:2;font-size:16px}
-.wird-range b{color:var(--gold2)}
+.progress-track{height:12px;border-radius:999px;background:#eadfc6;overflow:hidden;margin-top:14px;border:1px solid #ddc794}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--emerald),#d9b84f);transition:width .8s ease}
+.wird-range{background:#fbf0d3;border:1px dashed var(--line);border-radius:14px;padding:14px 16px;line-height:2;font-size:16px}
+.wird-range b{color:var(--gold3)}
 .btn{border:0;border-radius:14px;padding:12px 22px;font-weight:800;font-size:16px;transition:transform .15s ease,filter .15s ease}
 .btn:active{transform:scale(.98)}
-.btn-gold{background:linear-gradient(180deg,#f3d97b,#cfa93e);color:#3d2c07;box-shadow:0 10px 22px rgba(212,175,55,.28)}
-.btn-gold:hover{filter:brightness(1.06)}
-.btn-ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
-.btn-ghost:hover{background:rgba(212,175,55,.1)}
-.btn-danger{background:transparent;color:#f0a3a3;border:1px solid rgba(240,163,163,.4)}
+.btn-gold{background:linear-gradient(180deg,#f3d97b,#cfa93e);color:#3d2c07;box-shadow:0 10px 22px rgba(176,138,46,.30)}
+.btn-gold:hover{filter:brightness(1.05)}
+.btn-ghost{background:rgba(255,253,246,.8);color:var(--gold3);border:1px solid var(--line)}
+.btn-ghost:hover{background:#f7ead0}
+.btn-danger{background:transparent;color:#b3544a;border:1px solid rgba(179,84,74,.45)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row .grow{flex:1}
-label.flabel{display:block;font-weight:700;font-size:14px;margin:14px 0 7px;color:#fff3d6}
+label.flabel{display:block;font-weight:700;font-size:14px;margin:14px 0 7px;color:var(--ink)}
 input[type=text],input[type=number],select{
   width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
-  background:rgba(0,0,0,.28);color:var(--ink);min-height:48px;font-size:16px;
+  background:#fffdf6;color:var(--ink);min-height:48px;font-size:16px;
 }
-select option{color:#111}
+input::placeholder{color:#a08c6d}
+select option{color:#43331d}
 input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
 input[type=range]{width:100%;accent-color:var(--gold);min-height:36px}
 .hint{font-size:13px;color:var(--muted);line-height:1.8}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px;min-height:44px}
+.chip{border:1px solid var(--line);background:#fffdf6;color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14.5px;min-height:44px}
 .chip[aria-pressed=true]{background:linear-gradient(180deg,#f3d97b,#cfa93e);color:#3d2c07;border-color:transparent}
 .plan-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(max-width:620px){.plan-cards{grid-template-columns:1fr}}
-.plan-card{text-align:right;border:1px solid var(--line);background:rgba(0,0,0,.22);color:var(--ink);border-radius:16px;padding:16px;min-height:44px}
+.plan-card{text-align:right;border:1px solid var(--line);background:#fffdf6;color:var(--ink);border-radius:16px;padding:16px;min-height:44px}
 .plan-card .pt{font-family:"Amiri",serif;font-size:24px;font-weight:700;color:var(--gold2)}
 .plan-card .pd{font-size:13.5px;color:var(--muted);line-height:1.85;margin-top:4px}
-.plan-card[aria-pressed=true]{border-color:var(--gold);background:rgba(212,175,55,.13);box-shadow:0 0 0 2px rgba(212,175,55,.35)}
+.plan-card[aria-pressed=true]{border-color:var(--gold);background:#f7ead0;box-shadow:0 0 0 2px rgba(176,138,46,.35)}
 /* surah grid */
 .surah-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
-.surah{position:relative;border:1px solid rgba(212,175,55,.2);background:rgba(0,0,0,.2);color:var(--muted);border-radius:12px;padding:9px 6px 7px;text-align:center;overflow:hidden;min-height:58px}
-.surah .fillbar{position:absolute;inset-inline-start:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--emerald),var(--gold2));width:0}
+.surah{position:relative;border:1px solid #e6d6ae;background:#fffaf0;color:var(--muted);border-radius:12px;padding:9px 6px 7px;text-align:center;overflow:hidden;min-height:58px}
+.surah .fillbar{position:absolute;inset-inline-start:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--emerald),#d9b84f);width:0}
 .surah .sn{font-size:11px;opacity:.75;font-weight:700}
 .surah .sname{font-family:"Amiri",serif;font-size:17px;font-weight:700;line-height:1.35;color:var(--ink)}
-.surah .sa{font-size:11px;opacity:.8}
-.surah.done{background:rgba(212,175,55,.16);border-color:var(--gold);color:var(--gold2)}
-.surah.done .sname{color:var(--gold2)}
-.surah.partial{border-color:rgba(29,158,117,.7)}
-.surah.current{box-shadow:0 0 0 2px rgba(243,217,123,.65)}
+.surah .sa{font-size:11px;opacity:.85}
+.surah.done{background:linear-gradient(180deg,#f6e3a1,#e9cf7a);border-color:var(--gold);color:#6f5514}
+.surah.done .sname{color:#3d2c07}
+.surah.partial{border-color:rgba(94,138,90,.7)}
+.surah.current{box-shadow:0 0 0 2px rgba(176,138,46,.65)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
 footer{text-align:center;color:var(--muted);font-size:13.5px;line-height:2;padding:8px 16px 0}
 footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
 /* ===== Overlays ===== */
-.overlay{position:fixed;inset:0;background:rgba(2,18,13,.82);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;overflow-y:auto}
+.overlay{position:fixed;inset:0;background:rgba(74,58,34,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50;overflow-y:auto}
 .overlay.open{display:flex}
-.sheet{background:linear-gradient(180deg,#0e4a3a,#07291f);border:1px solid var(--gold);border-radius:24px;max-width:620px;width:100%;padding:26px 22px;box-shadow:var(--shadow);margin:auto}
-.sheet h2{font-family:"Amiri",serif;font-size:32px;margin:0 0 6px;color:#fff8e6;text-align:center}
+.sheet{background:linear-gradient(180deg,#fffaf0,#f8eed6);border:1px solid var(--gold);border-radius:24px;max-width:620px;width:100%;padding:26px 22px;box-shadow:var(--shadow);margin:auto}
+.sheet h2{font-family:"Amiri",serif;font-size:32px;margin:0 0 6px;color:var(--ink);text-align:center}
 .sheet .sub{text-align:center;color:var(--muted);line-height:1.9;margin:0 0 8px}
 .sheet .cta{width:100%;margin-top:20px;font-size:18px;padding:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
 /* celebration */
 .celebrate{text-align:center;position:relative;overflow:hidden}
-.celebrate.khatm{background:radial-gradient(600px 400px at 50% -10%,rgba(243,217,123,.35),transparent 60%),linear-gradient(180deg,#11614a,#07291f)}
-.medal{font-size:74px;line-height:1.15;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.celebrate.khatm{background:radial-gradient(600px 400px at 50% -10%,rgba(243,217,123,.55),transparent 60%),linear-gradient(180deg,#fff6da,#f8eed6)}
+.medal{font-size:74px;line-height:1.15;filter:drop-shadow(0 10px 18px rgba(122,92,38,.35))}
 .celebrate h2{font-size:38px}
-.celebrate .dua{font-family:"Amiri",serif;font-size:21px;line-height:2;color:var(--gold2);margin:10px 4px}
+.celebrate .dua{font-family:"Amiri",serif;font-size:21px;line-height:2;color:var(--gold3);margin:10px 4px}
 .celebrate .meta{color:var(--muted);line-height:1.9}
 .confetti{position:absolute;top:-14px;width:9px;height:15px;border-radius:2px;opacity:0;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(560px) rotate(680deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}.progress-fill{transition:none}html{scroll-behavior:auto}}
-.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:16px;max-width:560px;margin:0 auto;background:#0e4a3a;border:1px solid var(--gold);color:var(--ink);border-radius:16px;padding:14px 18px;text-align:center;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s;z-index:60;line-height:1.8}
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:16px;max-width:560px;margin:0 auto;background:#fffaf0;border:1px solid var(--gold);color:var(--ink);border-radius:16px;padding:14px 18px;text-align:center;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s;z-index:60;line-height:1.8}
 .toast.show{opacity:1;transform:none}
 .hidden{display:none!important}
 </style>
@@ -180,22 +181,22 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
                 <stop offset="0" stop-color="#b8860b"/><stop offset=".55" stop-color="#e7c65a"/><stop offset="1" stop-color="#fff0b3"/>
               </linearGradient>
               <linearGradient id="aortaGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#d07a6e"/><stop offset=".55" stop-color="#b5524c"/><stop offset="1" stop-color="#93403e"/>
+                <stop offset="0" stop-color="#ecc9ba"/><stop offset=".55" stop-color="#dfb09c"/><stop offset="1" stop-color="#cfa08e"/>
               </linearGradient>
               <linearGradient id="pulmGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#93a9c4"/><stop offset=".55" stop-color="#7086a3"/><stop offset="1" stop-color="#576e8a"/>
+                <stop offset="0" stop-color="#ecdcbf"/><stop offset=".55" stop-color="#ddc49e"/><stop offset="1" stop-color="#c8ab82"/>
               </linearGradient>
               <g id="rose">
-                <ellipse cx="-25" cy="15" rx="17" ry="7" fill="#2e7d5b" opacity=".85" transform="rotate(-32 -25 15)"/>
-                <ellipse cx="25" cy="15" rx="17" ry="7" fill="#2e7d5b" opacity=".85" transform="rotate(32 25 15)"/>
-                <g fill="#f6d7da" stroke="#d99aa2" stroke-width="1.2">
+                <ellipse cx="-25" cy="15" rx="17" ry="7" fill="#7fa06f" opacity=".8" transform="rotate(-32 -25 15)"/>
+                <ellipse cx="25" cy="15" rx="17" ry="7" fill="#7fa06f" opacity=".8" transform="rotate(32 25 15)"/>
+                <g fill="#f3cdd2" stroke="#d89aa4" stroke-width="1.2">
                   <ellipse cx="0" cy="-15" rx="13" ry="17"/>
                   <ellipse cx="0" cy="-15" rx="13" ry="17" transform="rotate(72)"/>
                   <ellipse cx="0" cy="-15" rx="13" ry="17" transform="rotate(144)"/>
                   <ellipse cx="0" cy="-15" rx="13" ry="17" transform="rotate(216)"/>
                   <ellipse cx="0" cy="-15" rx="13" ry="17" transform="rotate(288)"/>
                 </g>
-                <g fill="#eeb9bf" stroke="#cf828c" stroke-width="1.1">
+                <g fill="#e9aeb6" stroke="#cf828c" stroke-width="1.1">
                   <ellipse cx="0" cy="-8" rx="8" ry="11" transform="rotate(36)"/>
                   <ellipse cx="0" cy="-8" rx="8" ry="11" transform="rotate(108)"/>
                   <ellipse cx="0" cy="-8" rx="8" ry="11" transform="rotate(180)"/>
@@ -206,49 +207,45 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
                 <path d="M0,-4.5 a4.5,4.5 0 1,1 -4.5,4.5 a3,3 0 1,0 3,-3" fill="none" stroke="#b45f6b" stroke-width="1.6" stroke-linecap="round"/>
               </g>
             </defs>
-            <!-- ورود فاتحة خلف القلب -->
+            <!-- ورد وردي عند الركنين العلويين -->
             <g aria-hidden="true">
-              <use href="#rose" transform="translate(52,98) scale(1.05)" opacity=".9"/>
-              <use href="#rose" transform="translate(392,90) scale(.92)" opacity=".9"/>
-              <use href="#rose" transform="translate(44,332) scale(1.15)" opacity=".85"/>
-              <use href="#rose" transform="translate(396,324) scale(1)" opacity=".85"/>
-              <use href="#rose" transform="translate(76,430) scale(.78)" opacity=".8"/>
-              <use href="#rose" transform="translate(368,432) scale(.82)" opacity=".8"/>
+              <use href="#rose" transform="translate(54,96) scale(1.05)" opacity=".95"/>
+              <use href="#rose" transform="translate(390,90) scale(.95)" opacity=".95"/>
             </g>
             <!-- الأوعية الدموية أعلى القلب -->
             <g fill="none" stroke-linecap="round" aria-hidden="true">
-              <path d="M354,58 L354,164" stroke="#c9a227" stroke-width="31"/>
+              <path d="M354,58 L354,164" stroke="#b9974f" stroke-width="31"/>
               <path d="M354,58 L354,164" stroke="url(#pulmGrad)" stroke-width="26"/>
-              <path d="M118,148 C92,140 74,128 62,108" stroke="#c9a227" stroke-width="20"/>
-              <path d="M118,148 C92,140 74,128 62,108" stroke="#c98a8a" stroke-width="15"/>
-              <path d="M330,150 C354,142 370,130 380,112" stroke="#c9a227" stroke-width="20"/>
-              <path d="M330,150 C354,142 370,130 380,112" stroke="#c98a8a" stroke-width="15"/>
-              <path d="M150,90 C182,78 214,76 244,88" stroke="#c9a227" stroke-width="24"/>
+              <path d="M118,148 C92,140 74,128 62,108" stroke="#b9974f" stroke-width="20"/>
+              <path d="M118,148 C92,140 74,128 62,108" stroke="#dfbfae" stroke-width="15"/>
+              <path d="M330,150 C354,142 370,130 380,112" stroke="#b9974f" stroke-width="20"/>
+              <path d="M330,150 C354,142 370,130 380,112" stroke="#dfbfae" stroke-width="15"/>
+              <path d="M150,90 C182,78 214,76 244,88" stroke="#b9974f" stroke-width="24"/>
               <path d="M150,90 C182,78 214,76 244,88" stroke="url(#pulmGrad)" stroke-width="19"/>
-              <path d="M214,158 C202,118 182,98 150,90 C128,85 110,74 102,58" stroke="#c9a227" stroke-width="33"/>
+              <path d="M214,158 C202,118 182,98 150,90 C128,85 110,74 102,58" stroke="#b9974f" stroke-width="33"/>
               <path d="M214,158 C202,118 182,98 150,90 C128,85 110,74 102,58" stroke="url(#pulmGrad)" stroke-width="28"/>
-              <path d="M262,74 C260,56 258,42 254,30" stroke="#c9a227" stroke-width="17"/>
+              <path d="M262,74 C260,56 258,42 254,30" stroke="#b9974f" stroke-width="17"/>
               <path d="M262,74 C260,56 258,42 254,30" stroke="url(#aortaGrad)" stroke-width="12"/>
-              <path d="M290,66 C290,48 292,34 296,24" stroke="#c9a227" stroke-width="17"/>
+              <path d="M290,66 C290,48 292,34 296,24" stroke="#b9974f" stroke-width="17"/>
               <path d="M290,66 C290,48 292,34 296,24" stroke="url(#aortaGrad)" stroke-width="12"/>
-              <path d="M316,76 C320,58 326,44 334,34" stroke="#c9a227" stroke-width="16"/>
+              <path d="M316,76 C320,58 326,44 334,34" stroke="#b9974f" stroke-width="16"/>
               <path d="M316,76 C320,58 326,44 334,34" stroke="url(#aortaGrad)" stroke-width="11"/>
-              <path d="M238,162 C236,104 252,66 288,62 C322,58 340,92 338,154" stroke="#c9a227" stroke-width="40"/>
+              <path d="M238,162 C236,104 252,66 288,62 C322,58 340,92 338,154" stroke="#b9974f" stroke-width="40"/>
               <path d="M238,162 C236,104 252,66 288,62 C322,58 340,92 338,154" stroke="url(#aortaGrad)" stroke-width="35"/>
             </g>
             <!-- جسم القلب وقطع السور -->
-            <path d="M196,124 C184,121.3 165.3,114.7 150,116 C134.7,117.3 116.3,122.7 104,132 C91.7,141.3 82.3,155.3 76,172 C69.7,188.7 64.7,210 66,232 C67.3,254 74,280.3 84,304 C94,327.7 112,354.3 126,374 C140,393.7 156.3,412.7 168,422 C179.7,431.3 181,434.3 196,430 C211,425.7 237.3,411.7 258,396 C278.7,380.3 304.3,358.3 320,336 C335.7,313.7 345.3,285 352,262 C358.7,239 362.3,217 360,198 C357.7,179 348.7,160.7 338,148 C327.3,135.3 311.3,127.3 296,122 C280.7,116.7 258.3,114.3 246,116 C233.7,117.7 230.3,130.7 222,132 C213.7,133.3 208,126.7 196,124Z" fill="#0a352a"/>
+            <path d="M196,124 C184,121.3 165.3,114.7 150,116 C134.7,117.3 116.3,122.7 104,132 C91.7,141.3 82.3,155.3 76,172 C69.7,188.7 64.7,210 66,232 C67.3,254 74,280.3 84,304 C94,327.7 112,354.3 126,374 C140,393.7 156.3,412.7 168,422 C179.7,431.3 181,434.3 196,430 C211,425.7 237.3,411.7 258,396 C278.7,380.3 304.3,358.3 320,336 C335.7,313.7 345.3,285 352,262 C358.7,239 362.3,217 360,198 C357.7,179 348.7,160.7 338,148 C327.3,135.3 311.3,127.3 296,122 C280.7,116.7 258.3,114.3 246,116 C233.7,117.7 230.3,130.7 222,132 C213.7,133.3 208,126.7 196,124Z" fill="#f3e6cb"/>
             <g id="pieces" clip-path="url(#heartClip)"></g>
-            <path d="M84,192 C78,248 88,302 114,354" fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-width="13" stroke-linecap="round" pointer-events="none"/>
+            <path d="M84,192 C78,248 88,302 114,354" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="13" stroke-linecap="round" pointer-events="none"/>
             <path d="M196,124 C184,121.3 165.3,114.7 150,116 C134.7,117.3 116.3,122.7 104,132 C91.7,141.3 82.3,155.3 76,172 C69.7,188.7 64.7,210 66,232 C67.3,254 74,280.3 84,304 C94,327.7 112,354.3 126,374 C140,393.7 156.3,412.7 168,422 C179.7,431.3 181,434.3 196,430 C211,425.7 237.3,411.7 258,396 C278.7,380.3 304.3,358.3 320,336 C335.7,313.7 345.3,285 352,262 C358.7,239 362.3,217 360,198 C357.7,179 348.7,160.7 338,148 C327.3,135.3 311.3,127.3 296,122 C280.7,116.7 258.3,114.3 246,116 C233.7,117.7 230.3,130.7 222,132 C213.7,133.3 208,126.7 196,124Z" fill="none" stroke="url(#goldGrad)" stroke-width="3.2"/>
           </svg>
           <div class="piece-info" id="pieceInfo" aria-live="polite">المس أي قطعة في القلب لترى اسم سورتها</div>
           <div class="pct"><span id="pctNum">٠</span><small>٪</small></div>
           <div class="pct-label" id="pctLabel">من نور القرآن في القلب</div>
-          <div class="name-plate">
-            <div class="who" id="plateName">صاحب الهدية</div>
-            <div class="what" id="plateWhat">في رحلة حفظ كتاب الله</div>
-          </div>
+        </div>
+        <div class="name-plate">
+          <div class="who" id="plateName">صاحب الهدية</div>
+          <div class="what" id="plateWhat">في رحلة حفظ كتاب الله</div>
         </div>
       </div>
     </section>
@@ -308,8 +305,8 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
         <p class="sub">اضغط أي سورة لتسجيل تقدمك فيها يدويًا.</p>
         <div class="legend">
           <span><i style="background:#d4af37"></i>مكتملة</span>
-          <span><i style="background:#1d9e75"></i>جارية</span>
-          <span><i style="background:rgba(255,255,255,.18)"></i>لم تبدأ</span>
+          <span><i style="background:#5e8a5a"></i>جارية</span>
+          <span><i style="background:#e8dcc2"></i>لم تبدأ</span>
         </div>
         <div class="surah-grid" id="surahGrid"></div>
       </section>
@@ -566,9 +563,10 @@ function pushHistory(){ state.history.push(snapshot()); if(state.history.length>
 
 /* ============ Anatomical heart: 114 named surah pieces ============
    Piece centers inside the heart body, in mushaf order: Al-Fatiha at the
-   apex, rising row by row (right-to-left, snaking) to An-Nas at the top.
-   Each piece is the Voronoi cell of its center (y stretched so pieces are
-   wider than tall, fitting the surah name), clipped to the heart outline. */
+   top of the heart, descending row by row (right-to-left) to An-Nas at
+   the tip. Each piece is the Voronoi cell of its center (y stretched so
+   pieces are wider than tall, fitting the surah name), clipped to the
+   heart outline. */
 var PIECE_CENTERS = ("217,408;187,408;172,390;202,390;232,390;247,372;217,372;187,372;157,372;" +
 "142,354;172,354;202,354;232,354;262,354;292,354;307,336;277,336;247,336;217,336;187,336;157,336;127,336;" +
 "112,318;142,318;172,318;202,318;232,318;262,318;292,318;307,300;277,300;247,300;217,300;187,300;157,300;127,300;97,300;" +
@@ -578,7 +576,7 @@ var PIECE_CENTERS = ("217,408;187,408;172,390;202,390;232,390;247,372;217,372;18
 "112,174;142,174;172,174;202,174;232,174;262,174;292,174;322,174;307,156;277,156;247,156;217,156;187,156;157,156;127,156;97,156;" +
 "112,138;142,138;172,138;202,138;232,138;262,138;292,138").split(";").map(function(s){
   var p = s.split(","); return { x:+p[0], y:+p[1] };
-});
+}).sort(function(a, b){ return (a.y - b.y) || (b.x - a.x); });
 var pieceEls = [], selectedPiece = -1;
 function clipHalfPlane(poly, a, b){
   var mx=(a.x+b.x)/2, my=(a.y+b.y)/2, dx=b.x-a.x, dy=b.y-a.y, out=[];
@@ -629,7 +627,7 @@ function buildHeart(){
     var base = document.createElementNS(ns,"polygon");
     base.setAttribute("class","base");
     base.setAttribute("points",pointsAttr);
-    base.setAttribute("fill","hsl(163,52%,"+(13+(i*7)%7)+"%)");
+    base.setAttribute("fill","hsl(43,58%,"+(93-(i*7)%5)+"%)");
     grp.appendChild(base);
 
     var gold = document.createElementNS(ns,"polygon");
@@ -686,8 +684,8 @@ function paintHeart(){
     var p = pieceEls[i], h = (p.bottom-p.top)*frac;
     p.fillRect.setAttribute("y",(p.bottom-h).toFixed(1));
     p.fillRect.setAttribute("height",h.toFixed(1));
-    p.text.setAttribute("fill", frac>=0.55 ? "#3d2c07" : "#f3d97b");
-    p.text.setAttribute("stroke", frac>=0.55 ? "rgba(255,243,214,.65)" : "rgba(4,23,15,.6)");
+    p.text.setAttribute("fill", frac>=0.55 ? "#3d2c07" : "#5a4632");
+    p.text.setAttribute("stroke", frac>=0.55 ? "rgba(255,243,214,.65)" : "rgba(255,250,238,.75)");
   }
   updatePieceInfo();
 }
@@ -773,7 +771,7 @@ function syncManual(fromSurah){
 
 /* ============ Celebrations & dua ============ */
 function confetti(sheet, count){
-  var colors = ["#f3d97b","#d4af37","#1d9e75","#e8b4b8","#fff3d6"];
+  var colors = ["#d4af37","#b08a2e","#7fa06f","#e8b4b8","#f3d97b"];
   for(var i=0;i<count;i++){
     var c = document.createElement("div");
     c.className = "confetti";
