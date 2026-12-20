@@ -155,6 +155,65 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
 .toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:16px;max-width:560px;margin:0 auto;background:#fffaf0;border:1px solid var(--gold);color:var(--ink);border-radius:16px;padding:14px 18px;text-align:center;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s;z-index:60;line-height:1.8}
 .toast.show{opacity:1;transform:none}
 .hidden{display:none!important}
+
+.heart-wrap{position:relative}
+.heart-wrap.zoomed{overflow:auto;max-height:78vh;-webkit-overflow-scrolling:touch;border-radius:14px;background:rgba(255,250,240,.6)}
+.heart-wrap.zoomed .heart-svg{width:250%;max-width:none}
+.zoom-row{text-align:center}
+.zoom-btn{margin:10px auto 0;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,253,246,.9);color:var(--gold3);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;min-height:40px;font-family:inherit;cursor:pointer}
+.zoom-btn[aria-pressed="true"]{background:rgba(212,175,55,.22);border-color:#c9a227}
+
+/* ===== Achievement certificate (A4, printable) ===== */
+.cert-overlay{align-items:flex-start;padding:10px}
+.cert-box{background:#fffaf0;border:1px solid var(--gold);border-radius:18px;max-width:860px;width:100%;margin:0 auto;padding:10px;box-shadow:var(--shadow)}
+.cert-bar{display:flex;gap:8px;justify-content:center;margin:2px 0 8px}
+.cert-bar .btn{margin:0}
+.cert-days{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}
+.cert-day{font-family:inherit;font-size:12px;border:1px solid var(--line);background:rgba(255,253,246,.9);color:var(--gold3);border-radius:999px;padding:5px 11px;cursor:pointer}
+.cert-day[aria-pressed="true"]{background:rgba(212,175,55,.25);border-color:#c9a227;font-weight:700}
+.cert-viewport{overflow:hidden;position:relative;display:flex;justify-content:center}
+#certPage{
+  width:210mm;height:297mm;overflow:hidden;box-sizing:border-box;padding:10mm 14mm 9mm;
+  background:linear-gradient(180deg,#fffdf8,#fdf7ea);border:1px solid #e3d1a0;color:#2b2117;
+  font-family:"Amiri",serif;transform-origin:top center;flex:0 0 auto;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+}
+#certPage .c-basmala{font-size:15pt;color:#8a6d1f;letter-spacing:.5px}
+#certPage .c-name{font-size:32pt;white-space:nowrap;max-width:180mm;font-weight:700;color:#a8801a;line-height:1.15;margin-top:3mm}
+#certPage .c-brand{font-size:11pt;color:#7a6a52;margin-top:1mm}
+#certPage .c-rule{width:70%;height:0;border-top:1px solid #d9bd77;margin:4mm 0 3mm;position:relative}
+#certPage .c-rule:after{content:"❖";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:#fffdf8;color:#c9a227;font-size:12pt;padding:0 8px}
+#certPage .c-title{font-size:26pt;font-weight:700;color:#3a2c1a;letter-spacing:.5px}
+#certPage .c-sub{font-size:13pt;color:#7a6a52;margin-top:1mm}
+#certPage .c-lead{font-size:13pt;line-height:1.85;color:#3a2c1a;margin:4mm 0 2mm;max-width:150mm}
+#certPage .c-range{border:1px solid #dcc383;border-radius:3mm;padding:4mm 10mm;background:#fffdf6;min-width:130mm}
+#certPage .c-line{font-size:16pt;line-height:1.75}
+#certPage .c-line b{color:#a8801a}
+#certPage .c-unit{font-size:11pt;color:#7a6a52;margin-top:2mm}
+#certPage .c-stats{display:flex;gap:4mm;margin:4mm 0 0;width:100%;justify-content:center}
+#certPage .c-stat{flex:1;max-width:38mm;border:1px solid #e3d1a0;border-radius:2.5mm;padding:2.5mm 1mm;background:#fffdf6}
+#certPage .c-stat .n{font-size:17pt;font-weight:700;color:#a8801a;line-height:1.1}
+#certPage .c-stat .t{font-size:9.5pt;color:#7a6a52;margin-top:1mm}
+#certPage .c-date{display:flex;gap:10mm;justify-content:center;margin-top:4mm;font-size:11.5pt;color:#3a2c1a}
+#certPage .c-left{font-size:12.5pt;color:#3a2c1a;margin-top:2mm}
+#certPage .c-left b{color:#a8801a;font-size:14pt}
+#certPage .c-dua{margin-top:5mm;font-size:12pt;line-height:1.9;color:#4a3826;max-width:152mm}
+#certPage .c-src{font-size:8.5pt;color:#9a8763;margin-top:1.5mm;letter-spacing:.3px}
+#certPage .c-mark{margin:4mm 0 0;display:flex;justify-content:center}
+#certPage .c-mark .c-heart-svg{width:41.7mm;height:55mm}
+#certPage .c-foot{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:3mm;border-top:1px solid #e3d1a0}
+#certPage .c-seal{width:26mm;height:26mm;border:1.5px solid #c9a227;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#a8801a;font-size:9pt;line-height:1.3;font-weight:700}
+#certPage .c-fine{font-size:9pt;color:#8a7a62;max-width:100mm;text-align:left;line-height:1.7}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{background:#fff !important}
+  body > *{display:none !important}
+  #certOverlay{display:block !important;position:static !important;inset:auto !important;background:#fff !important;padding:0 !important;backdrop-filter:none !important;overflow:visible !important}
+  #certOverlay .cert-box{background:#fff !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;max-width:none !important;margin:0 !important}
+  #certOverlay .cert-bar,#certOverlay .cert-days{display:none !important}
+  .cert-viewport{overflow:visible !important;height:auto !important;display:block !important}
+  #certPage{transform:none !important;width:210mm !important;height:297mm !important;border:0 !important;box-shadow:none !important;background:#fff !important;page-break-after:avoid;page-break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -175,7 +234,7 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
           <svg class="corner tr" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <svg class="corner bl" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
           <svg class="corner br" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-          <svg class="heart-svg" id="heartSvg" viewBox="0 0 1200 1583" role="group" aria-label="قلب تشريحي مرسوم مقسوم إلى مئة وأربع عشرة قطعة عضوية، كل قطعة تحمل اسم سورة بالتشكيل وتمتلئ بالذهب بقدر تقدمك فيها">
+          <div class="heart-wrap" id="heartWrap"><svg class="heart-svg" id="heartSvg" viewBox="0 0 1200 1583" role="group" aria-label="قلب تشريحي مرسوم مقسوم إلى مئة وأربع عشرة قطعة عضوية، كل قطعة تحمل اسم سورة بالتشكيل وتمتلئ بالذهب بقدر تقدمك فيها">
             <defs>
               <linearGradient id="goldGrad" x1="0" y1="1" x2="0" y2="0">
                 <stop offset="0" stop-color="#b8860b"/><stop offset=".55" stop-color="#e7c65a"/><stop offset="1" stop-color="#fff0b3"/>
@@ -299,7 +358,8 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
               <g class="piece" id="surah-113" data-surah="113" data-name="الفَلَق" tabindex="0" role="button" aria-label="سورة الفَلَق: أتممت ٠ من ٥ آية"><title>الفَلَق</title><polygon class="hit" points="539.3,1515.0 583.0,1471.3 593.5,1458.3 599.3,1447.2 601.3,1446.5 605.2,1445.9 607.8,1448.5 626.7,1455.0 662.6,1475.2 667.8,1479.8 665.9,1484.3 658.0,1492.2 628.0,1517.0 619.6,1522.2 611.7,1530.7 596.7,1532.0 563.5,1527.4 542.6,1520.2"/><polygon class="fill" points=""/><text x="605.8" y="1483.7" font-size="16.1" textLength="36.2" lengthAdjust="spacingAndGlyphs" transform="rotate(-18.8 605.8 1483.7)">الفَلَق</text></g>
               <g class="piece" id="surah-114" data-surah="114" data-name="النَّاس" tabindex="0" role="button" aria-label="سورة النَّاس: أتممت ٠ من ٦ آية"><title>النَّاس</title><polygon class="hit" points="614.3,1528.0 619.6,1522.2 628.0,1517.0 658.0,1492.2 665.9,1484.3 667.8,1479.8 674.3,1477.2 686.7,1466.7 725.2,1428.3 750.7,1451.7 765.0,1468.7 774.1,1483.0 778.7,1485.7 776.1,1493.5 756.5,1513.0 736.3,1524.1 717.4,1531.3 703.7,1533.3 678.3,1533.3 658.0,1535.2 620.9,1533.3 615.7,1531.3"/><polygon class="fill" points=""/><text x="714.1" y="1486.6" font-size="17.4" textLength="42.6" lengthAdjust="spacingAndGlyphs" transform="rotate(-20.5 714.1 1486.6)">النَّاس</text></g>
             </g>
-          </svg>
+          </svg></div>
+          <div class="zoom-row"><button class="zoom-btn" id="zoomBtn" type="button" aria-pressed="false">تكبير الأسماء</button></div>
           <div class="piece-info" id="pieceInfo" aria-live="polite">المس أي قطعة في القلب لترى اسم سورتها</div>
           <div class="pct"><span id="pctNum">٠</span><small>٪</small></div>
           <div class="pct-label" id="pctLabel">من نور القرآن في القلب</div>
@@ -338,6 +398,9 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
           <button class="btn btn-ghost" id="partialBtn">تسجيل الجزء</button>
         </div>
         <p class="hint" id="streakHint"></p>
+        <div class="row" style="margin-top:10px">
+          <button class="btn btn-ghost grow" id="certBtn" type="button">شهادة الإنجاز</button>
+        </div>
       </section>
 
       <section class="card" aria-label="تسجيل يدوي">
@@ -434,23 +497,18 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
 
     <label class="flabel">ما مقدار وردك اليومي؟</label>
     <div class="chips" id="amountChips">
-      <button type="button" class="chip" data-amount="ayah" aria-pressed="false">بالآيات</button>
-      <button type="button" class="chip" data-amount="page" aria-pressed="false">صفحة</button>
+      <button type="button" class="chip" data-amount="qpage" aria-pressed="false">ربع صفحة</button>
+      <button type="button" class="chip" data-amount="hpage" aria-pressed="false">نص صفحة</button>
+      <button type="button" class="chip" data-amount="page" aria-pressed="false">صفحة كاملة</button>
+      <button type="button" class="chip" data-amount="page2" aria-pressed="false">صفحتين</button>
       <button type="button" class="chip" data-amount="rub" aria-pressed="true">ربع حزب</button>
-      <button type="button" class="chip" data-amount="half" aria-pressed="false">نصف حزب</button>
-      <button type="button" class="chip" data-amount="hizb" aria-pressed="false">حزب</button>
+      <button type="button" class="chip" data-amount="half" aria-pressed="false">نص حزب</button>
+      <button type="button" class="chip" data-amount="t3" aria-pressed="false">تلات أرباع حزب</button>
+      <button type="button" class="chip" data-amount="hizb" aria-pressed="false">حزب كامل</button>
       <button type="button" class="chip" data-amount="juz" aria-pressed="false">جزء</button>
     </div>
-    <div class="two" style="margin-top:6px">
-      <div>
-        <label class="flabel" for="inAmountCount">العدد كل يوم</label>
-        <input type="number" id="inAmountCount" min="1" max="500" value="1">
-      </div>
-      <div>
-        <label class="flabel">يعادل تقريبًا</label>
-        <div class="wird-range" id="amountPreview" style="padding:11px 14px"></div>
-      </div>
-    </div>
+    <label class="flabel">مقدار الورد</label>
+    <div class="wird-range" id="amountPreview" style="padding:11px 14px"></div>
 
     <button class="btn btn-gold cta" id="startBtn">ابدأ التحدي 🌿</button>
   </div>
@@ -471,15 +529,16 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
     </div>
     <label class="flabel">مقدار الورد اليومي</label>
     <div class="chips" id="edAmountChips">
-      <button type="button" class="chip" data-amount="ayah" aria-pressed="false">بالآيات</button>
-      <button type="button" class="chip" data-amount="page" aria-pressed="false">صفحة</button>
+      <button type="button" class="chip" data-amount="qpage" aria-pressed="false">ربع صفحة</button>
+      <button type="button" class="chip" data-amount="hpage" aria-pressed="false">نص صفحة</button>
+      <button type="button" class="chip" data-amount="page" aria-pressed="false">صفحة كاملة</button>
+      <button type="button" class="chip" data-amount="page2" aria-pressed="false">صفحتين</button>
       <button type="button" class="chip" data-amount="rub" aria-pressed="false">ربع حزب</button>
-      <button type="button" class="chip" data-amount="half" aria-pressed="false">نصف حزب</button>
-      <button type="button" class="chip" data-amount="hizb" aria-pressed="false">حزب</button>
+      <button type="button" class="chip" data-amount="half" aria-pressed="false">نص حزب</button>
+      <button type="button" class="chip" data-amount="t3" aria-pressed="false">تلات أرباع حزب</button>
+      <button type="button" class="chip" data-amount="hizb" aria-pressed="false">حزب كامل</button>
       <button type="button" class="chip" data-amount="juz" aria-pressed="false">جزء</button>
     </div>
-    <label class="flabel" for="edAmountCount">العدد كل يوم</label>
-    <input type="number" id="edAmountCount" min="1" max="500" value="1">
     <p class="hint" id="edAmountPreview"></p>
     <div class="row" style="margin-top:16px">
       <button class="btn btn-gold grow" id="edSaveBtn">حفظ التعديلات</button>
@@ -496,6 +555,18 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
     <div class="dua" id="celDua"></div>
     <p class="meta" id="celMeta"></p>
     <button class="btn btn-gold cta" id="celCloseBtn">الحمد لله، أكمل الرحلة</button>
+  </div>
+</div>
+
+<!-- ===== Achievement certificate overlay ===== -->
+<div class="overlay cert-overlay" id="certOverlay" role="dialog" aria-modal="true" aria-labelledby="certTitleLbl">
+  <div class="cert-box">
+    <div class="cert-bar">
+      <button class="btn btn-gold" id="certPrintBtn" type="button">طباعة الشهادة</button>
+      <button class="btn btn-ghost" id="certCloseBtn" type="button">إغلاق</button>
+    </div>
+    <div class="cert-days" id="certDays"></div>
+    <div class="cert-viewport" id="certViewport"><div id="certPage"></div></div>
   </div>
 </div>
 
@@ -537,8 +608,96 @@ var SURAHS = [
 ["الكافرون",6],["النصر",3],["المسد",5],["الإخلاص",4],["الفلق",5],["الناس",6]
 ];
 var TOTAL_AYAHS = 6236;
-var AMOUNTS = { ayah:{label:"آية",ayahs:1}, page:{label:"صفحة",ayahs:10}, rub:{label:"ربع حزب",ayahs:26},
-  half:{label:"نصف حزب",ayahs:52}, hizb:{label:"حزب",ayahs:104}, juz:{label:"جزء",ayahs:208} };
+/* The mushaf's 240 quarters (أرباع الأحزاب): QSTARTS[q] is the global ayah
+   number where quarter q+1 begins, and QSTARTS[240] is the end sentinel.
+   4 quarters per hizb, 60 hizb, 240 quarters. Source: quran-meta (Hafs
+   lists, HizbQuarterList), cross-checked ayah by ayah against
+   alquran.cloud's hizbQuarter field. */
+var QSTARTS = [1, 33, 51, 67, 82, 99, 113, 131, 149, 165, 184, 196,
+210, 226, 240, 250, 260, 270, 279, 290, 308, 326, 345, 368,
+386, 406, 426, 446, 464, 479, 494, 505, 517, 529, 551, 567,
+581, 593, 607, 628, 641, 656, 670, 681, 696, 710, 720, 736,
+751, 766, 778, 802, 825, 848, 863, 884, 900, 916, 930, 940,
+955, 985, 1001, 1019, 1042, 1071, 1096, 1110, 1125, 1143, 1161, 1182,
+1201, 1221, 1236, 1254, 1269, 1281, 1295, 1310, 1328, 1346, 1357, 1375,
+1390, 1417, 1435, 1454, 1479, 1497, 1514, 1534, 1557, 1581, 1603, 1626,
+1649, 1673, 1697, 1712, 1726, 1742, 1760, 1778, 1803, 1852, 1902, 1931,
+1952, 1976, 1991, 2012, 2030, 2052, 2079, 2099, 2128, 2157, 2172, 2191,
+2215, 2239, 2272, 2309, 2349, 2403, 2431, 2459, 2484, 2512, 2534, 2566,
+2596, 2614, 2633, 2655, 2674, 2709, 2748, 2792, 2812, 2826, 2844, 2856,
+2876, 2908, 2933, 2984, 3043, 3113, 3160, 3186, 3215, 3241, 3264, 3281,
+3303, 3328, 3341, 3366, 3386, 3410, 3440, 3463, 3491, 3514, 3534, 3551,
+3564, 3584, 3593, 3616, 3630, 3652, 3675, 3701, 3733, 3765, 3810, 3871,
+3933, 3991, 4022, 4066, 4090, 4111, 4134, 4154, 4174, 4199, 4227, 4243,
+4265, 4285, 4299, 4323, 4349, 4382, 4431, 4485, 4511, 4531, 4555, 4578,
+4601, 4613, 4626, 4657, 4706, 4759, 4810, 4855, 4902, 4980, 5054, 5091,
+5105, 5118, 5137, 5157, 5178, 5192, 5218, 5230, 5242, 5272, 5324, 5394,
+5448, 5495, 5552, 5610, 5673, 5759, 5830, 5885, 5949, 6024, 6091, 6155,
+6237];
+var TOTAL_Q = 240;
+/* Printed page starts (604 pages) and juz starts (30 juz); 6237 is the end
+   sentinel. Same source as QSTARTS: quran-meta (Hafs lists). */
+var PAGES = [1, 8, 13, 24, 32, 37, 45, 56, 65, 69, 77, 84, 91, 96,
+101, 109, 113, 120, 127, 134, 142, 149, 153, 161, 171, 177, 184, 189,
+194, 198, 204, 210, 218, 223, 227, 232, 238, 241, 245, 253, 256, 260,
+264, 267, 272, 277, 282, 289, 290, 294, 303, 309, 316, 323, 331, 339,
+346, 355, 364, 371, 377, 385, 394, 402, 409, 415, 426, 434, 442, 447,
+451, 459, 467, 474, 480, 488, 494, 500, 505, 508, 513, 517, 520, 527,
+531, 538, 545, 553, 559, 568, 573, 580, 585, 588, 595, 599, 607, 615,
+621, 628, 634, 641, 648, 656, 664, 669, 672, 675, 679, 683, 687, 693,
+701, 706, 711, 715, 720, 727, 734, 740, 746, 752, 759, 765, 773, 778,
+783, 790, 798, 808, 817, 825, 834, 842, 849, 858, 863, 871, 880, 884,
+891, 900, 908, 914, 921, 927, 932, 936, 941, 947, 955, 966, 977, 985,
+992, 998, 1006, 1012, 1022, 1028, 1036, 1042, 1050, 1059, 1075, 1085, 1092, 1098,
+1104, 1110, 1114, 1118, 1125, 1133, 1142, 1150, 1161, 1169, 1177, 1186, 1194, 1201,
+1206, 1213, 1222, 1230, 1236, 1242, 1249, 1256, 1262, 1267, 1272, 1276, 1283, 1290,
+1297, 1304, 1308, 1315, 1322, 1329, 1335, 1342, 1347, 1353, 1358, 1365, 1371, 1379,
+1385, 1390, 1398, 1407, 1418, 1426, 1435, 1443, 1453, 1462, 1471, 1479, 1486, 1493,
+1502, 1511, 1519, 1527, 1536, 1545, 1555, 1562, 1571, 1582, 1591, 1601, 1611, 1619,
+1627, 1634, 1640, 1649, 1660, 1666, 1675, 1683, 1692, 1700, 1708, 1713, 1721, 1726,
+1736, 1742, 1750, 1756, 1761, 1769, 1775, 1784, 1793, 1803, 1818, 1834, 1854, 1873,
+1893, 1908, 1916, 1928, 1936, 1944, 1956, 1966, 1974, 1981, 1989, 1995, 2004, 2012,
+2020, 2030, 2037, 2047, 2057, 2068, 2079, 2088, 2096, 2105, 2116, 2126, 2134, 2145,
+2156, 2161, 2168, 2175, 2186, 2194, 2202, 2215, 2224, 2238, 2251, 2262, 2276, 2289,
+2302, 2315, 2327, 2346, 2361, 2386, 2400, 2413, 2425, 2436, 2447, 2462, 2474, 2484,
+2494, 2508, 2519, 2528, 2541, 2556, 2565, 2574, 2585, 2596, 2601, 2611, 2619, 2626,
+2634, 2642, 2651, 2660, 2668, 2674, 2691, 2701, 2716, 2733, 2748, 2763, 2778, 2792,
+2802, 2812, 2819, 2823, 2828, 2835, 2845, 2850, 2853, 2858, 2867, 2876, 2888, 2899,
+2911, 2923, 2933, 2952, 2972, 2993, 3016, 3044, 3069, 3092, 3116, 3139, 3160, 3173,
+3182, 3195, 3204, 3215, 3223, 3236, 3248, 3258, 3266, 3274, 3281, 3288, 3296, 3303,
+3312, 3323, 3330, 3337, 3347, 3355, 3364, 3371, 3379, 3386, 3393, 3404, 3415, 3425,
+3434, 3442, 3451, 3460, 3470, 3481, 3489, 3498, 3504, 3515, 3524, 3534, 3540, 3549,
+3556, 3564, 3569, 3577, 3584, 3588, 3596, 3607, 3614, 3621, 3629, 3638, 3646, 3655,
+3664, 3672, 3679, 3691, 3699, 3705, 3718, 3733, 3746, 3760, 3776, 3789, 3813, 3840,
+3865, 3891, 3915, 3942, 3971, 3987, 3997, 4013, 4032, 4054, 4064, 4069, 4080, 4090,
+4099, 4106, 4115, 4126, 4133, 4141, 4150, 4159, 4167, 4174, 4183, 4192, 4200, 4211,
+4219, 4230, 4239, 4248, 4257, 4265, 4273, 4283, 4288, 4295, 4304, 4317, 4324, 4336,
+4348, 4359, 4373, 4386, 4399, 4415, 4433, 4454, 4474, 4487, 4496, 4506, 4516, 4525,
+4531, 4539, 4546, 4557, 4565, 4575, 4584, 4593, 4599, 4607, 4612, 4617, 4624, 4631,
+4646, 4666, 4682, 4706, 4727, 4750, 4767, 4785, 4811, 4829, 4853, 4874, 4896, 4918,
+4942, 4969, 4996, 5030, 5056, 5079, 5087, 5094, 5100, 5105, 5111, 5116, 5126, 5130,
+5136, 5143, 5151, 5156, 5162, 5169, 5178, 5186, 5193, 5200, 5209, 5218, 5223, 5230,
+5237, 5242, 5254, 5268, 5287, 5314, 5332, 5358, 5386, 5415, 5430, 5448, 5461, 5476,
+5495, 5513, 5543, 5571, 5597, 5617, 5642, 5673, 5703, 5728, 5759, 5801, 5830, 5855,
+5883, 5910, 5932, 5964, 5994, 6017, 6044, 6073, 6099, 6126, 6138, 6156, 6177, 6194,
+6208, 6222, 6237];
+var JUZ = [1, 149, 260, 386, 517, 641, 751, 900, 1042, 1201, 1328, 1479, 1649, 1803,
+2030, 2215, 2484, 2674, 2876, 3215, 3386, 3564, 3733, 4090, 4265, 4511, 4706, 5105,
+5242, 5673, 6237];
+/* The daily-portion ladder. Every option ends on a real mushaf boundary:
+   page options on the printed page's own ayat, hizb options on the 240
+   quarter-hizb boundaries, juz on the 30 juz boundaries. */
+var SIZES = {
+  qpage:{label:"ربع صفحة", kind:"page", pages:0.25},
+  hpage:{label:"نص صفحة", kind:"page", pages:0.5},
+  page:{label:"صفحة كاملة", kind:"page", pages:1},
+  page2:{label:"صفحتين", kind:"page", pages:2},
+  rub:{label:"ربع حزب", kind:"q", n:1},
+  half:{label:"نص حزب", kind:"q", n:2},
+  t3:{label:"تلات أرباع حزب", kind:"q", n:3},
+  hizb:{label:"حزب كامل", kind:"q", n:4},
+  juz:{label:"جزء", kind:"juz", n:8}
+};
 var PLANS = {
   reading:{ name:"خطة القراءة", plate:"في ختمة تلاوة كتاب الله", verb:"اقرأ", done:"أتممتُ ورد القراءة ✓",
     wirdTitle:"ورد القراءة اليوم", unit:"قراءة",
@@ -567,10 +726,10 @@ var STORE_KEY = "quran-heart-gift-v1";
 /* ============ State ============ */
 var state = null;
 function freshState(){ return { setupDone:false, name:"", plan:"memorize", direction:"forward",
-  amountType:"rub", amountCount:1, progress:{}, streak:0, lastWirdDate:"", duaIdx:0, history:[] }; }
+  amountType:"rub", amountCount:1, progress:{}, streak:0, lastWirdDate:"", duaIdx:0, history:[], certs:[] }; }
 function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
 function load(){
-  try{ var raw = localStorage.getItem(STORE_KEY); if(raw){ var s = JSON.parse(raw); if(s && s.progress) return s; } }catch(e){}
+  try{ var raw = localStorage.getItem(STORE_KEY); if(raw){ var s = JSON.parse(raw); if(s && s.progress){ if(!SIZES[s.amountType]) s.amountType = "rub"; if(!s.certs) s.certs = []; return s; } } }catch(e){}
   return freshState();
 }
 state = load();
@@ -583,23 +742,86 @@ function order(){ var a=[]; for(var i=0;i<114;i++) a.push(state.direction==="bac
 function doneOf(i){ return Math.min(state.progress[i]||0, SURAHS[i][1]); }
 function totalDone(){ var t=0; for(var i=0;i<114;i++) t+=doneOf(i); return t; }
 function surahsDone(){ var t=0; for(var i=0;i<114;i++) if(doneOf(i)>=SURAHS[i][1]) t++; return t; }
-function dailyAyahs(){ return Math.max(1,(AMOUNTS[state.amountType].ayahs)*(state.amountCount||1)); }
-function amountText(){ var a=AMOUNTS[state.amountType]; return (state.amountCount>1? ar(state.amountCount)+" × ":"") + a.label; }
+function sizeOf(){ return SIZES[state.amountType] || SIZES.rub; }
+function amountText(){ return sizeOf().label; }
 function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 function yesterdayStr(){ var d=new Date(); d.setDate(d.getDate()-1); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 
-/* Simulate advancing n ayahs along the plan order from current progress.
-   Returns {endSurah, endAyah, applied} without mutating. */
-function simulate(n){
-  var ord = order(), left = n, endSurah = -1, endAyah = 0, applied = 0;
-  for(var k=0;k<ord.length && left>0;k++){
-    var i = ord[k], room = SURAHS[i][1] - doneOf(i);
-    if(room<=0) continue;
-    var take = Math.min(room, left);
-    left -= take; applied += take; endSurah = i; endAyah = doneOf(i)+take;
+/* ---- Mushaf boundary helpers (pages, quarters, juz) ---- */
+function posOfGlobal(n){ var i=0; while(i<114 && n>SURAHS[i][1]){ n-=SURAHS[i][1]; i++; } return {surah:i, ayah:n}; }
+function pageOf(n){ var p=1; while(p<604 && PAGES[p]<=n) p++; return p; }
+function juzOf(n){ var j=1; while(j<30 && JUZ[j]<=n) j++; return j; }
+function quarterOf(n){ var q=0; while(q<TOTAL_Q-1 && QSTARTS[q+1]<=n) q++; return q; }
+function quartersDone(){
+  var d=totalDone(), t=0;
+  for(var q=0;q<TOTAL_Q;q++){
+    if(state.direction==="backward"){ if(TOTAL_AYAHS-QSTARTS[q]+1 <= d) t++; }
+    else if(QSTARTS[q+1]-1 <= d) t++;
   }
-  return { endSurah:endSurah, endAyah:endAyah, applied:applied };
+  return t;
 }
+function pagesDone(){
+  var d=totalDone(), t=0;
+  for(var p=1;p<=604;p++){
+    if(state.direction==="backward"){ if(TOTAL_AYAHS-PAGES[p-1]+1 <= d) t++; }
+    else if(PAGES[p]-1 <= d) t++;
+  }
+  return t;
+}
+function juzDone(){
+  var d=totalDone(), t=0;
+  for(var j=1;j<=30;j++){
+    if(state.direction==="backward"){ if(TOTAL_AYAHS-JUZ[j-1]+1 <= d) t++; }
+    else if(JUZ[j]-1 <= d) t++;
+  }
+  return t;
+}
+function pageSubPoints(p0, steps){
+  var ps = PAGES[p0-1], pe = PAGES[p0]-1, size = pe-ps+1, out = [];
+  for(var k=1;k<=steps;k++) out.push(ps + Math.ceil(size*k/steps) - 1);
+  return out;
+}
+/* The day's portion: from where the reader is to the end of the current
+   block of the chosen size. Quarters nest (1, 2, 4, 8 per block); page
+   options end on the printed page's own ayah boundaries. */
+function wirdPlan(){
+  var done = totalDone(), sz = sizeOf(), back = state.direction==="backward";
+  var s0 = back ? TOTAL_AYAHS-done : done+1;
+  if(done>=TOTAL_AYAHS) return { kind:sz.kind, ayahs:0, fromGlobal:s0, toGlobal:s0, qFirst:0 };
+  var endG = s0, qFirst = 0, qLast = 0;
+  if(sz.kind==="q" || sz.kind==="juz"){
+    var n = sz.n, q0 = quarterOf(s0), qs, qe;
+    if(n===2){ qs = Math.floor(q0/2)*2; qe = qs+2; }
+    else if(n===3){ qs = q0; qe = q0+3; }
+    else if(n===4){ qs = Math.floor(q0/4)*4; qe = qs+4; }
+    else if(n>=8){ qs = Math.floor(q0/8)*8; qe = qs+8; }
+    else { qs = q0; qe = q0+1; }
+    qe = Math.min(TOTAL_Q, qe); if(qs>qe-1) qs = qe-1;
+    qFirst = qs+1; qLast = qe;
+    endG = back ? QSTARTS[qs] : QSTARTS[qe]-1;
+  } else {
+    var p0 = pageOf(s0), per = sz.pages;
+    if(per>=1){
+      var pe = back ? Math.max(1, p0-(per-1)) : Math.min(604, p0+(per-1));
+      endG = back ? PAGES[pe-1] : PAGES[pe]-1;
+    } else {
+      var steps = per===0.25 ? 4 : 2, pts = pageSubPoints(p0, steps);
+      if(!back){ endG = pts[pts.length-1]; for(var k=0;k<pts.length;k++){ if(pts[k]>=s0){ endG = pts[k]; break; } } }
+      else { endG = PAGES[p0-1]; for(var k2=0;k2<pts.length;k2++){ if(pts[k2]<s0) endG = pts[k2]; } }
+    }
+  }
+  var ayahs = back ? (s0-endG+1) : (endG-s0+1);
+  if(!(ayahs>=1)){ ayahs = 1; endG = s0; }
+  return { kind:sz.kind, ayahs:ayahs, fromGlobal:s0, toGlobal:endG, qFirst:qFirst, qLast:qLast };
+}
+function wirdAyahs(){ return wirdPlan().ayahs || 0; }
+function daysLeft(){
+  var sz = sizeOf();
+  if(sz.kind==="juz") return 30 - juzDone();
+  if(sz.kind==="q") return Math.ceil((TOTAL_Q-quartersDone())/sz.n);
+  return Math.ceil((604-pagesDone())/sz.pages);
+}
+
 function currentPos(){
   var ord = order();
   for(var k=0;k<ord.length;k++){ var i=ord[k]; if(doneOf(i)<SURAHS[i][1]) return { surah:i, ayah:doneOf(i)+1 }; }
@@ -706,7 +928,7 @@ function render(){
   $("stAyahs").textContent = ar(done);
   $("stStreak").textContent = ar(state.streak||0);
   var remaining = TOTAL_AYAHS - done;
-  $("stDays").textContent = remaining===0 ? "٠" : ar(Math.ceil(remaining/dailyAyahs()));
+  $("stDays").textContent = remaining===0 ? "٠" : ar(Math.max(0,daysLeft()));
 
   /* Wird card */
   $("wirdTitle").textContent = plan.wirdTitle;
@@ -718,12 +940,21 @@ function render(){
     $("partialRange").max = 0; $("partialRange").value = 0;
   } else {
     $("doneWirdBtn").disabled = false;
-    var sim = simulate(dailyAyahs());
-    var fromTxt = "سورة <b>"+SURAHS[pos.surah][0]+"</b> من الآية <b>"+ar(pos.ayah)+"</b>";
-    var toTxt = "إلى سورة <b>"+SURAHS[sim.endSurah][0]+"</b> الآية <b>"+ar(sim.endAyah)+"</b>";
-    $("wirdRange").innerHTML = plan.verb + " اليوم ("+amountText()+" ≈ "+ar(sim.applied)+" آية):<br>"+fromTxt+"<br>"+toTxt;
-    $("partialRange").max = sim.applied;
-    if(+$("partialRange").value > sim.applied) $("partialRange").value = sim.applied;
+    var wp = wirdPlan(), pf = posOfGlobal(wp.fromGlobal), pt = posOfGlobal(wp.toGlobal);
+    var fromTxt = "سورة <b>"+SURAHS[pf.surah][0]+"</b> من الآية <b>"+ar(pf.ayah)+"</b>";
+    var toTxt = "إلى سورة <b>"+SURAHS[pt.surah][0]+"</b> الآية <b>"+ar(pt.ayah)+"</b>";
+    var head;
+    if(wp.kind==="juz"){
+      head = plan.verb+" اليوم ("+amountText()+" · الجزء "+ar(juzOf(wp.fromGlobal))+" من ٣٠ · "+ar(wp.ayahs)+" آية):";
+    } else if(wp.kind==="q"){
+      head = plan.verb+" اليوم ("+amountText()+" · الربع "+ar(wp.qFirst)+" من ٢٤٠ · الحزب "+ar(Math.ceil(wp.qFirst/4))+" · "+ar(wp.ayahs)+" آية):";
+    } else {
+      var pa = pageOf(wp.fromGlobal), pb = pageOf(wp.toGlobal), lo = Math.min(pa,pb), hi = Math.max(pa,pb);
+      head = plan.verb+" اليوم ("+amountText()+" · "+(lo===hi ? "الصفحة "+ar(lo) : "الصفحتان "+ar(lo)+"–"+ar(hi))+" من ٦٠٤ · "+ar(wp.ayahs)+" آية):";
+    }
+    $("wirdRange").innerHTML = head+"<br>"+fromTxt+"<br>"+toTxt;
+    $("partialRange").max = wp.ayahs;
+    if(+$("partialRange").value > wp.ayahs) $("partialRange").value = wp.ayahs;
   }
   $("partialVal").textContent = ar($("partialRange").value)+" آية";
   var doneToday = state.lastWirdDate === todayStr();
@@ -817,6 +1048,156 @@ function showDua(extraMeta){
   $("duaMeta").innerHTML = extraMeta || ("سلسلة الورد: <b>"+ar(state.streak)+"</b> يوم متتالٍ · أكملتَ <b>"+ar(surahsDone())+"</b> من ١١٤ سورة.");
   $("duaOverlay").classList.add("open");
 }
+
+/* ============ Achievement certificate (A4) ============ */
+var certIdx = -1, pendingCert = false;
+/* The certificate's du'a rotates with the date: same day reprints the same
+   line, consecutive days differ, and the set cycles only after all are used.
+   Each is a Qur'anic ayah or a well-known authentic hadith, unaltered. */
+var CERT_DUAS = [
+  { t:"﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾", s:"سورة طه: ١١٤" },
+  { t:"﴿رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي﴾", s:"سورة طه: ٢٥–٢٦" },
+  { t:"اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا", s:"متفق عليه" },
+  { t:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", s:"رواه أبو داود، وصححه الألباني" },
+  { t:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا", s:"رواه ابن ماجه، وحسَّنه العلماء" },
+  { t:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ", s:"رواه مسلم" },
+  { t:"اللَّهُمَّ اجْعَلِ الْقُرْآنَ رَبِيعَ قَلْبِي، وَنُورَ صَدْرِي، وَجِلَاءَ حُزْنِي، وَذَهَابَ هَمِّي", s:"من حديث ابن مسعود، رواه أحمد وصححه الألباني" }
+];
+function certDua(rec){
+  var d = recDate(rec);
+  var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  var i = ((day % CERT_DUAS.length) + CERT_DUAS.length) % CERT_DUAS.length;
+  return CERT_DUAS[i];
+}
+function fmtGreg(d, withWeekday){
+  try{
+    return new Intl.DateTimeFormat("ar-EG", withWeekday
+      ? {weekday:"long", day:"numeric", month:"long", year:"numeric"}
+      : {day:"numeric", month:"long", year:"numeric"}).format(d);
+  }catch(e){ return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear(); }
+}
+function fmtHijri(d){
+  try{ return new Intl.DateTimeFormat("ar-EG-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d); }
+  catch(e){ return ""; }
+}
+function recDate(r){ var p=String(r.d).split("-"); return new Date(+p[0], (+p[1])-1, +p[2]); }
+function certWhere(wp){
+  if(wp.kind==="juz") return "الجزء "+ar(juzOf(wp.fromGlobal))+" من ٣٠";
+  if(wp.kind==="q") return "الربع "+ar(wp.qFirst)+" من ٢٤٠";
+  var pa=pageOf(wp.fromGlobal), pb=pageOf(wp.toGlobal), lo=Math.min(pa,pb), hi=Math.max(pa,pb);
+  return lo===hi ? "الصفحة "+ar(lo)+" من ٦٠٤" : "الصفحتان "+ar(lo)+"–"+ar(hi)+" من ٦٠٤";
+}
+/* One record per completed day, so any past day can be reprinted. */
+function recordCert(wp){
+  var pf = posOfGlobal(wp.fromGlobal), pt = posOfGlobal(wp.toGlobal);
+  var snap = []; for(var i=0;i<114;i++) snap.push(doneOf(i));
+  var rec = { d: todayStr(), unit: amountText(), where: certWhere(wp), ayahs: wp.ayahs,
+    from:{ s:pf.surah+1, a:pf.ayah }, to:{ s:pt.surah+1, a:pt.ayah },
+    streak: state.streak||0, done: totalDone(), days: Math.max(0,daysLeft()), plan: state.plan, p: snap };
+  if(!state.certs) state.certs = [];
+  state.certs = state.certs.filter(function(r){ return r.d !== rec.d; });
+  state.certs.push(rec);
+  if(state.certs.length > 60) state.certs.shift();
+  certIdx = state.certs.length-1;
+  return rec;
+}
+/* The real heart, at the day's fill state, as a small emblem on the paper. */
+function certHeartSVG(rec){
+  var src = document.getElementById("heartSvg");
+  if(!src) return "";
+  var prog = (rec.p && rec.p.length===114) ? rec.p : (function(){
+    var a=[], left=rec.done||0;
+    for(var i=0;i<114;i++){ var t=Math.min(SURAHS[i][1], left); a.push(t); left-=t; }
+    return a;
+  })();
+  var clone = src.cloneNode(true);
+  clone.removeAttribute("id");
+  clone.setAttribute("class","c-heart-svg");
+  clone.setAttribute("aria-hidden","true");
+  clone.querySelectorAll("title,text").forEach(function(n){ n.parentNode.removeChild(n); });
+  clone.querySelectorAll("[id]").forEach(function(el){ el.setAttribute("id","cert-"+el.getAttribute("id")); });
+  clone.querySelectorAll("[fill],[clip-path],[stroke]").forEach(function(el){
+    ["fill","clip-path","stroke"].forEach(function(a){
+      var v = el.getAttribute(a);
+      if(v && v.indexOf("url(#") === 0) el.setAttribute(a, "url(#cert-"+v.slice(5));
+    });
+  });
+  var groups = clone.querySelectorAll(".piece");
+  for(var i=0;i<groups.length;i++){
+    var f = groups[i].querySelector(".fill");
+    if(f){
+      f.setAttribute("points", goldFillPoints(i, Math.min(1, (prog[i]||0)/SURAHS[i][1])));
+      f.style.fill = "url(#cert-goldGrad)";   /* the emblem's own gradient, not the app's */
+    }
+    ["id","tabindex","role","aria-label"].forEach(function(a){ groups[i].removeAttribute(a); });
+  }
+  return clone.outerHTML;
+}
+function certHTML(rec){
+  var plan = PLANS[rec.plan] || PLANS[state.plan];
+  var d = recDate(rec), greg = fmtGreg(d,true), hij = fmtHijri(d);
+  var pct = Math.floor((rec.done/TOTAL_AYAHS)*1000)/10;
+  var name = state.name ? escapeHtml(state.name) : "صاحب الهدية";
+  return '<div class="c-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>'
+   + '<div class="c-name">'+name+'</div>'
+   + '<div class="c-brand">هدية القرآن الكريم · '+escapeHtml(plan.plate)+'</div>'
+   + '<div class="c-rule"></div>'
+   + '<div class="c-title" id="certTitleLbl">شهادة إنجاز</div>'
+   + '<div class="c-sub">'+escapeHtml(plan.wirdTitle)+'</div>'
+   + '<div class="c-lead">أتمّ ورد هذا اليوم كاملًا، من أول آية في الورد إلى آخر آية فيه، على حدود المصحف.</div>'
+   + '<div class="c-range">'
+   +   '<div class="c-line">من سورة <b>'+SURAHS[rec.from.s-1][0]+'</b> الآية <b>'+ar(rec.from.a)+'</b></div>'
+   +   '<div class="c-line">إلى سورة <b>'+SURAHS[rec.to.s-1][0]+'</b> الآية <b>'+ar(rec.to.a)+'</b></div>'
+   +   '<div class="c-unit">'+escapeHtml(rec.unit)+' · '+ar(rec.ayahs)+' آية · '+escapeHtml(rec.where)+'</div>'
+   + '</div>'
+   + '<div class="c-stats">'
+   +   '<div class="c-stat"><div class="n">'+ar(rec.streak)+'</div><div class="t">يوم متتالٍ</div></div>'
+   +   '<div class="c-stat"><div class="n">'+ar(rec.done)+'</div><div class="t">آية من ٦٢٣٦</div></div>'
+   +   '<div class="c-stat"><div class="n">'+ar(pct % 1 === 0 ? pct : pct.toFixed(1))+'٪</div><div class="t">من الختمة</div></div>'
+   +   '<div class="c-stat"><div class="n">'+ar(rec.days)+'</div><div class="t">يوم متبقٍ</div></div>'
+   + '</div>'
+   + '<div class="c-date"><div>'+greg+'</div><div>'+hij+'</div></div>'
+   + '<div class="c-left">باقي <b>'+ar(rec.days)+'</b> يوم للختمة</div>'
+   + '<div class="c-dua">'+escapeHtml(certDua(rec).t)+'</div>'
+   + '<div class="c-src">'+escapeHtml(certDua(rec).s)+'</div>'
+   + '<div class="c-mark">'+certHeartSVG(rec)+'</div>'
+   + '<div class="c-foot"><div class="c-seal">القرآن<br>الكريم</div>'
+   +   '<div class="c-fine">صدرت هذه الشهادة من صفحة هدية القرآن الكريم بعد إتمام ورد اليوم كاملًا، وهي خاصة بصاحبها.</div></div>';
+}
+function openCert(idx){
+  if(!state.certs || !state.certs.length){ toast("لم تُسجَّل شهادة بعد. أتمّ ورد اليوم أولًا وستصدر تلقائيًا."); return; }
+  certIdx = (idx===undefined || idx===null) ? state.certs.length-1 : idx;
+  if(certIdx < 0) certIdx = 0;
+  if(certIdx > state.certs.length-1) certIdx = state.certs.length-1;
+  $("certPage").innerHTML = certHTML(state.certs[certIdx]);
+  var nm = document.querySelector("#certPage .c-name");
+  if(nm){ var fs = 36, lim = 180*96/25.4; while(nm.scrollWidth > lim && fs > 15){ fs -= 1; nm.style.fontSize = fs+"pt"; } }
+  var days = $("certDays"); days.innerHTML = "";
+  if(state.certs.length > 1){
+    for(var i=state.certs.length-1;i>=0;i--){
+      (function(i){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "cert-day";
+        b.setAttribute("aria-pressed", i===certIdx ? "true" : "false");
+        b.textContent = fmtGreg(recDate(state.certs[i]), false);
+        b.addEventListener("click", function(){ openCert(i); });
+        days.appendChild(b);
+      })(i);
+    }
+  }
+  $("certOverlay").classList.add("open");
+  fitCert();
+  setTimeout(fitCert, 60);
+}
+function fitCert(){
+  var vp = $("certViewport"), page = $("certPage");
+  var mm = 96/25.4, W = 210*mm, H = 297*mm;
+  page.style.transform = "none";
+  var avail = Math.min(vp.clientWidth || 360, (window.innerWidth || 390) - 56) - 4;
+  var sc = Math.min(1, avail / W);
+  page.style.transform = "scale("+sc+")";
+  vp.style.height = (H*sc + 4) + "px";
+}
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 var toastTimer = null;
 function toast(msg){
@@ -827,15 +1208,17 @@ function toast(msg){
 /* ============ Wird completion ============ */
 function completeWird(n, isFullWird){
   if(n<=0){ toast("حرّك المؤشر أولًا إلى ما أتممتَه فعلًا، ولو آية واحدة."); return; }
+  var wp = isFullWird ? wirdPlan() : null;
   pushHistory();
   var newly = advance(n);
   if(isFullWird && state.lastWirdDate !== todayStr()){
     state.streak = (state.lastWirdDate === yesterdayStr()) ? (state.streak||0)+1 : 1;
     state.lastWirdDate = todayStr();
   }
+  if(wp) recordCert(wp);
   save(); render();
-  if(newly.length) celebrate(newly);
-  else if(isFullWird) showDua();
+  if(newly.length){ pendingCert = !!wp; celebrate(newly); }
+  else if(isFullWird) openCert();
   else toast("سُجّل ما أتممتَه، بارك الله فيك. القلب ازداد نورًا.");
 }
 
@@ -853,11 +1236,12 @@ function fillSurahSelect(sel, withNone){
     sel.appendChild(op);
   }
 }
-function amountPreviewText(type, count){
-  var a = AMOUNTS[type];
-  var ayahs = a.ayahs * Math.max(1,count||1);
-  var days = Math.ceil(TOTAL_AYAHS/ayahs);
-  return ar(ayahs)+" آية يوميًا · الختمة في نحو "+ar(days)+" يوم";
+function amountPreviewText(type){
+  var sz = SIZES[type] || SIZES.rub, days, how;
+  if(sz.kind==="juz"){ days = 30; how = "الجزء كاملًا حتى حدود الأجزاء الثلاثين"; }
+  else if(sz.kind==="q"){ days = Math.ceil(TOTAL_Q/sz.n); how = "حتى أقرب حد من أرباع الأحزاب الـ٢٤٠"; }
+  else { days = Math.ceil(604/sz.pages); how = "حتى حدّ الصفحة في المصحف"; }
+  return sz.label+" يوميًا — "+how+" · الختمة في نحو "+ar(days)+" يوم";
 }
 function wirePickers(cardsId, chipsId, onPlan, onAmount){
   $(cardsId).querySelectorAll(".plan-card").forEach(function(c){
@@ -879,7 +1263,7 @@ function setPressed(containerId, attr, value){
   });
 }
 function refreshSetupPreview(){
-  $("amountPreview").textContent = amountPreviewText(setupAmount, +$("inAmountCount").value);
+  $("amountPreview").textContent = amountPreviewText(setupAmount);
   var s = +$("inStartSurah").value;
   if(s<0){ $("startHint").textContent = "ستبدأ من أول سورة في اتجاه خطتك، والقلب فارغ ينتظر أول ورد."; }
   else{
@@ -895,7 +1279,7 @@ function startChallenge(){
   state.plan = setupPlan;
   state.direction = $("inDirection").value;
   state.amountType = setupAmount;
-  state.amountCount = Math.max(1, Math.min(500, +$("inAmountCount").value || 1));
+  state.amountCount = 1;
   var s = +$("inStartSurah").value;
   if(s>=0){
     var ord = order();
@@ -917,8 +1301,7 @@ function openEdit(){
   edPlan = state.plan; edAmount = state.amountType;
   setPressed("edPlanCards","data-plan",edPlan);
   setPressed("edAmountChips","data-amount",edAmount);
-  $("edAmountCount").value = state.amountCount || 1;
-  $("edAmountPreview").textContent = amountPreviewText(edAmount, +$("edAmountCount").value);
+  $("edAmountPreview").textContent = amountPreviewText(edAmount);
   $("editOverlay").classList.add("open");
 }
 
@@ -932,7 +1315,6 @@ function init(){
   wirePickers("planCards","amountChips",
     function(p){ setupPlan = p; },
     function(a){ setupAmount = a; refreshSetupPreview(); });
-  $("inAmountCount").addEventListener("input", refreshSetupPreview);
   $("inStartSurah").addEventListener("change", refreshSetupPreview);
   $("inDirection").addEventListener("change", refreshSetupPreview);
   $("startBtn").addEventListener("click", startChallenge);
@@ -940,16 +1322,13 @@ function init(){
 
   wirePickers("edPlanCards","edAmountChips",
     function(p){ edPlan = p; },
-    function(a){ edAmount = a; $("edAmountPreview").textContent = amountPreviewText(edAmount, +$("edAmountCount").value); });
-  $("edAmountCount").addEventListener("input", function(){
-    $("edAmountPreview").textContent = amountPreviewText(edAmount, +$("edAmountCount").value);
-  });
+    function(a){ edAmount = a; $("edAmountPreview").textContent = amountPreviewText(edAmount); });
   $("editPlanBtn").addEventListener("click", openEdit);
   $("edCancelBtn").addEventListener("click", function(){ $("editOverlay").classList.remove("open"); });
   $("edSaveBtn").addEventListener("click", function(){
     state.name = $("edName").value.trim();
     state.plan = edPlan; state.amountType = edAmount;
-    state.amountCount = Math.max(1, Math.min(500, +$("edAmountCount").value || 1));
+    state.amountCount = 1;
     save(); render();
     $("editOverlay").classList.remove("open");
     toast("حُفظت تعديلات خطتك، بارك الله فيك.");
@@ -971,11 +1350,11 @@ function init(){
     setPressed("planCards","data-plan",setupPlan);
     setPressed("amountChips","data-amount",setupAmount);
     $("inName").value = ""; $("inStartSurah").value = -1; $("inStartAyah").value = 0;
-    $("inAmountCount").value = 1; refreshSetupPreview();
+    refreshSetupPreview();
     $("setupOverlay").classList.add("open");
   });
 
-  $("doneWirdBtn").addEventListener("click", function(){ completeWird(dailyAyahs(), true); });
+  $("doneWirdBtn").addEventListener("click", function(){ completeWird(wirdAyahs(), true); });
   $("partialRange").addEventListener("input", function(){ $("partialVal").textContent = ar(this.value)+" آية"; });
   $("partialBtn").addEventListener("click", function(){ completeWird(+$("partialRange").value, false); });
   $("undoBtn").addEventListener("click", function(){
@@ -983,6 +1362,7 @@ function init(){
     if(!prev) return;
     var s = JSON.parse(prev);
     state.progress = s.progress; state.streak = s.streak; state.lastWirdDate = s.lastWirdDate;
+    state.certs = (state.certs||[]).filter(function(r){ return r.d !== todayStr(); });
     save(); render(); toast("تم التراجع عن آخر تسجيل.");
   });
 
@@ -1008,13 +1388,32 @@ function init(){
     else toast("حُفظ تسجيل سورة "+SURAHS[i][0]+"، بارك الله فيك.");
   });
 
-  $("celCloseBtn").addEventListener("click", function(){ $("celebrateOverlay").classList.remove("open"); });
+  $("celCloseBtn").addEventListener("click", function(){
+    $("celebrateOverlay").classList.remove("open");
+    if(pendingCert){ pendingCert = false; openCert(); }
+  });
+  $("certBtn").addEventListener("click", function(){ openCert(); });
+  $("certCloseBtn").addEventListener("click", function(){ $("certOverlay").classList.remove("open"); });
+  $("certPrintBtn").addEventListener("click", function(){ window.print(); });
+  window.addEventListener("resize", function(){
+    if($("certOverlay").classList.contains("open")) fitCert();
+  });
   $("duaCloseBtn").addEventListener("click", function(){ $("duaOverlay").classList.remove("open"); });
 
   render();
   if(!state.setupDone) $("setupOverlay").classList.add("open");
 }
 document.addEventListener("DOMContentLoaded", init);
+
+(function(){
+  var b=document.getElementById('zoomBtn'), w=document.getElementById('heartWrap');
+  if(!b||!w) return;
+  b.addEventListener('click', function(){
+    var on=w.classList.toggle('zoomed');
+    b.setAttribute('aria-pressed', on?'true':'false');
+    b.textContent = on ? 'تصغير الأسماء' : 'تكبير الأسماء';
+  });
+})();
 </script>
 </body>
 </html>
