@@ -166,8 +166,110 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
 /* ===== Achievement certificate (A4, printable) ===== */
 .cert-overlay{align-items:flex-start;padding:10px}
 .cert-box{background:#fffaf0;border:1px solid var(--gold);border-radius:18px;max-width:860px;width:100%;margin:0 auto;padding:10px;box-shadow:var(--shadow)}
-.cert-bar{display:flex;gap:8px;justify-content:center;margin:2px 0 8px}
+.cert-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:2px 0 8px}
 .cert-bar .btn{margin:0}
+@media(max-width:560px){.cert-bar{gap:6px}.cert-bar .btn{padding:10px 12px;font-size:14.5px}}
+
+/* ===== Manual backup (export / import) ===== */
+.backup-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.backup-tools{grid-template-columns:1fr}}
+.backup-code{
+  width:100%;min-height:128px;resize:vertical;border-radius:12px;border:1px solid var(--line);
+  background:#fffdf6;color:var(--ink);padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px;line-height:1.75;direction:ltr;text-align:left;word-break:break-all;
+}
+.backup-code:focus{outline:2px solid var(--gold);outline-offset:1px}
+.backup-code::placeholder{color:#a08c6d;direction:rtl;text-align:right;font-family:"Cairo",system-ui,sans-serif;font-size:14px;font-weight:600}
+.backup-sum{background:#fffdf6;border:1px solid #e6d6ae;border-radius:14px;padding:12px 14px;margin-top:12px}
+.backup-sum .line{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:2.1;border-bottom:1px dashed rgba(221,199,148,.6)}
+.backup-sum .line:last-child{border-bottom:0}
+.backup-sum .k{color:var(--muted);font-weight:700;font-size:13px}
+.backup-sum .v{color:var(--gold3);font-weight:800}
+.backup-warn{border:1px solid rgba(179,84,74,.45);background:rgba(179,84,74,.07);color:#8c3f37;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.95;margin-top:12px;font-weight:700}
+.backup-err{color:#8c3f37;font-weight:700;font-size:13.5px;line-height:1.9;margin:10px 0 0}
+.backup-err:empty{display:none}
+button.linkish{background:none;border:0;padding:0;margin:0;min-height:0;color:var(--gold2);font-weight:800;font-size:13.5px;font-family:inherit;text-decoration:underline;cursor:pointer}
+
+/* ===== The day's wird, as real Uthmani text ===== */
+@font-face{font-family:"AmiriQuran";src:url("amiri-quran-arabic.woff2") format("woff2");font-display:swap;font-weight:400}
+.wird-mushaf{margin:16px 0 6px;border:1px solid var(--line);border-radius:16px;
+  background:linear-gradient(180deg,#fffdf6,#fdf7ea);padding:12px 14px 10px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.65)}
+.wm-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.wm-surah{font-family:"AmiriQuran",serif;font-size:18px;color:var(--gold3)}
+.wm-meta{font-size:12px;color:var(--muted);font-weight:700}
+.wm-clip{position:relative;overflow:hidden;max-height:7.7em}
+.wm-clip:after{content:"";position:absolute;inset-inline:0;bottom:0;height:1.9em;pointer-events:none;
+  background:linear-gradient(to top,#fdf7ea 14%,rgba(253,247,234,0));transition:opacity .25s}
+.wird-mushaf.open .wm-clip{max-height:none;overflow:visible}
+.wird-mushaf.open .wm-clip:after{opacity:0}
+.wm-text{font-family:"AmiriQuran",serif;font-size:25px;line-height:2.12;color:#2b2117;
+  text-align:justify;text-justify:inter-word;padding:7px 0 3px}
+.wm-part + .wm-part{margin-top:10px}
+.wm-band{font-family:"AmiriQuran",serif;font-size:15px;color:#6f5514;text-align:center;
+  margin:2px 0 6px;padding:4px 0;border-top:1px solid #e3d1a0;border-bottom:1px solid #e3d1a0}
+.wm-basmala{font-family:"AmiriQuran",serif;font-size:19px;color:#6f5514;text-align:center;margin:2px 0 8px}
+.ay-num{display:inline-block;width:1.45em;height:1.45em;line-height:1.45em;text-align:center;font-size:.5em;
+  color:#8f6d1d;vertical-align:.12em;margin:0 .22em;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><g fill="none" stroke="%23b08a2e" stroke-width="1.5"><circle cx="20" cy="20" r="11.5"/><path d="M20 5.2c2.4 4.3 2.4 7.9 0 14.8-2.4-6.9-2.4-10.5 0-14.8zM20 34.8c-2.4-4.3-2.4-7.9 0-14.8 2.4 6.9 2.4 10.5 0 14.8zM5.2 20c4.3-2.4 7.9-2.4 14.8 0-6.9 2.4-10.5 2.4-14.8 0zM34.8 20c-4.3 2.4-7.9 2.4-14.8 0 6.9-2.4 10.5-2.4 14.8 0zM9.6 9.6c4.5 1.6 7 4.1 8.6 8.6-4.5-1.6-7-4.1-8.6-8.6zM30.4 30.4c-4.5-1.6-7-4.1-8.6-8.6 4.5 1.6 7 4.1 8.6 8.6zM30.4 9.6c-1.6 4.5-4.1 7-8.6 8.6 1.6-4.5 4.1-7 8.6-8.6zM9.6 30.4c1.6-4.5 4.1-7 8.6-8.6-1.6 4.5-4.1 7-8.6 8.6z"/></g></svg>') center/contain no-repeat}
+.wm-note{display:block;font-family:"Cairo",system-ui,sans-serif;font-size:13.5px;color:var(--muted);
+  text-align:center;padding:10px 0;line-height:1.9}
+.wm-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:4px;
+  border:0;border-top:1px dashed var(--line);background:none;color:var(--gold2);font-weight:800;font-size:14px;
+  padding:11px 0 2px;min-height:44px;font-family:inherit;cursor:pointer}
+.wm-toggle .chev{display:inline-block;transition:transform .25s}
+.wird-mushaf.open .wm-toggle .chev{transform:rotate(180deg)}
+.wm-credit{display:none;font-size:11px;color:#9a8767;line-height:1.7;text-align:center}
+.wm-credit a{color:inherit}
+.wird-mushaf.open .wm-credit{display:block}
+@media(prefers-reduced-motion:reduce){.wm-toggle .chev,.wm-clip:after{transition:none}}
+/* ---- Floating hadith message with voice ---- */
+.hadith-float{position:fixed;left:12px;right:12px;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:62;
+  background:var(--panel);border:1px solid var(--gold);border-radius:18px;
+  box-shadow:0 18px 44px rgba(74,58,34,.30);padding:12px 14px 12px;
+  max-height:min(64vh,520px);overflow-y:auto;
+  transform:translateY(150%);opacity:0;visibility:hidden;pointer-events:none;
+  transition:transform .34s cubic-bezier(.22,.9,.3,1),opacity .28s ease}
+.hadith-float.show{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto}
+.hf-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.hf-from{font-size:12px;font-weight:700;color:var(--gold2)}
+.hf-x{width:30px;height:30px;min-height:30px;border-radius:50%;border:1px solid var(--line);
+  background:#fffdf6;color:var(--muted);font-size:18px;line-height:1;display:flex;align-items:center;
+  justify-content:center;padding:0;flex:0 0 auto}
+.hm-text{font-family:"AmiriQuran","Scheherazade New","Noto Naskh Arabic",serif;
+  font-size:18px;line-height:2.25;color:var(--ink);margin:0;text-align:right;
+  overflow-wrap:break-word;word-break:normal}
+.hm-call{font-family:"AmiriQuran","Scheherazade New",serif;font-weight:400;
+  color:var(--gold3);font-size:18px;line-height:2.05;margin:10px 0 0;padding-top:9px;
+  border-top:1px dashed var(--line)}
+.hadith-float .hm-call[hidden]{display:none}
+.hm-takhrij{font-size:12.5px;line-height:1.7;color:var(--muted);font-weight:600;margin:7px 0 0}
+.hm-foot{display:flex;align-items:center;gap:9px;margin-top:10px}
+.hm-play{width:38px;height:38px;min-height:38px;border-radius:50%;border:1px solid var(--gold);
+  background:#fffdf6;color:var(--gold2);display:inline-flex;align-items:center;justify-content:center;
+  padding:0;flex:0 0 auto}
+.hm-play svg{width:15px;height:15px;display:block}
+.hm-play .i-pause{display:none}
+.hadith-float.playing .hm-play{background:var(--gold);color:#fffdf6;border-color:var(--gold2)}
+.hadith-float.playing .hm-play .i-play{display:none}
+.hadith-float.playing .hm-play .i-pause{display:block}
+.hm-hint{font-size:12.5px;color:var(--muted)}
+#soundOverlay{z-index:70}
+.sound-sheet .medal{font-size:34px;text-align:center;margin:0 0 4px}
+.sound-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.sound-list li{background:var(--panel2);border:1px solid var(--line);border-radius:14px;
+  padding:11px 13px;font-size:14px;line-height:1.85;color:var(--ink)}
+.sound-list b{color:var(--gold3)}
+.remind-set{border:1px dashed var(--line);border-radius:14px;padding:13px 14px;margin:0 0 14px;
+  background:var(--panel2)}
+.rs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px}
+.rs-head label{margin:0}
+.rs-state{font-size:12.5px;font-weight:700;color:var(--gold2)}
+.rs-time{flex:1 1 118px;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;
+  background:#fffdf6;color:var(--ink);padding:0 12px;font-family:inherit;font-size:16px}
+.remind-set .row{gap:8px;flex-wrap:nowrap}
+.remind-set .btn{flex:0 0 auto;padding:0 14px}
+@media(prefers-reduced-motion:reduce){.hadith-float{transition:none}}
+
 .cert-days{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}
 .cert-day{font-family:inherit;font-size:12px;border:1px solid var(--line);background:rgba(255,253,246,.9);color:var(--gold3);border-radius:999px;padding:5px 11px;cursor:pointer}
 .cert-day[aria-pressed="true"]{background:rgba(212,175,55,.25);border-color:#c9a227;font-weight:700}
@@ -215,6 +317,16 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
   #certPage{transform:none !important;width:210mm !important;height:297mm !important;border:0 !important;box-shadow:none !important;background:#fff !important;page-break-after:avoid;page-break-inside:avoid}
 }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="هدية القلب القرآني">
+<meta property="og:description" content="هدية إلكترونية لرحلة القرآن الكريم: قلب يمتلئ نورًا مع كل ورد، في القراءة والحفظ والتمكين.">
+<meta property="og:url" content="https://quran-heart-gift.vercel.app/">
+<meta property="og:image" content="https://quran-heart-gift.vercel.app/quran-heart-gift-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="هدية القلب القرآني">
+<meta name="twitter:description" content="هدية إلكترونية لرحلة القرآن الكريم: قلب يمتلئ نورًا مع كل ورد، في القراءة والحفظ والتمكين.">
+<meta name="twitter:image" content="https://quran-heart-gift.vercel.app/quran-heart-gift-share.jpg">
 </head>
 <body>
 <div class="wrap">
@@ -387,6 +499,15 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
         <h2 id="wirdTitle">ورد اليوم</h2>
         <p class="sub" id="wirdSub">وردك اليومي كما حددتَه في خطتك.</p>
         <div class="wird-range" id="wirdRange"></div>
+        <div class="wird-mushaf" id="wirdMushaf" hidden>
+          <div class="wm-head">
+            <span class="wm-surah" id="wmSurah"></span>
+            <span class="wm-meta" id="wmMeta"></span>
+          </div>
+          <div class="wm-clip"><div class="wm-text" id="wmText"></div></div>
+          <button class="wm-toggle" id="wmToggle" type="button"><span id="wmToggleLabel">اقرأ الورد كله</span> <span class="chev">⌄</span></button>
+          <div class="wm-credit">النص القرآني من <a href="https://tanzil.net" target="_blank" rel="noopener"><span dir="ltr">tanzil.net</span></a></div>
+        </div>
         <div class="row" style="margin-top:16px">
           <button class="btn btn-gold grow" id="doneWirdBtn">أتممتُ ورد اليوم ✓</button>
           <button class="btn btn-ghost" id="undoBtn">تراجع</button>
@@ -401,6 +522,9 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
         <div class="row" style="margin-top:10px">
           <button class="btn btn-ghost grow" id="certBtn" type="button">شهادة الإنجاز</button>
         </div>
+        <audio id="hadithRemindAudio" preload="metadata"><source src="hadith-remind.m4a" type="audio/mp4"><source src="hadith-remind.ogg" type="audio/ogg"></audio>
+        <audio id="hadithOpenAudio" preload="metadata"><source src="hadith-open.m4a" type="audio/mp4"><source src="hadith-open.ogg" type="audio/ogg"></audio>
+        <audio id="hadithDoneAudio" preload="metadata"><source src="hadith-done.m4a" type="audio/mp4"><source src="hadith-done.ogg" type="audio/ogg"></audio>
       </section>
 
       <section class="card" aria-label="تسجيل يدوي">
@@ -438,11 +562,43 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
       <section class="card" aria-label="إعدادات الخطة">
         <h2>إعدادات الخطة</h2>
         <p class="sub">عدّل اسمك أو نوع خطتك أو مقدار وردك اليومي في أي وقت، ولن يضيع تقدمك.</p>
+        <div class="remind-set">
+          <div class="rs-head">
+            <label class="flabel" for="remindTime">موعد التنبيه اليومي</label>
+            <span class="rs-state" id="remindState">غير مفعّل</span>
+          </div>
+          <div class="row">
+            <input type="time" id="remindTime" class="rs-time" step="60" lang="ar">
+            <button class="btn btn-gold" id="remindSave" type="button">حفظ</button>
+            <button class="btn btn-ghost" id="remindClear" type="button">إلغاء</button>
+          </div>
+          <p class="hint" id="remindHint">يظهر التنبيه والصفحة مفتوحة على هذا الجهاز، مرة واحدة في اليوم. لا يصلك إشعار إذا كان التطبيق مغلقًا.</p>
+        </div>
+        <div class="remind-set">
+          <div class="rs-head">
+            <span class="flabel">الصوت والإشعارات</span>
+            <span class="rs-state" id="soundState">غير مضبوط</span>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost" id="soundBtn" type="button">اضبط الصوت من جديد</button>
+          </div>
+          <p class="hint">الصوت يُفتح بلمسة واحدة. الإشعارات لا تصلك والتطبيق مغلق.</p>
+        </div>
         <div class="row">
           <button class="btn btn-ghost" id="editPlanBtn">تعديل الخطة</button>
           <button class="btn btn-danger" id="resetBtn">بدء خطة جديدة من الصفر</button>
         </div>
         <p class="hint" style="margin-top:12px">يُحفظ تقدمك تلقائيًا في متصفح هذا الجهاز، فيبقى كما هو عند إغلاق الصفحة وفتحها من جديد.</p>
+      </section>
+
+      <section class="card" aria-label="النسخة الاحتياطية">
+        <h2>النسخة الاحتياطية</h2>
+        <p class="sub">تقدّمك محفوظ في متصفح هذا الجهاز وحده. احفظ نسخة منه بين حين وآخر: كودٌ تنسخه في ملاحظاتك أو ترسله لنفسك، أو ملفٌ تنزّله وتحتفظ به.</p>
+        <div class="backup-tools">
+          <button class="btn btn-ghost" id="exportBtn" type="button">نسخ احتياطي لتقدّمي</button>
+          <button class="btn btn-ghost" id="importBtn" type="button">استعادة من نسخة</button>
+        </div>
+        <p class="hint" style="margin-top:12px">الاستعادة لا تُنفّذ إلا بعد أن ترى ما في النسخة وتوافق عليها، ولن يُمسح تقدّمك قبل ذلك.</p>
       </section>
     </main>
   </div>
@@ -453,11 +609,45 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
   </footer>
 </div>
 
+<!-- ===== Floating hadith message ===== -->
+<div class="hadith-float" id="hadithFloat" role="status" aria-live="polite">
+  <div class="hf-top">
+    <span class="hf-from" id="hfFrom">رسالة الورد</span>
+    <button class="hf-x" id="hfClose" type="button" aria-label="إغلاق الرسالة">×</button>
+  </div>
+  <p class="hm-text" id="hfText"></p>
+  <div class="hm-takhrij" id="hfTakhrij"></div>
+  <p class="hm-call" id="hfCall" hidden></p>
+  <div class="hm-foot">
+    <button class="hm-play" id="hfPlay" type="button" aria-label="اسمع الحديث بصوت القارئ">
+      <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+    <span class="hm-hint" id="hfHint">اسمع الحديث</span>
+  </div>
+</div>
+
+<!-- ===== Sound permission, asked once ===== -->
+<div class="overlay" id="soundOverlay" role="dialog" aria-modal="true" aria-labelledby="soundTitle">
+  <div class="sheet sound-sheet">
+    <div class="medal">🔊</div>
+    <h2 id="soundTitle">السماح بالصوت</h2>
+    <p class="sub">رسائل الورد فيها حديث يقرأه القارئ بصوت. اسمح بالصوت لتسمعه، وهذه اللمسة نفسها تفتح الصوت في المتصفح فيعمل بعدها تلقائيًا.</p>
+    <ul class="sound-list">
+      <li><b>الصوت:</b> حديث يُقرأ عند فتح الورد، وعند إتمامه، وعند موعد التنبيه. لا موسيقى ولا نغمة.</li>
+      <li><b>الإشعارات:</b> إن سمحت بها فلن يصلك تنبيه والتطبيق مغلق. المتصفح لا يوقظ صفحة مغلقة. التنبيه يظهر والصفحة مفتوحة، أو عند فتحها بعد الموعد.</li>
+    </ul>
+    <button class="btn btn-gold cta" id="soundAllowBtn" type="button">اسمح بالصوت</button>
+    <button class="btn btn-ghost cta" id="soundSkipBtn" type="button" style="margin-top:10px">لاحقًا</button>
+  </div>
+</div>
+
 <!-- ===== Setup overlay ===== -->
 <div class="overlay" id="setupOverlay" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
   <div class="sheet">
     <h2 id="setupTitle">أهلًا بك في هديتك</h2>
     <p class="sub">أجب عن أسئلة سريعة، وسيُبنى تحديك اليومي على إجاباتك: قلبٌ يمتلئ نورًا مع كل ورد تُتمّه.</p>
+    <p class="hint" style="text-align:center;margin:0 0 6px">بدأتَ من قبل وحفظتَ نسخة احتياطية؟ <button class="linkish" id="setupImportBtn" type="button">استعدها من هنا</button></p>
 
     <label class="flabel" for="inName">ما اسم صاحب الهدية؟</label>
     <input type="text" id="inName" placeholder="مثال: محمود عبدالجواد" autocomplete="name">
@@ -562,6 +752,7 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
 <div class="overlay cert-overlay" id="certOverlay" role="dialog" aria-modal="true" aria-labelledby="certTitleLbl">
   <div class="cert-box">
     <div class="cert-bar">
+      <button class="btn btn-gold" id="certShareBtn" type="button">إرسالها واتساب</button>
       <button class="btn btn-gold" id="certDownloadBtn" type="button">تنزيل الشهادة صورة</button>
       <button class="btn btn-ghost" id="certPrintBtn" type="button">طباعة الشهادة</button>
       <button class="btn btn-ghost" id="certCloseBtn" type="button">إغلاق</button>
@@ -579,6 +770,48 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
     <div class="dua" id="duaText"></div>
     <p class="meta" id="duaMeta"></p>
     <button class="btn btn-gold cta" id="duaCloseBtn">آمين، ولك بالمثل</button>
+  </div>
+</div>
+
+<!-- ===== Backup: import ===== -->
+<div class="overlay" id="importOverlay" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+  <div class="sheet">
+    <h2 id="importTitle">استعادة من نسخة</h2>
+    <p class="sub">الصق الكود الذي حفظته، أو اختر الملف الذي نزّلته، ثم اضغط «افحص النسخة». لن يُستبدل تقدّمك إلا بعد أن ترى ما فيها وتوافق.</p>
+    <label class="flabel" for="importCode">الكود أو محتوى الملف</label>
+    <textarea class="backup-code" id="importCode" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="الصق الكود هنا…"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost grow" id="pickFileBtn" type="button">اختيار ملف</button>
+      <button class="btn btn-gold grow" id="checkImportBtn" type="button">افحص النسخة</button>
+    </div>
+    <input type="file" id="importFile" accept=".txt,text/plain,.json,application/json" class="hidden">
+    <p class="backup-err" id="importErr" role="alert"></p>
+    <div id="importConfirm" class="hidden">
+      <div class="backup-sum" id="importSum"></div>
+      <div class="backup-warn" id="importWarn"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-gold grow" id="confirmImportBtn" type="button">استعادة النسخة الآن</button>
+        <button class="btn btn-ghost" id="cancelImportBtn" type="button">إلغاء</button>
+      </div>
+      <p class="hint" style="margin-top:12px">تريد الاحتفاظ بتقدّمك الحالي قبل الاستعادة؟ <button class="linkish" id="safetyExportBtn" type="button">انسخ نسخة منه أولًا</button></p>
+    </div>
+    <button class="btn btn-ghost cta" id="importCloseBtn" type="button">إغلاق</button>
+  </div>
+</div>
+
+<!-- ===== Backup: export ===== -->
+<div class="overlay" id="exportOverlay" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+  <div class="sheet">
+    <h2 id="exportTitle">نسختك الاحتياطية</h2>
+    <p class="sub">هذا الكود يحمل تقدّمك كله: السور والآيات، والستريك، وخطتك وإعداداتك، وشهاداتك. انسخه في ملاحظة، أو أرسله لنفسك على واتساب، أو نزّله ملفًا.</p>
+    <label class="flabel" for="exportCode">الكود</label>
+    <textarea class="backup-code" id="exportCode" readonly dir="ltr" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-gold grow" id="copyCodeBtn" type="button">نسخ الكود</button>
+      <button class="btn btn-ghost" id="downloadCodeBtn" type="button">تنزيل ملف</button>
+    </div>
+    <p class="hint" style="margin-top:10px" id="exportSize"></p>
+    <button class="btn btn-ghost cta" id="exportCloseBtn" type="button">تم</button>
   </div>
 </div>
 
@@ -965,6 +1198,8 @@ function render(){
   $("undoBtn").disabled = !state.history.length;
   renderSurahs(pos ? pos.surah : -1);
   syncManual(false);
+  renderWirdText();
+  renderHadith();
 }
 function renderSurahs(currentIdx){
   var grid = $("surahGrid"); grid.innerHTML = "";
@@ -1189,6 +1424,7 @@ function openCert(idx){
   $("certOverlay").classList.add("open");
   fitCert();
   setTimeout(fitCert, 60);
+  setTimeout(prefetchCertImage, 500);
 }
 function fitCert(){
   var vp = $("certViewport"), page = $("certPage");
@@ -1199,12 +1435,704 @@ function fitCert(){
   page.style.transform = "scale("+sc+")";
   vp.style.height = (H*sc + 4) + "px";
 }
+/* One rendered certificate, shared by the download button and the WhatsApp
+   share: the page is temporarily un-scaled so html2canvas captures it at full
+   A4 size, then the on-screen fit is restored. */
+function loadHtml2Canvas(){
+  return new Promise(function(res, rej){
+    if(window.html2canvas) return res();
+    var sc = document.createElement("script");
+    sc.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+    sc.onload = function(){ res(); };
+    sc.onerror = function(){ rej(new Error("load")); };
+    document.head.appendChild(sc);
+  });
+}
+function certCanvas(){
+  var page = $("certPage"), prev = page.style.transform;
+  page.style.transform = "none";
+  function restore(){ page.style.transform = prev; fitCert(); }
+  return loadHtml2Canvas().then(function(){
+    return html2canvas(page, { scale:2, backgroundColor:"#fffdf5", useCORS:true });
+  }).then(function(canvas){ restore(); return canvas; },
+          function(err){ restore(); throw err; });
+}
+function certFileName(ext){
+  var d = (state.certs && state.certs[certIdx]) ? state.certs[certIdx].d : todayStr();
+  return "شهادة-إنجاز-" + d + "." + ext;
+}
+function downloadCertImage(){
+  return certCanvas().then(function(canvas){
+    var a = document.createElement("a");
+    a.download = certFileName("png");
+    a.href = canvas.toDataURL("image/png");
+    a.click();
+  });
+}
+function certJpegBlob(){
+  return certCanvas().then(function(canvas){
+    return new Promise(function(res, rej){
+      if(!canvas.toBlob) return rej(new Error("blob"));
+      canvas.toBlob(function(b){ b ? res(b) : rej(new Error("blob")); }, "image/jpeg", 0.92);
+    });
+  });
+}
+/* Phones only allow a share sheet inside the tap that opened it, and drawing
+   the certificate takes a moment, so the JPG is prepared while the overlay is
+   being read. */
+var certImgCache = { idx:-1, blob:null };
+function canShareFiles(){
+  try{
+    if(!navigator.share || !navigator.canShare) return false;
+    var probe = new File([new Blob([""], {type:"image/jpeg"})], "probe.jpg", {type:"image/jpeg"});
+    return !!navigator.canShare({ files:[probe] });
+  }catch(e){ return false; }
+}
+function prefetchCertImage(){
+  if(!canShareFiles()) return;
+  var i = certIdx;
+  certImgCache = { idx:i, blob:null };
+  certJpegBlob().then(function(b){
+    /* keep it only if that certificate is still the one on screen: a capture
+       taken while the overlay was closed would come back blank. */
+    if(b && certImgCache.idx === i && $("certOverlay").classList.contains("open")) certImgCache.blob = b;
+  }).catch(function(){});
+}
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 var toastTimer = null;
 function toast(msg){
   var t = $("toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3400);
 }
+
+/* ============ The day's wird, as real Uthmani text ============
+   The page already knows which ayahs the day's wird covers (fromGlobal..
+   toGlobal in mushaf order), so only the text has to come from elsewhere:
+   Tanzil's Uthmani file, fetched once and left in the browser cache. The
+   face is self-hosted. Nothing here touches the saved state, so backup,
+   import and the certificate are unaffected. */
+var QURAN_FILE = "quran-uthmani.json?v=1";
+var BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+var quranText = null, quranLoad = null, wirdOpen = false, wirdSeq = 0;
+
+function loadQuran(){
+  if(quranText) return Promise.resolve(quranText);
+  if(quranLoad) return quranLoad;
+  quranLoad = fetch(QURAN_FILE, { cache:"force-cache" }).then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function(d){
+    if(!d || !d.ayahs || d.ayahs.length !== TOTAL_AYAHS) throw new Error("shape");
+    quranText = d.ayahs;
+    return quranText;
+  }).catch(function(err){ quranLoad = null; throw err; });
+  return quranLoad;
+}
+function wirdRange(){
+  var wp = wirdPlan();
+  if(!wp || !wp.ayahs) return null;
+  var from = Math.min(wp.fromGlobal, wp.toGlobal), to = Math.max(wp.fromGlobal, wp.toGlobal);
+  if(!(from >= 1 && to <= TOTAL_AYAHS) || to < from) return null;
+  return { from:from, to:to };
+}
+/* One block per surah the wird runs through, so a wird that crosses a surah
+   boundary reads like the page instead of one long paragraph. */
+function wirdAyahHTML(from, to){
+  var segs = [], cur = null;
+  for(var g = from; g <= to; g++){
+    var pos = posOfGlobal(g);
+    if(!cur || cur.s !== pos.surah){ cur = { s:pos.surah, first:pos.ayah, html:[] }; segs.push(cur); }
+    cur.html.push(quranText[g-1] + '<span class="ay-num">' + ar(pos.ayah) + '</span>');
+  }
+  return segs.map(function(seg, i){
+    var h = '<div class="wm-part">';
+    if(i > 0) h += '<div class="wm-band">سُورَةُ ' + SURAHS[seg.s][0] + '</div>';
+    if(seg.first === 1 && seg.s !== 0 && seg.s !== 8) h += '<div class="wm-basmala">' + BASMALA + '</div>';
+    return h + '<div class="wm-part-text">' + seg.html.join(" ") + '</div></div>';
+  }).join("");
+}
+function wirdTextError(){
+  var box = $("wmText");
+  box.innerHTML = '<span class="wm-note">تعذر تحميل نص الورد الآن. <button class="linkish" id="wmRetry" type="button">أعد المحاولة</button></span>';
+  var b = $("wmRetry");
+  if(b) b.addEventListener("click", function(){ quranLoad = null; renderWirdText(); });
+}
+function renderWirdText(){
+  var block = $("wirdMushaf");
+  if(!block) return;
+  var r = state.setupDone ? wirdRange() : null;
+  if(!r){ block.hidden = true; return; }
+  block.hidden = false;
+  var seq = ++wirdSeq;
+  var pos = posOfGlobal(r.from);
+  $("wmSurah").textContent = "سُورَةُ " + SURAHS[pos.surah][0];
+  $("wmMeta").textContent = "صفحة " + ar(pageOf(r.from));
+  block.classList.toggle("open", wirdOpen);
+  $("wmToggleLabel").textContent = wirdOpen ? "اطوِ الورد" : "اقرأ الورد كله";
+  if(!quranText){
+    $("wmText").innerHTML = '<span class="wm-note">جارٍ تجهيز نص الورد…</span>';
+    loadQuran().then(function(){
+      if(seq === wirdSeq) renderWirdText();
+    }).catch(function(){
+      if(seq === wirdSeq) wirdTextError();
+    });
+    return;
+  }
+  $("wmText").innerHTML = wirdAyahHTML(r.from, r.to);
+}
+$("wmToggle").addEventListener("click", function(){
+  wirdOpen = !wirdOpen;
+  $("wirdMushaf").classList.toggle("open", wirdOpen);
+  $("wmToggleLabel").textContent = wirdOpen ? "اطوِ الورد" : "اقرأ الورد كله";
+});
+
+
+/* ===== Hadith messages with voice: reminder, opening, completion =====
+   One floating message at a time, once a day per moment. Set HADITH_EVERY_TIME
+   to true to deliver every message on every moment. The only sound on the page
+   is the recitation attached to a message: no chime, no music. */
+var HADITH_EVERY_TIME = false;
+var HADITH_HINT = "اسمع الحديث";
+var HADITH_ORDER = ["remind", "open", "done"];
+var HADITH = {
+  remind: { audio:"hadithRemindAudio", from:"تذكير الورد", takhrij:"البخاري ١٩٧٠",
+    text:"قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «خُذُوا مِنَ الْعَمَلِ مَا تُطِيقُونَ، فَإِنَّ اللَّهَ لَا يَمَلُّ حَتَّى تَمَلُّوا». رَوَاهُ الْبُخَارِيُّ.",
+    call:"حَانَ الْآنَ مَوْعِدُ وِرْدِكَ الْيَوْمِيِّ." },
+  open: { audio:"hadithOpenAudio", from:"رسالة الورد", takhrij:"متفق عليه — البخاري ومسلم",
+    text:"قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ». رَوَاهُ الْبُخَارِيُّ وَمُسْلِمٌ." },
+  done: { audio:"hadithDoneAudio", from:"رسالة الورد", takhrij:"الترمذي ٢٩١٠ — حسن صحيح",
+    text:"قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ: «مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللَّهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا، لَا أَقُولُ الٓمٓ حَرْفٌ، وَلَكِنْ أَلِفٌ حَرْفٌ وَلَامٌ حَرْفٌ وَمِيمٌ حَرْفٌ». رَوَاهُ التِّرْمِذِيُّ." }
+};
+var hadithTap = null, hadithFired = {}, hadithQueue = [], hadithOn = null;
+/* Kept in memory so restoring a backup (which carries progress, not these
+   device-local fields) does not re-show today's messages or forget the reminder. */
+var hadithCache = null, remindCache = null;
+
+function hadithAudioEl(slot){ return $(HADITH[slot].audio); }
+function hadithFloat(){ return $("hadithFloat"); }
+function hadithHint(text){ var h = $("hfHint"); if(h) h.textContent = text; }
+function hadithFlags(){ var h = state.hadith; return (h && h.d === todayStr()) ? h : null; }
+function hadithMarked(slot){ var f = hadithFlags(); return !!(f && f[slot]); }
+function hadithMark(slot){
+  if(hadithMarked(slot)) return;
+  if(!hadithFlags()) state.hadith = { d: todayStr() };
+  state.hadith[slot] = 1;
+  hadithCache = state.hadith;
+  save();
+}
+function hadithStop(){
+  HADITH_ORDER.forEach(function(k){ var a = hadithAudioEl(k); if(a && !a.paused) a.pause(); });
+}
+function hadithPlay(slot){
+  var a = hadithAudioEl(slot);
+  if(!a) return;
+  HADITH_ORDER.forEach(function(k){ if(k !== slot){ var o = hadithAudioEl(k); if(o && !o.paused) o.pause(); } });
+  try{ a.currentTime = 0; }catch(e){}
+  var pr = a.play();
+  if(pr && pr.catch) pr.catch(function(){
+    hadithFloat().classList.remove("playing");
+    hadithHint("اضغط للسماع");
+  });
+}
+function hadithShow(slot){
+  var d = HADITH[slot];
+  $("hfFrom").textContent = d.from || "رسالة الورد";
+  $("hfText").textContent = d.text;
+  $("hfTakhrij").textContent = d.takhrij;
+  var call = $("hfCall");
+  if(d.call){ call.textContent = d.call; call.hidden = false; }
+  else { call.textContent = ""; call.hidden = true; }
+  hadithHint(HADITH_HINT);
+  hadithFloat().classList.add("show");
+  hadithOn = slot;
+}
+function hadithHide(){
+  hadithStop();
+  hadithFloat().classList.remove("show", "playing");
+  hadithOn = null;
+}
+function hadithPump(){
+  if(hadithOn) return;
+  var next = hadithQueue.shift();
+  if(!next) return;
+  hadithShow(next);
+  hadithPlay(next);
+}
+function hadithDismiss(){
+  hadithHide();
+  setTimeout(hadithPump, 280);
+}
+function hadithFire(slot){
+  if(!HADITH_EVERY_TIME && hadithMarked(slot)) return;
+  hadithMark(slot);
+  hadithQueue.push(slot);
+  hadithPump();
+}
+function renderHadith(){
+  if(!state.hadith && hadithCache) state.hadith = hadithCache;
+  if(!state.reminder && remindCache) state.reminder = remindCache;
+  var live = state.setupDone && totalDone() < TOTAL_AYAHS;
+  var tap = hadithTap; hadithTap = null;
+  if(!live){ hadithQueue.length = 0; if(hadithOn) hadithHide(); return; }
+  if(tap){ hadithFire(tap); return; }
+  if(HADITH_EVERY_TIME){ if(!hadithFired.open){ hadithFired.open = 1; hadithFire("open"); } }
+  else if(!hadithMarked("open")) hadithFire("open");
+}
+(function wireHadith(){
+  $("hfClose").addEventListener("click", hadithDismiss);
+  $("hfPlay").addEventListener("click", function(){
+    if(!hadithOn) return;
+    var a = hadithAudioEl(hadithOn);
+    if(a && !a.paused) a.pause(); else hadithPlay(hadithOn);
+  });
+  HADITH_ORDER.forEach(function(slot){
+    var a = hadithAudioEl(slot);
+    if(!a) return;
+    a.addEventListener("play", function(){
+      if(hadithOn !== slot) return;
+      hadithFloat().classList.add("playing");
+      hadithHint("يُتلى الآن…");
+    });
+    a.addEventListener("pause", function(){
+      if(hadithOn !== slot) return;
+      hadithFloat().classList.remove("playing");
+      if(!a.ended) hadithHint(HADITH_HINT);
+    });
+    a.addEventListener("ended", function(){
+      if(hadithOn !== slot) return;
+      hadithFloat().classList.remove("playing");
+      hadithHint("اسمع مرة أخرى");
+    });
+    a.addEventListener("error", function(){
+      if(hadithOn !== slot) return;
+      hadithFloat().classList.remove("playing");
+      hadithHint("تعذر تشغيل الصوت");
+    });
+  });
+})();
+
+/* A new plan keeps the device settings: the sound answer, the reminder time and
+   which messages were already delivered today. freshState() starts from nothing,
+   so the carry-over is wrapped around it here instead of inside it. */
+(function keepDeviceSettings(){
+  var base = freshState;
+  freshState = function(){
+    var s = base();
+    if(state){
+      if(state.sound) s.sound = state.sound;
+      if(state.soundAsked) s.soundAsked = state.soundAsked;
+      if(state.reminder) s.reminder = state.reminder;
+      if(state.hadith) s.hadith = state.hadith;
+    }
+    return s;
+  };
+})();
+
+/* ---- Sound permission: asked once, and the tap that unlocks playback ---- */
+function soundUnlocked(){ return !!(state.sound && state.sound !== "no"); }
+function refreshSoundUI(){
+  var st = $("soundState"); if(!st) return;
+  var n = "";
+  try{ if("Notification" in window && Notification.permission === "granted") n = " · الإشعارات مسموحة"; }catch(e){}
+  st.textContent = soundUnlocked() ? ("الصوت مسموح" + n) : "الصوت غير مسموح";
+}
+function soundUnlockTap(){
+  /* a real play() inside the tap: this is what the browser accepts as permission */
+  var a = $("hadithOpenAudio");
+  if(!a) return;
+  var v = a.volume;
+  a.volume = 0;
+  var pr = a.play();
+  var done = function(){ try{ a.pause(); a.currentTime = 0; }catch(e){} a.volume = v; };
+  if(pr && pr.then) pr.then(done, function(){ a.volume = v; });
+  else done();
+}
+function soundAskNotify(){
+  try{
+    if(!("Notification" in window)) return;
+    if(Notification.permission === "default") Notification.requestPermission();
+  }catch(e){}
+}
+function openSoundSheet(){
+  $("soundOverlay").classList.add("open");
+  refreshSoundUI();
+}
+function closeSoundSheet(){
+  $("soundOverlay").classList.remove("open");
+  refreshSoundUI();
+  if(!state.setupDone) $("setupOverlay").classList.add("open");
+}
+function soundInit(){
+  $("soundAllowBtn").addEventListener("click", function(){
+    soundUnlockTap();
+    soundAskNotify();
+    state.sound = "on";
+    state.soundAsked = 1;
+    save();
+    closeSoundSheet();
+  });
+  $("soundSkipBtn").addEventListener("click", function(){
+    state.soundAsked = 1;
+    if(!state.sound) state.sound = "no";
+    save();
+    closeSoundSheet();
+  });
+  $("soundBtn").addEventListener("click", openSoundSheet);
+  refreshSoundUI();
+  if(!state.soundAsked) openSoundSheet();
+}
+
+/* ---- Reminder time (shows while the page is open; nothing runs when it is closed) ---- */
+function remindMinutes(t){
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(t || ""));
+  if(!m) return -1;
+  var h = +m[1], mi = +m[2];
+  if(h > 23 || mi > 59) return -1;
+  return h * 60 + mi;
+}
+function remindLabel(t){
+  var v = remindMinutes(t); if(v < 0) return "";
+  var h = Math.floor(v / 60), mi = v % 60, ap = h < 12 ? "ص" : "م", h12 = h % 12;
+  if(!h12) h12 = 12;
+  return ar(h12) + ":" + ar(("0" + mi).slice(-2)) + " " + ap;
+}
+function refreshRemindUI(){
+  var st = $("remindState"); if(!st) return;
+  var r = state.reminder || {};
+  var v = remindMinutes(r.time);
+  if(v < 0) st.textContent = "غير مفعّل";
+  else if(r.last === todayStr()) st.textContent = "أُرسل اليوم · " + remindLabel(r.time);
+  else st.textContent = "الساعة " + remindLabel(r.time);
+}
+function remindTick(){
+  var r = state.reminder;
+  if(!r || remindMinutes(r.time) < 0) return;
+  if(!state.setupDone || totalDone() >= TOTAL_AYAHS) return;
+  if(r.last === todayStr()) return;
+  var now = new Date();
+  if(now.getHours() * 60 + now.getMinutes() < remindMinutes(r.time)) return;
+  r.last = todayStr();
+  if(state.lastWirdDate === todayStr()){ save(); refreshRemindUI(); return; }  /* the wird is already done today */
+  hadithTap = "remind";
+  save();
+  render();
+  refreshRemindUI();
+}
+function remindInit(){
+  if(!state.reminder) state.reminder = { time:"", last:"" };
+  remindCache = state.reminder;
+  var input = $("remindTime");
+  input.value = state.reminder.time || "";
+  $("remindSave").addEventListener("click", function(){
+    var v = input.value;
+    if(remindMinutes(v) < 0){ toast("اختر وقتًا للتنبيه أولًا."); return; }
+    state.reminder.time = v;
+    remindCache = state.reminder;
+    save(); refreshRemindUI();
+    toast("حُفظ موعد التنبيه " + remindLabel(v) + ". يظهر التنبيه إن كانت الصفحة مفتوحة في هذا الوقت.");
+    remindTick();
+  });
+  $("remindClear").addEventListener("click", function(){
+    state.reminder.time = ""; state.reminder.last = "";
+    input.value = "";
+    save(); refreshRemindUI();
+    toast("أُلغي موعد التنبيه.");
+  });
+  refreshRemindUI();
+  setInterval(remindTick, 20000);
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) remindTick(); });
+  remindTick();
+}
+/* ============ Manual backup: export / import ============
+   Everything lives in one localStorage key, so a backup is that whole object
+   written as one line of text:  QHG1.<base64url payload>.<checksum>
+   Certificates are packed (each day's 114-value heart snapshot run-length
+   encoded) so the line stays short enough to keep in a note. Import accepts
+   that line, the .txt file it downloads, or a raw JSON copy of the stored
+   state, and it never replaces anything until the person sees what is inside
+   and taps restore. */
+var BACKUP_TAG = "QHG1", pendingImport = null;
+
+function b64urlEncode(str){
+  var bytes = new TextEncoder().encode(str), bin = "";
+  for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64urlDecode(str){
+  var pad = str.length % 4 ? "====".slice(0, 4 - (str.length % 4)) : "";
+  var bin = atob(str.replace(/-/g,"+").replace(/_/g,"/") + pad);
+  var bytes = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+/* FNV-1a, 32 bit: short enough to sit in the line, long enough that a code
+   cut in half is refused instead of half-restored. */
+function backupCheck(s){
+  var h = 0x811c9dc5;
+  for(var i=0;i<s.length;i++){
+    h ^= s.charCodeAt(i);
+    h = (h + ((h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24))) >>> 0;
+  }
+  return h.toString(36);
+}
+function rleEncode(arr){
+  var out = [], i = 0;
+  while(i < arr.length){
+    var v = arr[i], n = 1;
+    while(i+n < arr.length && arr[i+n] === v) n++;
+    out.push(v.toString(36) + "*" + n.toString(36));
+    i += n;
+  }
+  return out.join(".");
+}
+function rleDecode(s, len){
+  var out = [];
+  if(s){
+    var toks = s.split(".");
+    for(var t=0;t<toks.length;t++){
+      var p = toks[t].split("*"), v = parseInt(p[0],36), n = parseInt(p[1],36);
+      if(isNaN(v) || isNaN(n) || n < 0 || n > 1000) throw new Error("bad");
+      for(var k=0;k<n;k++) out.push(v);
+    }
+  }
+  if(out.length !== len) throw new Error("bad");
+  return out;
+}
+function packCert(r){
+  return [ String(r.d||""), String(r.unit||""), String(r.where||""), r.ayahs|0,
+    (r.from&&r.from.s)|0, (r.from&&r.from.a)|0, (r.to&&r.to.s)|0, (r.to&&r.to.a)|0,
+    r.streak|0, r.done|0, r.days|0, String(r.plan||""),
+    (r.p && r.p.length===114) ? rleEncode(r.p) : "" ];
+}
+function unpackCert(a){
+  if(!a || a.length < 13) throw new Error("bad");
+  return { d:a[0], unit:a[1], where:a[2], ayahs:a[3],
+    from:{ s:a[4], a:a[5] }, to:{ s:a[6], a:a[7] },
+    streak:a[8], done:a[9], days:a[10], plan:a[11],
+    p: a[12] ? rleDecode(String(a[12]), 114) : null };
+}
+function clampInt(v, lo, hi){ v = Math.floor(+v || 0); return v < lo ? lo : (v > hi ? hi : v); }
+function normalizeCert(r){
+  if(!r || typeof r !== "object") return null;
+  var p = null;
+  if(r.p && r.p.length === 114){
+    p = []; for(var i=0;i<114;i++) p.push(clampInt(r.p[i], 0, SURAHS[i][1]));
+  }
+  return { d:String(r.d||""), unit:String(r.unit||""), where:String(r.where||""),
+    ayahs: clampInt(r.ayahs, 0, TOTAL_AYAHS),
+    from:{ s: clampInt(r.from && r.from.s, 1, 114), a: clampInt(r.from && r.from.a, 0, 286) },
+    to:{ s: clampInt(r.to && r.to.s, 1, 114), a: clampInt(r.to && r.to.a, 0, 286) },
+    streak: clampInt(r.streak, 0, 100000), done: clampInt(r.done, 0, TOTAL_AYAHS),
+    days: clampInt(r.days, 0, 100000),
+    plan: PLANS[r.plan] ? r.plan : "memorize", p: p };
+}
+function buildBackupCode(src){
+  var pr = {};
+  for(var k in src.progress){
+    if(Object.prototype.hasOwnProperty.call(src.progress, k)) pr[k] = src.progress[k];
+  }
+  var payload = { v:1, sd: src.setupDone ? 1 : 0, n: src.name || "",
+    pl: src.plan, di: src.direction, at: src.amountType, ac: src.amountCount || 1,
+    pr: pr, st: src.streak || 0, lw: src.lastWirdDate || "", dx: src.duaIdx || 0,
+    hi: (src.history || []).slice(-5),
+    ce: (src.certs || []).map(packCert) };
+  var body = b64urlEncode(JSON.stringify(payload));
+  return BACKUP_TAG + "." + body + "." + backupCheck(body);
+}
+/* Both shapes end up here: the packed payload, or a plain state object such
+   as the browser's own stored copy. */
+function normalizeBackup(o){
+  if(!o || typeof o !== "object") throw new Error("noprogress");
+  var packed = (o.v === 1 && o.pr && typeof o.pr === "object");
+  var s = packed
+    ? { progress:o.pr, streak:o.st, lastWirdDate:o.lw, duaIdx:o.dx, name:o.n,
+        plan:o.pl, direction:o.di, amountType:o.at, amountCount:o.ac,
+        setupDone:!!o.sd, history:o.hi || [], certs:o.ce || [] }
+    : o;
+  if(!s.progress || typeof s.progress !== "object") throw new Error("noprogress");
+  var out = freshState();
+  out.setupDone = !!s.setupDone;
+  out.name = typeof s.name === "string" ? s.name.slice(0, 60) : "";
+  out.plan = PLANS[s.plan] ? s.plan : "memorize";
+  out.direction = s.direction === "backward" ? "backward" : "forward";
+  out.amountType = SIZES[s.amountType] ? s.amountType : "rub";
+  out.amountCount = Math.max(1, clampInt(s.amountCount, 1, 1000));
+  out.streak = clampInt(s.streak, 0, 100000);
+  out.lastWirdDate = typeof s.lastWirdDate === "string" ? s.lastWirdDate : "";
+  out.duaIdx = clampInt(s.duaIdx, 0, 100000);
+  for(var k in s.progress){
+    if(!Object.prototype.hasOwnProperty.call(s.progress, k)) continue;
+    var i = parseInt(k, 10);
+    if(!(i >= 0 && i < 114)) continue;
+    var v = clampInt(s.progress[k], 0, SURAHS[i][1]);
+    if(v > 0) out.progress[i] = v;
+  }
+  out.history = (Array.isArray(s.history) ? s.history : [])
+    .filter(function(h){ return typeof h === "string"; }).slice(-30);
+  out.certs = (Array.isArray(s.certs) ? s.certs : []).map(function(r){
+    return normalizeCert(packed && Array.isArray(r) ? unpackCert(r) : r);
+  }).filter(function(r){ return !!r; }).slice(-60);
+  return out;
+}
+function readBackupCode(raw){
+  var text = String(raw || "");
+  if(!text.trim()) throw new Error("empty");
+  var flat = text.replace(/[\s\u200e\u200f\u202a-\u202e\u2066-\u2069]+/g, "");
+  var m = flat.match(/QHG1\.([A-Za-z0-9_-]+)\.([a-z0-9]+)/);
+  if(m){
+    if(backupCheck(m[1]) !== m[2]) throw new Error("checksum");
+    var obj;
+    try{ obj = JSON.parse(b64urlDecode(m[1])); }catch(e){ throw new Error("decode"); }
+    return normalizeBackup(obj);
+  }
+  if(text.trim().charAt(0) === "{"){
+    try{ return normalizeBackup(JSON.parse(text.trim())); }catch(e){ throw new Error("json"); }
+  }
+  throw new Error("format");
+}
+function backupSummary(st){
+  var ay = 0, sr = 0;
+  for(var i=0;i<114;i++){
+    var v = Math.min(st.progress[i] || 0, SURAHS[i][1]);
+    ay += v; if(v >= SURAHS[i][1]) sr++;
+  }
+  return { ayahs:ay, surahs:sr, streak:st.streak || 0, certs:(st.certs || []).length };
+}
+function backupErrorText(err){
+  var m = err && err.message;
+  if(m === "checksum") return "الكود ناقص أو تغيّر أثناء النسخ. انسخه كاملًا من أوله إلى آخره، أو استخدم الملف الذي نزّلته.";
+  if(m === "format") return "هذا ليس كودًا من هذه الصفحة. تأكد أنك نسخت الكود كاملًا كما هو.";
+  if(m === "empty") return "لا يوجد كود بعد. الصق الكود أو اختر الملف.";
+  if(m === "noprogress") return "النسخة لا تحمل تقدّمًا. تأكد أنها من هذه الصفحة.";
+  return "تعذر قراءة الكود. جرّب نسخه من جديد، أو استخدم الملف.";
+}
+function copyText(txt){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(txt).then(function(){ return true; },
+      function(){ return fallback(); });
+  }
+  return Promise.resolve(fallback());
+}
+function downloadText(name, txt){
+  var blob = new Blob([txt], { type:"text/plain;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.download = name; a.href = url;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 4000);
+}
+function openExport(){
+  var code = buildBackupCode(state);
+  $("exportCode").value = code;
+  $("exportSize").textContent = "طول الكود " + ar(code.length) + " حرفًا. إن طال عليك لصقه، نزّل الملف وأرسله لنفسك على واتساب.";
+  $("exportOverlay").classList.add("open");
+}
+function showImportSummary(st){
+  var sum = backupSummary(st), cur = backupSummary(state);
+  var lastWird = "—";
+  try{ if(st.lastWirdDate) lastWird = fmtGreg(recDate({ d: st.lastWirdDate }), false); }catch(e){ lastWird = st.lastWirdDate || "—"; }
+  var lastCert = "—";
+  if(sum.certs){
+    try{ lastCert = fmtGreg(recDate(st.certs[st.certs.length-1]), false); }catch(e){ lastCert = "—"; }
+  }
+  var rows = [
+    ["الاسم", st.name || "صاحب الهدية"],
+    ["الخطة", (PLANS[st.plan] || PLANS.memorize).name],
+    ["السور المكتملة", ar(sum.surahs) + " من ١١٤"],
+    ["الآيات", ar(sum.ayahs) + " من ٦٢٣٦"],
+    ["الستريك", ar(sum.streak) + " يوم"],
+    ["الشهادات", ar(sum.certs) + (sum.certs ? " (آخرها " + lastCert + ")" : "")],
+    ["آخر ورد مسجّل", lastWird]
+  ];
+  $("importSum").innerHTML = rows.map(function(r){
+    return '<div class="line"><span class="k">' + escapeHtml(r[0]) + '</span><span class="v">' + escapeHtml(r[1]) + "</span></div>";
+  }).join("");
+  $("importWarn").textContent = "سيُستبدل تقدّمك الحالي بالكامل. الآن عندك " + ar(cur.surahs) + " سورة مكتملة و"
+    + ar(cur.ayahs) + " آية وستريك " + ar(cur.streak) + " يوم و" + ar(cur.certs)
+    + " شهادة. بعد الاستعادة تصير كما في النسخة أعلاه. لا يحدث شيء قبل أن تضغط «استعادة النسخة الآن».";
+  $("importConfirm").classList.remove("hidden");
+}
+function checkImport(){
+  $("importErr").textContent = "";
+  $("importConfirm").classList.add("hidden");
+  pendingImport = null;
+  var raw = $("importCode").value;
+  var st;
+  try{ st = readBackupCode(raw); }
+  catch(err){ $("importErr").textContent = backupErrorText(err); return; }
+  pendingImport = st;
+  showImportSummary(st);
+}
+$("certCloseBtn").addEventListener("click", function(){ certImgCache = { idx:-1, blob:null }; });
+$("exportBtn").addEventListener("click", openExport);
+$("exportCloseBtn").addEventListener("click", function(){ $("exportOverlay").classList.remove("open"); });
+$("copyCodeBtn").addEventListener("click", function(){
+  var btn = this, code = $("exportCode").value;
+  copyText(code).then(function(ok){
+    if(ok){
+      btn.textContent = "تم النسخ ✓";
+      toast("نُسخ الكود. الصقه في ملاحظة أو أرسله لنفسك على واتساب.");
+    }else{
+      $("exportCode").focus(); $("exportCode").select();
+      toast("حدّد الكود كله وانسخه يدويًا من المربع.");
+    }
+    setTimeout(function(){ btn.textContent = "نسخ الكود"; }, 2400);
+  });
+});
+$("downloadCodeBtn").addEventListener("click", function(){
+  downloadText("نسخة-هدية-القرآن-" + todayStr() + ".txt", $("exportCode").value);
+  toast("نُزّل الملف. احتفظ به في مكان آمن.");
+});
+function openImport(){
+  $("importErr").textContent = "";
+  $("importConfirm").classList.add("hidden");
+  pendingImport = null;
+  $("importOverlay").classList.add("open");
+}
+$("importBtn").addEventListener("click", openImport);
+$("setupImportBtn").addEventListener("click", openImport);
+$("importCloseBtn").addEventListener("click", function(){ $("importOverlay").classList.remove("open"); });
+$("checkImportBtn").addEventListener("click", checkImport);
+$("pickFileBtn").addEventListener("click", function(){ $("importFile").click(); });
+$("importFile").addEventListener("change", function(){
+  var f = this.files && this.files[0];
+  this.value = "";
+  if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){ $("importCode").value = String(r.result || ""); checkImport(); };
+  r.onerror = function(){ $("importErr").textContent = "تعذر قراءة الملف. جرّب ملفًا نصيًا آخر."; };
+  r.readAsText(f, "utf-8");
+});
+$("cancelImportBtn").addEventListener("click", function(){
+  pendingImport = null;
+  $("importConfirm").classList.add("hidden");
+  $("importErr").textContent = "";
+});
+$("safetyExportBtn").addEventListener("click", openExport);
+$("confirmImportBtn").addEventListener("click", function(){
+  if(!pendingImport) return;
+  state = pendingImport;
+  pendingImport = null;
+  certIdx = -1; pendingCert = false; certImgCache = { idx:-1, blob:null };
+  save(); render();
+  $("importCode").value = "";
+  $("importConfirm").classList.add("hidden");
+  $("importErr").textContent = "";
+  $("importOverlay").classList.remove("open");
+  if(state.setupDone) $("setupOverlay").classList.remove("open");
+  else $("setupOverlay").classList.add("open");
+  toast("تمت استعادة نسختك، بارك الله فيك.");
+});
 
 /* ============ Wird completion ============ */
 function completeWird(n, isFullWird){
@@ -1217,6 +2145,7 @@ function completeWird(n, isFullWird){
     state.lastWirdDate = todayStr();
   }
   if(wp) recordCert(wp);
+  if(isFullWird) hadithTap = "done";
   save(); render();
   if(newly.length){ pendingCert = !!wp; celebrate(newly); }
   else if(isFullWird) openCert();
@@ -1289,6 +2218,7 @@ function startChallenge(){
     var a = Math.max(0, Math.min(SURAHS[s][1], +$("inStartAyah").value || 0));
     if(a>0) state.progress[s] = a;
   }
+  hadithTap = "open";
   save();
   $("setupOverlay").classList.remove("open");
   render();
@@ -1330,6 +2260,7 @@ function init(){
     state.name = $("edName").value.trim();
     state.plan = edPlan; state.amountType = edAmount;
     state.amountCount = 1;
+    hadithTap = "open";
     save(); render();
     $("editOverlay").classList.remove("open");
     toast("حُفظت تعديلات خطتك، بارك الله فيك.");
@@ -1399,18 +2330,33 @@ function init(){
   $("certDownloadBtn").addEventListener("click", function(){
     var btn=this; btn.disabled=true; btn.textContent="جارٍ تجهيز الصورة…";
     function done(){ btn.disabled=false; btn.textContent="تنزيل الشهادة صورة"; }
-    function render(){
-      var page=$("certPage"), prev=page.style.transform;
-      page.style.transform="none";
-      html2canvas(page,{scale:2,backgroundColor:"#fffdf5",useCORS:true}).then(function(canvas){
-        page.style.transform=prev; fitCert();
-        var a=document.createElement("a");
-        a.download="شهادة-إنجاز-"+(state.certs&&state.certs[certIdx]?state.certs[certIdx].d:todayStr())+".png";
-        a.href=canvas.toDataURL("image/png"); a.click(); done();
-      }).catch(function(){ page.style.transform=prev; fitCert(); done(); toast("تعذر تجهيز الصورة، جرّب الطباعة."); });
+    downloadCertImage().then(done, function(err){
+      done();
+      toast(err && err.message==="load" ? "تعذر تحميل أداة الصورة، تأكد من الإنترنت." : "تعذر تجهيز الصورة، جرّب الطباعة.");
+    });
+  });
+  $("certShareBtn").addEventListener("click", function(){
+    var btn=this, label="إرسالها واتساب";
+    function done(){ btn.disabled=false; btn.textContent=label; }
+    function toDownload(msg){
+      done();
+      toast(msg || "متصفحك لا يدعم الإرسال المباشر، ننزّل الصورة لتشاركها من معرض هاتفك.");
+      downloadCertImage().catch(function(){ toast("تعذر تجهيز الصورة، جرّب الطباعة."); });
     }
-    if(window.html2canvas){ render(); }
-    else{ var sc=document.createElement("script"); sc.src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"; sc.onload=render; sc.onerror=function(){done();toast("تعذر تحميل أداة الصورة، تأكد من الإنترنت.");}; document.head.appendChild(sc); }
+    btn.disabled=true; btn.textContent="جارٍ تجهيز الصورة…";
+    var ready = (certImgCache.idx === certIdx && certImgCache.blob) ? Promise.resolve(certImgCache.blob) : certJpegBlob();
+    ready.then(function(blob){
+      var file;
+      try{ file = new File([blob], certFileName("jpg"), { type:"image/jpeg" }); }catch(e){ file = null; }
+      if(!file || !canShareFiles()) return toDownload();
+      return navigator.share({
+        files:[file],
+        text:"شهادة إنجاز — هدية القرآن الكريم"
+      }).then(function(){ done(); }, function(err){
+        if(err && err.name === "AbortError") return done();          /* he closed the sheet */
+        toDownload("لم يتم الإرسال من المتصفح، ننزّل الصورة لتشاركها من معرض هاتفك.");
+      });
+    }).catch(function(){ toDownload("تعذر تجهيز الصورة، جرّب الطباعة."); });
   });
   window.addEventListener("resize", function(){
     if($("certOverlay").classList.contains("open")) fitCert();
@@ -1418,7 +2364,9 @@ function init(){
   $("duaCloseBtn").addEventListener("click", function(){ $("duaOverlay").classList.remove("open"); });
 
   render();
-  if(!state.setupDone) $("setupOverlay").classList.add("open");
+  if(!state.setupDone && state.soundAsked) $("setupOverlay").classList.add("open");
+  remindInit();
+  soundInit();
 }
 document.addEventListener("DOMContentLoaded", init);
 
