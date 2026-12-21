@@ -54,6 +54,9 @@ main > :first-child{margin-top:auto}
 .day{align-self:center;font-size:11px;color:#a89a86;background:#f3ecdf;padding:3px 10px;border-radius:999px;margin:6px 0}
 .m{max-width:80%;background:#fff;border:1px solid #efe6d8;border-radius:16px;padding:7px 11px 6px;align-self:flex-start}
 .m.me{align-self:flex-end;background:#f7ecd8;border-color:#eddfc6}
+.m.bot{background:#fffdf6;border-color:#ecd9b0;box-shadow:0 1px 0 rgba(184,135,63,.06)}
+.m.bot .who{color:#b8873f!important}
+.m.bot .who::after{content:" ✦";font-size:9px;opacity:.8}
 .m.me .who{display:none}
 .who{font-size:11px;font-weight:600;margin-bottom:1px}
 .tx{font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
@@ -108,7 +111,7 @@ form{
 <body>
 
 <header>
-  <div class="ttl" id="ttl">مجلس<small>غرفة خاصة</small></div>
+  <div class="ttl" id="ttl">مجلس<small>برنس معاكم</small></div>
   <div class="st" id="st"><i></i><span>بيتصل…</span></div>
   <button class="ico" id="share" aria-label="انسخ لينك الغرفة" title="انسخ لينك الغرفة">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
@@ -153,10 +156,15 @@ form{
       stEl = $("st"), stTxt = stEl.querySelector("span"),
       gate = $("gate"), nmEl = $("nm"), toastEl = $("toast");
 
+  var AGENT = "برنس";
   var me = "", list = [], client = null, online = false,
       lastPub = 0, healTimer = null, started = false;
 
   /* ---------- helpers ---------- */
+  function isReserved(n){
+    var k = n.replace(/[\u0640\u064B-\u065F]/g, "").replace(/\s+/g, "").toLowerCase();
+    return k === "برنس" || k === "البرنس" || k === "brns" || k === "prince" || k === "برنس.";
+  }
   function nid(){
     return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
   }
@@ -202,7 +210,7 @@ form{
     if (!list.length){
       var e = document.createElement("div");
       e.className = "empty";
-      e.innerHTML = "<b>﷽</b>لسه مفيش رسايل<br>ابعت اللينك للي معاك وابدأوا";
+      e.innerHTML = "<b>﷽</b>لسه مفيش رسايل<br>اكتب أول حاجة، وبرنس بيرد عليك";
       msgsEl.appendChild(e);
       return;
     }
@@ -217,8 +225,9 @@ form{
         d.textContent = dayLabel(m.ts);
         msgsEl.appendChild(d);
       }
+      var isBot = (m.n === AGENT);
       var wrap = document.createElement("div");
-      wrap.className = "m" + (m.n === me ? " me" : "");
+      wrap.className = "m" + (m.n === me ? " me" : "") + (isBot ? " bot" : "");
 
       if (m.n !== me){
         var who = document.createElement("div");
@@ -360,6 +369,7 @@ form{
   function enter(){
     var n = nmEl.value.trim().replace(/\s+/g, " ");
     if (!n){ nmEl.focus(); return; }
+    if (isReserved(n)){ toast("الاسم ده محجوز"); nmEl.focus(); return; }
     me = n.slice(0, 20);
     try { localStorage.setItem(LS_NAME, me); } catch(e){}
     gate.hidden = true;
