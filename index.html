@@ -254,6 +254,17 @@ button.linkish{background:none;border:0;padding:0;margin:0;min-height:0;color:va
 .hadith-float.playing .hm-play .i-play{display:none}
 .hadith-float.playing .hm-play .i-pause{display:block}
 .hm-hint{font-size:12.5px;color:var(--muted)}
+.ay.on{background:rgba(212,175,55,.17);border-radius:6px;box-shadow:0 0 0 2px rgba(212,175,55,.17)}
+.rec-row{display:flex;align-items:center;gap:9px;margin:10px 0 0;flex-wrap:wrap}
+.rec-row .btn{flex:1 1 auto}
+.rec-name{font-weight:800;color:var(--gold3)}
+.rec-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;max-height:52vh;overflow-y:auto}
+.rec-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+  font-family:inherit;font-size:15px;color:var(--ink);text-align:right;min-height:48px}
+.rec-item[aria-pressed="true"]{border-color:var(--gold);background:#fff8e6;box-shadow:inset 0 0 0 1px var(--gold)}
+.rec-item .tick{color:var(--gold2);font-weight:900}
+
 #soundOverlay{z-index:70}
 .sound-sheet .medal{font-size:34px;text-align:center;margin:0 0 4px}
 .sound-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
@@ -523,6 +534,11 @@ button.linkish{background:none;border:0;padding:0;margin:0;min-height:0;color:va
         <div class="row" style="margin-top:10px">
           <button class="btn btn-ghost grow" id="certBtn" type="button">شهادة الإنجاز</button>
         </div>
+        <div class="rec-row" id="recRow">
+          <button class="btn btn-ghost" id="recPlayBtn" type="button">اسمع الورد بصوت القارئ</button>
+          <button class="btn btn-ghost" id="recPickBtn" type="button">القارئ: <span class="rec-name" id="recName">محمود خليل الحصري</span></button>
+        </div>
+        <audio id="ayahAudio" preload="none"></audio>
         <div class="row" id="hadithAgainRow" hidden style="margin-top:10px">
           <button class="btn btn-ghost grow" id="hadithAgain" type="button">اسمع حديث الورد مرة أخرى</button>
         </div>
@@ -628,6 +644,16 @@ button.linkish{background:none;border:0;padding:0;margin:0;min-height:0;color:va
       <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
     </button>
     <span class="hm-hint" id="hfHint">اسمع الحديث</span>
+  </div>
+</div>
+
+<!-- ===== Reciter picker ===== -->
+<div class="overlay" id="recOverlay" role="dialog" aria-modal="true" aria-labelledby="recTitle">
+  <div class="sheet">
+    <h2 id="recTitle">القارئ</h2>
+    <p class="sub">اختر من يقرأ وردك. الصوت يُحمَّل آية آية عند التشغيل، فلا يثقل الصفحة.</p>
+    <ul class="rec-list" id="recList"></ul>
+    <button class="btn btn-ghost cta" id="recClose" type="button">تم</button>
   </div>
 </div>
 
@@ -1546,7 +1572,7 @@ function wirdAyahHTML(from, to){
   for(var g = from; g <= to; g++){
     var pos = posOfGlobal(g);
     if(!cur || cur.s !== pos.surah){ cur = { s:pos.surah, first:pos.ayah, html:[] }; segs.push(cur); }
-    cur.html.push(quranText[g-1] + '\u00a0<span class="ay-num">' + ar(pos.ayah) + '</span>');
+    cur.html.push('<span class="ay" data-g="' + g + '">' + quranText[g-1] + '</span>\u00a0<span class="ay-num">' + ar(pos.ayah) + '</span>');
   }
   return segs.map(function(seg, i){
     var h = '<div class="wm-part">';
@@ -1631,6 +1657,7 @@ function hadithPlay(slot){
   var a = hadithAudioEl(slot);
   if(!a) return;
   HADITH_ORDER.forEach(function(k){ if(k !== slot){ var o = hadithAudioEl(k); if(o && !o.paused) o.pause(); } });
+  if(typeof recPlaying !== "undefined" && recPlaying) recStop();
   try{ a.currentTime = 0; }catch(e){}
   var pr = a.play();
   if(pr && pr.catch) pr.catch(function(){
@@ -1814,6 +1841,99 @@ function soundInit(){
   $("soundBtn").addEventListener("click", openSoundSheet);
   refreshSoundUI();
   if(!state.soundAsked) openSoundSheet();
+}
+
+/* ---- Reciter: ayah-by-ayah audio, streamed from the AlQuran Cloud CDN ---- */
+var RECITERS = [
+  ["ar.alafasy","مشاري راشد العفاسي"],
+  ["ar.husary","محمود خليل الحصري"],
+  ["ar.husarymujawwad","محمود خليل الحصري (المجوّد)"],
+  ["ar.minshawi","محمد صديق المنشاوي"],
+  ["ar.minshawimujawwad","محمد صديق المنشاوي (المجوّد)"],
+  ["ar.abdulbasitmurattal","عبد الباسط عبد الصمد (مرتّل)"],
+  ["ar.abdulsamad","عبد الباسط عبد الصمد (مجوّد)"],
+  ["ar.abdurrahmaansudais","عبد الرحمن السديس"],
+  ["ar.saoodshuraym","سعود الشريم"],
+  ["ar.mahermuaiqly","ماهر المعيقلي"],
+  ["ar.hudhaify","علي الحذيفي"],
+  ["ar.shaatree","أبو بكر الشاطري"],
+  ["ar.muhammadayyoub","محمد أيوب"],
+  ["ar.muhammadjibreel","محمد جبريل"],
+  ["ar.hanirifai","هاني الرفاعي"],
+  ["ar.abdullahbasfar","عبد الله بصفر"],
+  ["ar.ibrahimakhbar","إبراهيم الأخضر"],
+  ["ar.parhizgar","شهريار پرهیزگار"]
+];
+var AYAH_CDN = "https://cdn.islamic.network/quran/audio/";
+var recQueue = [], recPlaying = false, recIdx = -1;
+
+function reciterId(){ return state.reciter || "ar.husary"; }
+function reciterLabel(id){
+  for(var i=0;i<RECITERS.length;i++) if(RECITERS[i][0]===id) return RECITERS[i][1];
+  return RECITERS[1][1];
+}
+function recAudio(){ return $("ayahAudio"); }
+function recBuildList(){
+  var ul = $("recList"); if(!ul) return;
+  ul.innerHTML = "";
+  RECITERS.forEach(function(r){
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "rec-item";
+    b.setAttribute("aria-pressed", r[0] === reciterId() ? "true" : "false");
+    b.innerHTML = "<span>" + r[1] + "</span>" + (r[0] === reciterId() ? '<span class="tick">✓</span>' : "");
+    b.addEventListener("click", function(){
+      state.reciter = r[0]; save();
+      recBuildList(); recRefresh(); recStop();
+      toast("القارئ: " + r[1]);
+    });
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+function recRefresh(){
+  var n = $("recName"); if(n) n.textContent = reciterLabel(reciterId());
+  var b = $("recPlayBtn"); if(b) b.textContent = recPlaying ? "أوقف القراءة" : "اسمع الورد بصوت القارئ";
+}
+function recClearMark(){ document.querySelectorAll("#wmText .ay.on").forEach(function(e){ e.classList.remove("on"); }); }
+function recMark(g){
+  recClearMark();
+  var el = document.querySelector('#wmText .ay[data-g="' + g + '"]');
+  if(el){ el.classList.add("on"); }
+}
+function recStop(){
+  var a = recAudio();
+  recQueue = []; recPlaying = false; recIdx = -1;
+  if(a){ a.pause(); a.removeAttribute("src"); }
+  recClearMark(); recRefresh();
+}
+function recPlayFrom(list, i){
+  var a = recAudio(); if(!a) return;
+  if(i >= list.length){ recStop(); return; }
+  recIdx = i; recPlaying = true; recRefresh();
+  var g = list[i];
+  a.src = AYAH_CDN + "64/" + reciterId() + "/" + g + ".mp3";
+  recMark(g);
+  if(!$("wirdMushaf").classList.contains("open")) $("wirdMushaf").classList.add("open");
+  var pr = a.play();
+  if(pr && pr.catch) pr.catch(function(){ recStop(); toast("تعذر تشغيل الصوت، تأكد من الإنترنت."); });
+}
+function recStart(){
+  var r = wirdRange(); if(!r){ toast("اختر وردك أولًا."); return; }
+  var from = r.from, to = r.to;
+  var list = []; for(var g = from; g <= to; g++) list.push(g);
+  if(!list.length) return;
+  HADITH_ORDER.forEach(function(k){ var h = hadithAudioEl(k); if(h && !h.paused) h.pause(); });
+  recQueue = list;
+  recPlayFrom(recQueue, 0);
+}
+function recInit(){
+  recBuildList(); recRefresh();
+  $("recPlayBtn").addEventListener("click", function(){ if(recPlaying) recStop(); else recStart(); });
+  $("recPickBtn").addEventListener("click", function(){ recBuildList(); $("recOverlay").classList.add("open"); });
+  $("recClose").addEventListener("click", function(){ $("recOverlay").classList.remove("open"); });
+  var a = recAudio();
+  a.addEventListener("ended", function(){ if(recPlaying) recPlayFrom(recQueue, recIdx + 1); });
+  a.addEventListener("error", function(){ if(recPlaying){ recStop(); toast("تعذر تشغيل الصوت، تأكد من الإنترنت."); } });
 }
 
 /* ---- Reminder time (shows while the page is open; nothing runs when it is closed) ---- */
@@ -2401,6 +2521,7 @@ function init(){
   if(!state.setupDone && state.soundAsked) $("setupOverlay").classList.add("open");
   remindInit();
   soundInit();
+  recInit();
 }
 document.addEventListener("DOMContentLoaded", init);
 
