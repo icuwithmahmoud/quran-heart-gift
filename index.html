@@ -191,26 +191,27 @@ footer .ayah{font-family:"Amiri",serif;font-size:19px;color:var(--gold2)}
 button.linkish{background:none;border:0;padding:0;margin:0;min-height:0;color:var(--gold2);font-weight:800;font-size:13.5px;font-family:inherit;text-decoration:underline;cursor:pointer}
 
 /* ===== The day's wird, as real Uthmani text ===== */
-@font-face{font-family:"AmiriQuran";src:url("amiri-quran-arabic.woff2") format("woff2");font-display:swap;font-weight:400}
+@font-face{font-family:"ScheherazadeNew";src:url("scheherazade-new.woff2") format("woff2");font-display:swap;font-weight:400}
 .wird-mushaf{margin:16px 0 6px;border:1px solid var(--line);border-radius:16px;
   background:linear-gradient(180deg,#fffdf6,#fdf7ea);padding:12px 14px 10px;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.65)}
 .wm-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
-.wm-surah{font-family:"AmiriQuran",serif;font-size:18px;color:var(--gold3)}
+.wm-surah{font-family:"ScheherazadeNew",serif;font-size:18px;color:var(--gold3)}
 .wm-meta{font-size:12px;color:var(--muted);font-weight:700}
 .wm-clip{position:relative;overflow:hidden;max-height:7.7em}
 .wm-clip:after{content:"";position:absolute;inset-inline:0;bottom:0;height:1.9em;pointer-events:none;
   background:linear-gradient(to top,#fdf7ea 14%,rgba(253,247,234,0));transition:opacity .25s}
 .wird-mushaf.open .wm-clip{max-height:none;overflow:visible}
 .wird-mushaf.open .wm-clip:after{opacity:0}
-.wm-text{font-family:"AmiriQuran",serif;font-size:25px;line-height:2.12;color:#2b2117;
+.wm-text{font-family:"ScheherazadeNew",serif;font-size:24px;line-height:2.3;color:#2b2117;
   text-align:justify;text-justify:inter-word;padding:7px 0 3px}
 .wm-part + .wm-part{margin-top:10px}
-.wm-band{font-family:"AmiriQuran",serif;font-size:15px;color:#6f5514;text-align:center;
+.wm-band{font-family:"ScheherazadeNew",serif;font-size:15px;color:#6f5514;text-align:center;
   margin:2px 0 6px;padding:4px 0;border-top:1px solid #e3d1a0;border-bottom:1px solid #e3d1a0}
-.wm-basmala{font-family:"AmiriQuran",serif;font-size:19px;color:#6f5514;text-align:center;margin:2px 0 8px}
-.ay-num{display:inline-block;width:1.45em;height:1.45em;line-height:1.45em;text-align:center;font-size:.5em;
-  color:#8f6d1d;vertical-align:.12em;margin:0 .22em;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><g fill="none" stroke="%23b08a2e" stroke-width="1.5"><circle cx="20" cy="20" r="11.5"/><path d="M20 5.2c2.4 4.3 2.4 7.9 0 14.8-2.4-6.9-2.4-10.5 0-14.8zM20 34.8c-2.4-4.3-2.4-7.9 0-14.8 2.4 6.9 2.4 10.5 0 14.8zM5.2 20c4.3-2.4 7.9-2.4 14.8 0-6.9 2.4-10.5 2.4-14.8 0zM34.8 20c-4.3 2.4-7.9 2.4-14.8 0 6.9-2.4 10.5-2.4 14.8 0zM9.6 9.6c4.5 1.6 7 4.1 8.6 8.6-4.5-1.6-7-4.1-8.6-8.6zM30.4 30.4c-4.5-1.6-7-4.1-8.6-8.6 4.5 1.6 7 4.1 8.6 8.6zM30.4 9.6c-1.6 4.5-4.1 7-8.6 8.6 1.6-4.5 4.1-7 8.6-8.6zM9.6 30.4c1.6-4.5 4.1-7 8.6-8.6-1.6 4.5-4.1 7-8.6 8.6z"/></g></svg>') center/contain no-repeat}
+.wm-basmala{font-family:"ScheherazadeNew",serif;font-size:19px;color:#6f5514;text-align:center;margin:2px 0 8px}
+.ay-num{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;font-size:.58em;
+  font-weight:600;color:#8f6d1d;vertical-align:.06em;margin:0 .26em;white-space:nowrap;
+  background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><g fill="none" stroke="%23b08a2e" stroke-width="0.9"><circle cx="20" cy="20" r="13.2"/><path d="M20 4.2c2.2 4.6 2.2 8.2 0 15.8-2.2-7.6-2.2-11.2 0-15.8zM20 35.8c-2.2-4.6-2.2-8.2 0-15.8 2.2 7.6 2.2 11.2 0 15.8zM4.2 20c4.6-2.2 8.2-2.2 15.8 0-7.6 2.2-11.2 2.2-15.8 0zM35.8 20c-4.6 2.2-8.2 2.2-15.8 0 7.6-2.2 11.2-2.2 15.8 0zM8.9 8.9c4.7 1.5 7.6 4.4 9.1 9.1-4.7-1.5-7.6-4.4-9.1-9.1zM31.1 31.1c-4.7-1.5-7.6-4.4-9.1-9.1 4.7 1.5 7.6 4.4 9.1 9.1zM31.1 8.9c-1.5 4.7-4.4 7.6-9.1 9.1 1.5-4.7 4.4-7.6 9.1-9.1zM8.9 31.1c1.5-4.7 4.4-7.6 9.1-9.1-1.5 4.7-4.4 7.6-9.1 9.1z"/></g></svg>') center/contain no-repeat}
 .wm-note{display:block;font-family:"Cairo",system-ui,sans-serif;font-size:13.5px;color:var(--muted);
   text-align:center;padding:10px 0;line-height:1.9}
 .wm-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:4px;
@@ -235,10 +236,10 @@ button.linkish{background:none;border:0;padding:0;margin:0;min-height:0;color:va
 .hf-x{width:30px;height:30px;min-height:30px;border-radius:50%;border:1px solid var(--line);
   background:#fffdf6;color:var(--muted);font-size:18px;line-height:1;display:flex;align-items:center;
   justify-content:center;padding:0;flex:0 0 auto}
-.hm-text{font-family:"AmiriQuran","Scheherazade New","Noto Naskh Arabic",serif;
+.hm-text{font-family:"ScheherazadeNew","Scheherazade New","Noto Naskh Arabic",serif;
   font-size:18px;line-height:2.25;color:var(--ink);margin:0;text-align:right;
   overflow-wrap:break-word;word-break:normal}
-.hm-call{font-family:"AmiriQuran","Scheherazade New",serif;font-weight:400;
+.hm-call{font-family:"ScheherazadeNew","Scheherazade New",serif;font-weight:400;
   color:var(--gold3);font-size:18px;line-height:2.05;margin:10px 0 0;padding-top:9px;
   border-top:1px dashed var(--line)}
 .hadith-float .hm-call[hidden]{display:none}
@@ -521,6 +522,9 @@ button.linkish{background:none;border:0;padding:0;margin:0;min-height:0;color:va
         <p class="hint" id="streakHint"></p>
         <div class="row" style="margin-top:10px">
           <button class="btn btn-ghost grow" id="certBtn" type="button">شهادة الإنجاز</button>
+        </div>
+        <div class="row" id="hadithAgainRow" hidden style="margin-top:10px">
+          <button class="btn btn-ghost grow" id="hadithAgain" type="button">اسمع حديث الورد مرة أخرى</button>
         </div>
         <audio id="hadithRemindAudio" preload="metadata"><source src="hadith-remind.m4a" type="audio/mp4"><source src="hadith-remind.ogg" type="audio/ogg"></audio>
         <audio id="hadithOpenAudio" preload="metadata"><source src="hadith-open.m4a" type="audio/mp4"><source src="hadith-open.ogg" type="audio/ogg"></audio>
@@ -1542,7 +1546,7 @@ function wirdAyahHTML(from, to){
   for(var g = from; g <= to; g++){
     var pos = posOfGlobal(g);
     if(!cur || cur.s !== pos.surah){ cur = { s:pos.surah, first:pos.ayah, html:[] }; segs.push(cur); }
-    cur.html.push(quranText[g-1] + '<span class="ay-num">' + ar(pos.ayah) + '</span>');
+    cur.html.push(quranText[g-1] + '\u00a0<span class="ay-num">' + ar(pos.ayah) + '</span>');
   }
   return segs.map(function(seg, i){
     var h = '<div class="wm-part">';
@@ -1631,7 +1635,7 @@ function hadithPlay(slot){
   var pr = a.play();
   if(pr && pr.catch) pr.catch(function(){
     hadithFloat().classList.remove("playing");
-    hadithHint("اضغط للسماع");
+    hadithHint("اضغط لتسمع الحديث");
   });
 }
 function hadithShow(slot){
@@ -1646,7 +1650,10 @@ function hadithShow(slot){
   hadithFloat().classList.add("show");
   hadithOn = slot;
 }
+var hadithTimer = null;
+function hadithClearTimer(){ if(hadithTimer){ clearTimeout(hadithTimer); hadithTimer = null; } }
 function hadithHide(){
+  hadithClearTimer();
   hadithStop();
   hadithFloat().classList.remove("show", "playing");
   hadithOn = null;
@@ -1659,6 +1666,7 @@ function hadithPump(){
   hadithPlay(next);
 }
 function hadithDismiss(){
+  hadithClearTimer();
   hadithHide();
   setTimeout(hadithPump, 280);
 }
@@ -1667,12 +1675,24 @@ function hadithFire(slot){
   hadithMark(slot);
   hadithQueue.push(slot);
   hadithPump();
+  renderHadithAgain();
+}
+function hadithLatest(){
+  var f = hadithFlags(); if(!f) return null;
+  for(var i = 0; i < HADITH_ORDER.length; i++){ if(f[HADITH_ORDER[i]]) return HADITH_ORDER[i]; }
+  return null;
+}
+function renderHadithAgain(){
+  var row = $("hadithAgainRow"); if(!row) return;
+  var slot = hadithLatest();
+  row.hidden = !(state.setupDone && slot);
 }
 function renderHadith(){
   if(!state.hadith && hadithCache) state.hadith = hadithCache;
   if(!state.reminder && remindCache) state.reminder = remindCache;
   var live = state.setupDone && totalDone() < TOTAL_AYAHS;
   var tap = hadithTap; hadithTap = null;
+  renderHadithAgain();
   if(!live){ hadithQueue.length = 0; if(hadithOn) hadithHide(); return; }
   if(tap){ hadithFire(tap); return; }
   if(HADITH_EVERY_TIME){ if(!hadithFired.open){ hadithFired.open = 1; hadithFire("open"); } }
@@ -1680,6 +1700,12 @@ function renderHadith(){
 }
 (function wireHadith(){
   $("hfClose").addEventListener("click", hadithDismiss);
+  $("hadithAgain").addEventListener("click", function(){
+    var slot = hadithLatest(); if(!slot) return;
+    hadithClearTimer();
+    hadithShow(slot);
+    hadithPlay(slot);
+  });
   $("hfPlay").addEventListener("click", function(){
     if(!hadithOn) return;
     var a = hadithAudioEl(hadithOn);
@@ -1701,7 +1727,15 @@ function renderHadith(){
     a.addEventListener("ended", function(){
       if(hadithOn !== slot) return;
       hadithFloat().classList.remove("playing");
-      hadithHint("اسمع مرة أخرى");
+      hadithHint("انتهى الحديث");
+      /* the message leaves on its own when the recitation finishes */
+      hadithClearTimer();
+      hadithTimer = setTimeout(function(){
+        hadithTimer = null;
+        if(hadithOn !== slot) return;
+        hadithHide();
+        setTimeout(hadithPump, 280);
+      }, 900);
     });
     a.addEventListener("error", function(){
       if(hadithOn !== slot) return;
