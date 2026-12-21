@@ -518,6 +518,74 @@ html[data-theme="dark"] .mp-ol .t{color:#e6dcc4}
 html[data-theme="dark"] .mp-ol .k{color:#f2dfa6}
 html[data-theme="dark"] .mp-bar{background:linear-gradient(180deg,#13201a,#0f1a15);border-top-color:rgba(216,180,90,.22)}
 html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,.3);color:#e8c86f}
+
+/* ===================== app shell (home / wird / settings + tab bar) ===================== */
+body{padding-bottom:78px}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 12px;text-align:right}
+.hero .basmala,.hero h1,.hero .lede,.hero .plan-badge{display:none}
+.hero-tools{margin:0;order:2}
+.mini-top{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+.mt-name{font-size:17px;font-weight:900;color:var(--gold3);white-space:nowrap}
+.mt-chip{font-size:11px;font-weight:800;color:var(--gold3);background:rgba(255,253,246,.92);
+  border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.layout{display:block}
+.layout>section{margin:0 0 12px}
+.card{margin:0 0 12px}
+.frame-outer{background:#fffdf6;background-image:none;border:1px solid #e6d7b4;border-radius:20px;
+  box-shadow:0 8px 22px rgba(122,92,38,.10);padding:8px}
+.frame-inner{border:0;background:#fffdf6;border-radius:14px;box-shadow:none}
+.corner{display:none}
+.zoom-row,.piece-info,.name-plate{display:none}
+#heartSvg{height:228px;width:auto;display:block;margin:0 auto}
+.pct{margin-top:2px;font-size:24px}
+.pct-label{font-size:11px;margin-top:0}
+#wirdCard{border:1px solid #e6d7b4;border-radius:20px;box-shadow:0 8px 22px rgba(122,92,38,.10);padding:14px 16px 16px}
+#wirdCard h2{font-size:17px;margin:0 0 8px}
+.wird-range{padding:10px 12px;font-size:13px;margin:0 0 12px}
+#doneWirdBtn{min-height:50px;font-size:16px;border-radius:14px}
+.open-mushaf{margin:10px 0 0;min-height:44px;border-radius:14px;font-size:13.5px}
+footer{display:none}
+
+/* which cards belong to which tab */
+body[data-tab="home"] #statsCard,
+body[data-tab="home"] #manualCard,
+body[data-tab="home"] #surahsCard,
+body[data-tab="home"] #planCard,
+body[data-tab="home"] #backupCard{display:none}
+body[data-tab="wird"] #planCard,body[data-tab="wird"] #backupCard,body[data-tab="wird"] #heartCard{display:none}
+body[data-tab="settings"] #statsCard,
+body[data-tab="settings"] #manualCard,
+body[data-tab="settings"] #surahsCard,
+body[data-tab="settings"] #heartCard,
+body[data-tab="settings"] #wirdCard{display:none}
+/* home keeps the wird card down to its one action */
+body[data-tab="home"] #wirdCard>*:not([data-home]){display:none}
+body[data-tab="home"] #wirdCard>h2{display:block !important}
+body[data-tab="home"] #undoBtn[disabled]{display:none}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;height:66px;z-index:60;background:#fffdf6;
+  border-top:1px solid #e6d7b4;display:flex;align-items:center;justify-content:space-around;
+  box-shadow:0 -6px 18px rgba(122,92,38,.08)}
+.tabbar .tb{flex:1;border:0;background:none;padding:6px 0;text-align:center;font-family:inherit;
+  font-size:10.5px;font-weight:800;color:#8a7554;line-height:1.4;cursor:pointer}
+.tabbar .tb i{display:block;font-style:normal;font-size:17px;color:#b08a2e;line-height:1.35}
+.tabbar .tb.on{color:#6f5514}
+.tabbar .tb.on i{color:#8f6d1d}
+body.mp-open .tabbar{display:none}
+
+html[data-theme="dark"] .frame-outer{background:#13201a;border-color:rgba(216,180,90,.22);
+  box-shadow:0 10px 30px rgba(0,0,0,.45)}
+html[data-theme="dark"] .frame-inner{background:#13201a}
+html[data-theme="dark"] #wirdCard{background:#131f19;border-color:rgba(216,180,90,.18);
+  box-shadow:0 10px 30px rgba(0,0,0,.45)}
+html[data-theme="dark"] .mt-name,html[data-theme="dark"] .mt-chip{color:#f2dfa6}
+html[data-theme="dark"] .mt-chip{background:rgba(216,180,90,.10);border-color:rgba(216,180,90,.32)}
+html[data-theme="dark"] .tabbar{background:#0b120f;border-top-color:rgba(216,180,90,.22);
+  box-shadow:0 -6px 18px rgba(0,0,0,.5)}
+html[data-theme="dark"] .tabbar .tb{color:#8fa294}
+html[data-theme="dark"] .tabbar .tb i{color:#d8b45a}
+html[data-theme="dark"] .tabbar .tb.on{color:#f2dfa6}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
@@ -530,9 +598,10 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
 <meta name="twitter:description" content="هدية إلكترونية لرحلة القرآن الكريم: قلب يمتلئ نورًا مع كل ورد، في القراءة والحفظ والتمكين.">
 <meta name="twitter:image" content="https://quran-heart-gift.vercel.app/quran-heart-gift-share.jpg">
 </head>
-<body>
+<body data-tab="home">
 <div class="wrap">
   <header class="hero">
+    <div class="mini-top"><span class="mt-name" id="mtName">صاحب الهدية</span><span class="mt-chip" id="mtStreak">٠ متتابع</span></div>
     <p class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
     <h1>هدية <span class="gold">القلب القرآني</span></h1>
     <p class="lede">قلبٌ يمتلئ نورًا آيةً بعد آية. حدّد وردك اليومي، وكلما أتممتَه ازداد القلب إشراقًا حتى تكتمل الختمة بإذن الله.</p>
@@ -544,7 +613,7 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
 
   <div class="layout">
     <!-- Frame -->
-    <section aria-label="برواز القلب">
+    <section id="heartCard" aria-label="برواز القلب">
       <div class="frame-outer">
         <div class="frame-inner">
           <svg class="corner tl" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M4 44V16C4 9 9 4 16 4h28M4 30c8 0 12-4 12-12M14 44c0-8 4-12 12-12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -690,7 +759,7 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
 
     <!-- Panels -->
     <main>
-      <section class="card" aria-label="إحصائيات التقدم">
+      <section class="card" id="statsCard" aria-label="إحصائيات التقدم">
         <div class="stats">
           <div class="stat"><div class="n" id="stSurahs">٠</div><div class="t">سورة مكتملة من ١١٤</div></div>
           <div class="stat"><div class="n" id="stAyahs">٠</div><div class="t">آية من ٦٢٣٦</div></div>
@@ -703,8 +772,7 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
       <section class="card" id="wirdCard" aria-label="ورد اليوم">
         <h2 id="wirdTitle">ورد اليوم</h2>
         <p class="sub" id="wirdSub">وردك اليومي كما حددتَه في خطتك.</p>
-        <div class="wird-range" id="wirdRange"></div>
-        <button class="open-mushaf" id="openMushaf" type="button"><span class="om-i">❖</span> افتح المصحف كاملًا <span class="om-c">٦٠٤ صفحة ›</span></button>
+        <div class="wird-range" id="wirdRange" data-home="1"></div>
         <div class="wird-mushaf" id="wirdMushaf" hidden>
           <div class="wm-head">
             <span class="wm-surah" id="wmSurah"></span>
@@ -714,10 +782,11 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
           <button class="wm-toggle" id="wmToggle" type="button"><span id="wmToggleLabel">اقرأ الورد كله</span> <span class="chev">⌄</span></button>
           <div class="wm-credit">النص القرآني من <a href="https://tanzil.net" target="_blank" rel="noopener"><span dir="ltr">tanzil.net</span></a></div>
         </div>
-        <div class="row" style="margin-top:16px">
+        <div class="row" style="margin-top:16px" data-home="1">
           <button class="btn btn-gold grow" id="doneWirdBtn">أتممتُ ورد اليوم ✓</button>
           <button class="btn btn-ghost" id="undoBtn">تراجع</button>
         </div>
+        <button class="open-mushaf" id="openMushaf" type="button" data-home="1"><span class="om-i">❖</span> افتح المصحف كاملًا <span class="om-c">٦٠٤ صفحة ›</span></button>
         <label class="flabel" for="partialRange">أنجزتَ جزءًا فقط؟ علّم ما أتممتَه فعلًا</label>
         <div class="row">
           <div class="grow"><input type="range" id="partialRange" min="0" max="26" value="0" step="1"></div>
@@ -741,7 +810,7 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
         <audio id="hadithDoneAudio" preload="metadata"><source src="hadith-done.m4a" type="audio/mp4"><source src="hadith-done.ogg" type="audio/ogg"></audio>
       </section>
 
-      <section class="card" aria-label="تسجيل يدوي">
+      <section class="card" id="manualCard" aria-label="تسجيل يدوي">
         <h2>تسجيل يدوي</h2>
         <p class="sub">أتممتَ أكثر من الورد، أو تريد تعليم سورة بعينها؟ اختر السورة وحرّك المؤشر إلى آخر آية أتممتَها منها.</p>
         <div class="two">
@@ -762,7 +831,7 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
         </div>
       </section>
 
-      <section class="card" aria-label="سور القرآن">
+      <section class="card" id="surahsCard" aria-label="سور القرآن">
         <h2>سور القرآن الكريم</h2>
         <p class="sub">اضغط أي سورة لتسجيل تقدمك فيها يدويًا.</p>
         <div class="legend">
@@ -773,7 +842,7 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
         <div class="surah-grid" id="surahGrid"></div>
       </section>
 
-      <section class="card" aria-label="إعدادات الخطة">
+      <section class="card" id="planCard" aria-label="إعدادات الخطة">
         <h2>إعدادات الخطة</h2>
         <p class="sub">عدّل اسمك أو نوع خطتك أو مقدار وردك اليومي في أي وقت، ولن يضيع تقدمك.</p>
         <div class="remind-set">
@@ -805,7 +874,7 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
         <p class="hint" style="margin-top:12px">يُحفظ تقدمك تلقائيًا في متصفح هذا الجهاز، فيبقى كما هو عند إغلاق الصفحة وفتحها من جديد.</p>
       </section>
 
-      <section class="card" aria-label="النسخة الاحتياطية">
+      <section class="card" id="backupCard" aria-label="النسخة الاحتياطية">
         <h2>النسخة الاحتياطية</h2>
         <p class="sub">تقدّمك محفوظ في متصفح هذا الجهاز وحده. احفظ نسخة منه بين حين وآخر: كودٌ تنسخه في ملاحظاتك أو ترسله لنفسك، أو ملفٌ تنزّله وتحتفظ به.</p>
         <div class="backup-tools">
@@ -822,6 +891,13 @@ html[data-theme="dark"] .mp-rec{background:#16241d;border-color:rgba(216,180,90,
     <div>هدية إلكترونية لصاحب القلب القرآني — بارك الله فيك، وجزاك خيرًا، وأنبتك نباتًا حسنًا، وأصلح شأنك.</div>
   </footer>
 </div>
+
+<nav class="tabbar" id="tabbar" aria-label="أقسام التطبيق">
+  <button class="tb on" type="button" data-tab="home"><i>♥</i>القلب</button>
+  <button class="tb" type="button" data-tab="mushaf"><i>❖</i>المصحف</button>
+  <button class="tb" type="button" data-tab="wird"><i>◉</i>الورد</button>
+  <button class="tb" type="button" data-tab="settings"><i>☰</i>الإعدادات</button>
+</nav>
 
 <!-- ===== Floating hadith message ===== -->
 <div class="hadith-float" id="hadithFloat" role="status" aria-live="polite">
@@ -1420,6 +1496,8 @@ function render(){
   $("stSurahs").textContent = ar(surahsDone());
   $("stAyahs").textContent = ar(done);
   $("stStreak").textContent = ar(state.streak||0);
+  if($("mtStreak")) $("mtStreak").textContent = ar(state.streak||0) + " متتابع";
+  if($("mtName")) $("mtName").textContent = state.name || "صاحب الهدية";
   var remaining = TOTAL_AYAHS - done;
   $("stDays").textContent = remaining===0 ? "٠" : ar(Math.max(0,daysLeft()));
 
@@ -2926,6 +3004,27 @@ function initTheme(){
     toast(state.theme === "dark" ? "الوضع الليلي" : "الوضع النهاري");
   });
 }
+
+
+/* ===================== tabs ===================== */
+function setTab(name){
+  document.body.setAttribute("data-tab", name);
+  var tb = document.querySelectorAll("#tabbar .tb");
+  for(var i=0;i<tb.length;i++) tb[i].classList.toggle("on", tb[i].getAttribute("data-tab")===name);
+}
+(function(){
+  var bar = $("tabbar");
+  if(!bar) return;
+  bar.addEventListener("click", function(e){
+    var el = e.target && e.target.closest ? e.target.closest(".tb") : null;
+    if(!el) return;
+    var t = el.getAttribute("data-tab");
+    if(t === "mushaf"){ mpOpen(); return; }
+    if(document.body.classList.contains("mp-open")) mpClose();
+    setTab(t);
+    window.scrollTo(0,0);
+  });
+})();
 
 initTheme();
 mpBind();
